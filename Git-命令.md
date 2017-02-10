@@ -19,6 +19,7 @@ $ git status    //查看仓库状态
 $ git diff file //查看某个文件修改的内容，如：$ git diff newFile.txt
 
 $ git log <--pretty=oneline>   //查看历史提交日志，使用--pretty=oneline参数可以使每条日志展示的一行
+//增加 --graph 可以查看分支合并图
 
 $ git checkout --file          //将文件退回到最近一次 commit 或者 add 的状态，即版本库中的文件将替换工作区的文件。
 
@@ -38,7 +39,38 @@ $ git reflog    //查看历史命令日志
 ```
 $ git remote add origin 仓库地址   //与指定地址的仓库进行关联。
 
-$ git push origin 分支名称          //当前分支推送到远程仓库，第一次推送可加上 -u 参数，以后的推送就可以使用简写命令 $ git push。如：$ git push -u origin master 。
+$ git push origin 分支名称     //当前分支推送到远程仓库。
+//第一次推送可加上 -u 参数，以后的推送就可以使用简写命令 $ git push。如：$ git push -u origin master 。
 
+$ git remote   //查看远程仓库的信息， 可以使用参数 -v ，查看更详细的信息。
 
+$ git pull     //获取最新仓库数据。
+//在分支上使用 $ git pull 提示 no tracking information时，可使用 $ git branch --set-upstream-to=origin/分支名称。
+```
+### 分支
+```
+$ git branch 分支名称    //创建分支。
+$ git branch           //查看所有分支，并用＊标记处当前分支。
+$ git branch -d 分支名称   //删除分支。
+$ git branch -D 分支名称   //强行删除一个未合并的分支。
+
+$ git checkout 分支名称        //切换分支。
+$ git checkout －b 分支名称    //创建并切换到该分支。
+
+$ git merge 分支名称    //合并指定分支到当前分支。
+//默认是 fast forword 模式合并，该模式合并后历史看不到合并记录；
+//可增加参数 -no-ff 使用普通模式合并，查看历史可以看到合并记录。
+```
+### BUG分支
+临时分支，当工作区有分支不能提交且必须创建一个临时分支时，可选择将工作现场存储。
+```
+$ git stash        //存储当前的工作空间
+
+$ git stash list   //查看存储的所有工作空间
+
+$ git stash apply  //默认恢复第一个工作现场，可以增加 stash@{i} 指定恢复i现场。不会删除stash list中内容。
+
+$ git stash pop    //默认恢复第一个工作现场，可以增加 stash@{i} 指定恢复i现场。不会删除stash list中内容。
+
+$ git stash drop   //默认删除第一个工作现场，可以增加 stash@{i} 指定删除i现场
 ```
