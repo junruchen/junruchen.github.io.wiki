@@ -1,5 +1,5 @@
 ## Git 分布式版本控制系统
-### 安装成功后的配置命令
+安装成功后的配置命令
 ```
 $ git config --global user.name "Your Name" 
 $ git config --global user.email "email@example.com"
