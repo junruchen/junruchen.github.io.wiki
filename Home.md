@@ -1,5 +1,5 @@
-#### 简历
-* [陈俊汝个人简历](https://github.com/junruchen/junruchen.github.io/wiki/%E4%B8%AA%E4%BA%BA%E7%AE%80%E5%8E%86)
+#### About
+* [About me](https://github.com/junruchen/junruchen.github.io/wiki/%E4%B8%AA%E4%BA%BA%E7%AE%80%E5%8E%86)
 
 #### CSS相关
 * [CSS Background](https://github.com/junruchen/junruchen.github.io/wiki/CSS---Background)
