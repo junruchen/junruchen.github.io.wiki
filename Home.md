@@ -1,4 +1,4 @@
-#### About
+#### 关于
 * [About me](https://github.com/junruchen/junruchen.github.io/wiki/About-me)
 
 #### CSS相关
