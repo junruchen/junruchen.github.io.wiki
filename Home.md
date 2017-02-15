@@ -7,7 +7,7 @@
 * [CSS Border](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Border)
 
 #### HTML相关
-* [关于 HTML 那些被忽略掉的小知识点](https://github.com/junruchen/junruchen.github.io/wiki/%E5%85%B3%E4%BA%8E-HTML-%E9%82%A3%E4%BA%9B%E8%A2%AB%E5%BF%BD%E7%95%A5%E6%8E%89%E7%9A%84%E5%B0%8F%E7%9F%A5%E8%AF%86%E7%82%B9)
+* [关于 HTML 那些被忽略掉的知识点](https://github.com/junruchen/junruchen.github.io/wiki/%E5%85%B3%E4%BA%8E-HTML-%E9%82%A3%E4%BA%9B%E8%A2%AB%E5%BF%BD%E7%95%A5%E6%8E%89%E7%9A%84%E5%B0%8F%E7%9F%A5%E8%AF%86%E7%82%B9)
 
 #### 工具使用
 * [Git 常用命令整理](https://github.com/junruchen/junruchen.github.io/wiki/Git-%E5%91%BD%E4%BB%A4)
