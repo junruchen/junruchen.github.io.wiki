@@ -146,4 +146,6 @@ HTML5增加了主要增加了一些结构标签，媒体标签，表单标签以
 
 
 
-number与range类似，不理解     canvas 整理
+number与range类似，不理解     
+
+canvas专题！！！
