@@ -14,11 +14,11 @@
   不基于SGML，主要是关于图像、存储等功能的增加。
 
   新特性：
-        绘图：canvas；
-        媒介：audio video；
-        存储：对本地离线存储的更好的支持。localStorage，长期存储，关闭浏览器数据不丢失。
+        绘图：canvas
+        媒介标签：audio video
         表单：新控件，如：calendar、date、time、email、url、search
-        新的特殊内容元素，比如 article、footer、header、nav、section
+        结构标签，比如 article、footer、header、nav、section等
+        存储：对本地离线存储的更好的支持。localStorage，长期存储，关闭浏览器数据不丢失。
         新的技术webworker, websocket, Geolocation;
   移除的元素：
         纯表现的元素：basefont，big，center，font, s，strike，tt，u;
