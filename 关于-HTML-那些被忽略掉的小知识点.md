@@ -72,5 +72,12 @@
       Presto内核：Opera7及以上。［Opera内核原为：Presto，现为：Blink;］
       Webkit内核：Safari,Chrome等。 ［ Chrome的：Blink（WebKit的分支）］
 ```
-
-待续...
+6、DOM文档加载的顺序
+```
+解析HTML结构。
+加载外部脚本和样式表文件。
+解析并执行脚本代码。
+DOM树构建完成。//DOMContentLoaded
+加载图片等外部文件。
+页面加载完毕。//load
+```
