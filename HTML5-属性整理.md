@@ -48,5 +48,3 @@
     srcdoc：指定页面中html内容展示在iframe中，src失效
     sandbox：禁止一些行为，禁止表单提交，禁止运行js脚本等，有四个参数可指定允许的操作。
 ```
-
-iframe专题！！！
