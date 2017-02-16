@@ -48,3 +48,15 @@
     srcdoc：指定页面中html内容展示在iframe中，src失效
     sandbox：禁止一些行为，禁止表单提交，禁止运行js脚本等，有四个参数可指定允许的操作。
 ```
+* script  
+```
+  新增属性介绍：
+    async：规定异步执行脚本（仅适用于外部脚本）
+```
+  script标签async与defer属性的区别(蓝色：js脚本加载的时间；红色：js脚本执行的时间；绿色：html解析的时间)：
+
+![示例图](http://upload-images.jianshu.io/upload_images/1500315-3321dd314dd75034.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)tt c c
+
+1. 没有async与defer参数时，浏览器会立即加载并执行js脚本，按照文档的顺序依次执行；
+2. defer：文档的加载与js脚本的加载同时执行，等文档所有元素解析完成后，DomContentLoaded事件触发致歉才执行js脚本
+3. async： 文档与js脚本的加载与执行是并行进行的，即异步执行。
