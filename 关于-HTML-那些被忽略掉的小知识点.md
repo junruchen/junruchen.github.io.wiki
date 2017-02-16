@@ -49,8 +49,8 @@
 ```
 4、cookies，sessionStorage 和 localStorage
 ```
-  cookies数据会在浏览器与服务器之间来回传递，且每次http请求都会包含cookies数据。
-   
+  cookies数据会在浏览器与服务器之间来回传递，且每次http请求时，在可选条件允许的情况下，每个请求中都将cookies数据返回至服务器。不会发送cookie的情况：expires过期情况下；非Set-Cookie中设置的domain域名；与Set-Cookie中设置的path不匹配。要注意的是只有在domain选项核实完毕之后才会对path属性进行比较。path属性的默认值是发送Set-Cookie消息头所对应的URL中的path部分。
+
   存储大小：
       cookies 最大为4k;
       sessionStorage和localStorage 比cookies大的多，一般可以达到5M甚至更多。 
