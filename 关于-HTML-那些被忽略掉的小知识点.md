@@ -1,3 +1,5 @@
+HTML: 超文本标记语言(HyperText Markup Language)
+
 1、 Doctype的用法、作用；标准模式和兼容模式的区别；HTML5可以只写<!DOCTYPE HTML>的原因
 ```
   Doctype位于文档第一行，<html>标签之前。用来指定浏览器解析文档的标准。
