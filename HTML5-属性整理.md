@@ -12,6 +12,28 @@
       <a href="www.baidu.com">将在新窗口打开，因为base的target属性为_blank</a>
   </body>
 ```
+* input标签新增属性
+```
+  新增属性：
+    autocomplete：是否启动自动完成功能；
+    autofocus：页面加载时自动获取焦点；
+    height：设置type＝image的高度；
+    width：设置type＝image宽度；
+    required：必填；
+    placeholder：提示文字；
+    pattern：指定输入格式，如pattern="[0-9]";
+    multiple：允许多个值；
+    list：引用包含输入字段的预定义选项的 datalist；
+    max：规定输入字段的最大值；
+    maxlength：规定输入字段中的字符的最大长度。
+    min：最小值
+    form：input 元素所属的一个或多个表单，值必须是form_id；
+    formaction：可以覆盖form的action属性；
+    formenctype：覆盖表单的 enctype 属性；
+    formmethod：覆盖表单的 method 属性；
+    formnovalidate：覆盖表单的 novalidate 属性，如果使用该属性，则提交表单时不进行验证。
+    formtarget：覆盖表单的 target 属性。
+```
 * a 超链接，注意：如果没有href属性，则hreflang、media、rel、target、type不可用。
 ```
   新增属性：
