@@ -39,6 +39,32 @@ CSS: 层叠样式表(Cascading Style Sheets)
       1、（已知宽高）借助 left/top 和 margin-left/margin-top
       2、使用 top:50%, left:50%, transform: translate(-50%, -50%)  translate百分比是相对于自身宽度高度
       3、flex布局
+      4、display:table与display:table-cell
+         table-cell：让标签元素以表格单元格的形式呈现，类似于td标签
+      <div class="toast-container">
+        <div class="toast-box">
+          <div class="box"></div>
+        </div>
+      </div>
+
+      <style>
+        .toast-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            display: table;
+        }
+        .toast-box {
+            display: table-cell;
+            vertical-align: middle;
+        }
+        .box {
+            margin: auto;
+            width: 100px;
+            height: 100px;
+            background: #dd0000;
+        }
+      </style>
 ```
 5、position各个值的定位原点
 ```
@@ -57,4 +83,63 @@ CSS: 层叠样式表(Cascading Style Sheets)
   table：块级表格
   list-item：像块类型元素一样显示，并添加样式列表标记
   inherit：继承父级
+```
+7、动画的最小时间间隔最好是多少
+```
+  多数显示器默认频率是60Hz，即1秒刷新60次，所以理论上最小间隔为1/60＊1000ms ＝ 16.7ms
+```
+8、关于line-height
+```
+  1）normal 默认值，跟随用户浏览器，与元素字体关联
+  2）<number> 如line-height:1.5，假设文字大小20像素，实际行高为 20*1.5
+  3）<length> 如line-height:15px;line-height:1.5em [px/pt/em/rem]
+  4）<percent>如line-height:150，假设文字大小20像素，实际行高为 20*150%
+  5）继承 inherit[IE8+]
+  
+  注意：
+     line-height:1.5，子元素可以继承，根据自己的字体大小进行计算；
+     而line-height:150或者line-height:1.5rem，子元素继承，但是不会根据自身字体大小进行计算。 
+```
+9、元素被设置为float后，display属性的值会自动变成block。
+
+10、:after和:before
+```
+  之后添加用after；之前用before；
+```
+11、BFC 块级格式化上下文［block formatting context］
+```
+  1、BFC是什么
+    块级格式化上下文
+    样式上：与普通容器无异；
+    功能上：可以看作是隔离了的独立容器，容器里面的元素不会在布局上影响到外面的元素
+  2、触发BFC的条件(以下任意一个即可)
+    浮动元素，float 除none以外的值；
+    绝对定位元素，position（absolute，fixed）；
+    display为inline-blocks，table-cells，table-captions，table-caption(css3)；
+    overflow为hidden，auto，scroll；
+  3、BFC的特性
+    1）可包含浮动元素
+      内部有浮动元素，父容器设置overflow为hidden，auto，scroll即可清除浮动，只有ie7+支持
+      清除浮动[兼容IE6]：
+        {
+          .clearfix｛zoom：1；｝
+          .clearfix:after{content: ‘’ ; display:table; clear: both;}
+         }
+     只是局部可使用.clearfix｛_zoom：1；overflow: hidden;｝ 注意副作用
+    2）可阻止元素被浮动元素覆盖等
+```
+12、浮动元素导致高度塌陷的解决方法
+```
+  父级设置 overflow：hidden／scroll／auto
+  父级元素为 BFC
+  父级元素设置height
+```
+13、外边距合并
+```
+  即垂直方向上设置margin会合并，如果margin值不一样则选高度大的那一个。
+```
+14、浏览器兼容性问题
+```
+  1、各个浏览器的默认设置不同，可选择初始化CSS样式，重现设置；
+  2、background-position-x/background-position-x在版本稍低的firefox中不支持，可选择使用background-position
 ```
