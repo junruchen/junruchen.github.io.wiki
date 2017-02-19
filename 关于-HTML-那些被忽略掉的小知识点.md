@@ -71,10 +71,10 @@ HTML: 超文本标记语言(HyperText Markup Language)
 ```
   内核分两部分：渲染引擎和JS引擎，JS引擎越来越独立，内核就倾向于只指渲染引擎。
   常见内核：
-      Trident内核：IE,MaxThon,TT,The World,360,搜狗浏览器等。［又称MSHTML］
-      Gecko内核：Netscape6及以上版本，FF,MozillaSuite/SeaMonkey等
-      Presto内核：Opera7及以上。［Opera内核原为：Presto，现为：Blink;］
-      Webkit内核：Safari,Chrome等。 ［ Chrome的：Blink（WebKit的分支）］
+      Trident内核：IE,MaxThon,TT,The World,360,搜狗浏览器等。［又称MSHTML］ -ms-
+      Gecko内核：Netscape6及以上版本，FF,MozillaSuite/SeaMonkey等          -moz-
+      Presto内核：Opera7及以上。［Opera内核原为：Presto，现为：Blink;］      -o-
+      Webkit内核：Safari,Chrome等。 ［ Chrome的：Blink（WebKit的分支）］    -webkit-
 ```
 6、DOM文档加载的顺序
 ```
