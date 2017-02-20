@@ -21,10 +21,11 @@
     background-color: #fb3;
   }
   .box .square{
+    position: absolute;
     width: 30px;
     height: 30px;
     background-color: #58a; 
-    animation: move 2s linear 0s 5 alternate forwards; //动画
+    animation: move 2s linear 0s 5 alternate forwards; //动画，这里要注意，时间必须带上单位
   }
   
   move动画定义
@@ -40,6 +41,56 @@
     }
     100% {
       transform: translate(170px, 170px);
+    }
+  }
+```
+
+### 线段围绕盒子运动
+这个动画效果使用animation并不能很好的实现，最终实现方法是使用了 ```clip``` 属性，该属性用来剪裁对象。
+
+动画实现的原理是用line-box盒子覆盖住box盒子，line-box无背景只设置边框，然后使用clip进行剪裁。
+
+clip语法：rect(number number number number)，依据上-右-下-左的顺序剪裁，如设置为auto则该边不剪裁。
+```
+  dom结构：
+  <div class="box">
+    <div class="line-box"></div>
+  </div>
+  
+  基本样式：
+  .box{
+    position: relative;
+    width: 200px;
+    height: 200px;
+    background-color: #fb3;
+  }
+  .box .line-box{
+    position: absolute;
+    width: 220px; //多出来的20像素为线段到盒子的边距
+    height: 220px;
+    left: 0;
+    top: 0;
+    margin-left: -10px;
+    margin-top: -10px;
+    border: 2px solid #58a;
+    background-color: #58a; 
+    box-sizing: border-box;
+    animation: move 5s linear infinite;
+  }
+  
+  move动画定义
+  @keyframes move {
+    0% {
+      clip: rect(0 220px 2px 0); //依据上-右-下-左的顺序剪裁
+    }
+    25% {
+      clip: rect(0 0 220px 2px);
+    }
+    50% {
+      clip: rect(2px 220px 0 0);
+    }
+    75% {
+      clip: rect(0 2px 220px 0);
     }
   }
 ```
