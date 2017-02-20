@@ -4,7 +4,9 @@
 
 ### 方块“Z”字形运动
 
-[效果查看](https://junruchen.github.io/css-z-move)
+![demo-1.png](http://upload-images.jianshu.io/upload_images/1500315-582e58f2c40d7c76.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+[点击查看效果](https://junruchen.github.io/css-z-move)
 
 代码示例：
 ```
@@ -52,7 +54,9 @@
 
 clip语法：rect(number number number number)，依据上-右-下-左的顺序剪裁，如设置为auto则该边不剪裁。
 
-[效果查看](https://junruchen.github.io/css-line-move)
+![demo-2.png](http://upload-images.jianshu.io/upload_images/1500315-790af22f20bcb0f7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+[点击查看效果](https://junruchen.github.io/css-line-move)
 
 代码示例：
 ```
