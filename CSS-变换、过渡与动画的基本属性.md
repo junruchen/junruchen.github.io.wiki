@@ -99,14 +99,22 @@ transition为复合属性，也可设置多组。
 设置动画特效，是简写属性
 
 可设置属性如下：
-* `animation-name`：动画名称
+* `animation-name`：定义一个或多个动画名称，需要与@keyframes一起使用
 * `animation-duration`：动画的持续时间
-* `animation-timing-function`：动画的过渡类型
+* `animation-timing-function`：动画的过渡类型，与过渡使用的函数一致
 * `animation-delay`：动画延迟的时间
-* `animation-iteration-count`：设置循环次数
-* `animation-direction`：设置循环中是否反向运动
+* `animation-iteration-count`：设置循环次数，infinite表示无限循环，也可以使用数值设置具体次数
+* `animation-direction`：设置循环中是否反向运动，取值如下：
+  * normal：正常方向
+  * reverse：反方向运行
+  * alternate：动画先正常运行再反方向运行，并持续交替运行
+  * alternate-reverse：动画先反运行再正方向运行，并持续交替运行
 * `animation-fill-mode`：检索或设置对象动画时间之外的状态
-* `animation-play-state`：设置动画的状态
+  * none：默认值，不设置
+  * forwards：动画结束停留在最后一帧
+  * backwards：动画结束停留在第一帧
+  * both：第一帧或者最后一帧
+* `animation-play-state`：设置动画的状态，running：运动，paused：暂停
 
 简写顺序并不是固定的，但是要注意：如果只设置一个时间，则该时间表示持续时间，如果设置两个时间则第一个值表示持续时间，第二个值表示延迟时间。
 
