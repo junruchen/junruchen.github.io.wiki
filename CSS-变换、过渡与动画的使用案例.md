@@ -4,7 +4,7 @@
 
 ### 方块“Z”字形运动
 
-[效果查看](https://junruchen.github.io/css-z-move)：
+[效果查看](https://junruchen.github.io/css-z-move)
 
 代码示例：
 ```
@@ -51,6 +51,10 @@
 动画实现的原理是用line-box盒子覆盖住box盒子，line-box无背景只设置边框，然后使用clip进行剪裁。
 
 clip语法：rect(number number number number)，依据上-右-下-左的顺序剪裁，如设置为auto则该边不剪裁。
+
+[效果查看](junruchen.github.io/css-line-move.html)
+
+代码示例：
 ```
   dom结构：
   <div class="box">
