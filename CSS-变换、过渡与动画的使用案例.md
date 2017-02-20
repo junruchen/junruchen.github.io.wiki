@@ -52,7 +52,7 @@
 
 clip语法：rect(number number number number)，依据上-右-下-左的顺序剪裁，如设置为auto则该边不剪裁。
 
-[效果查看](junruchen.github.io/css-line-move.html)
+[效果查看](https://junruchen.github.io/css-line-move)
 
 代码示例：
 ```
