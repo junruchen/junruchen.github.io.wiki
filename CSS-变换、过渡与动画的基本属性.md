@@ -119,6 +119,6 @@ transition为复合属性，也可设置多组。
 
 简写顺序并不是固定的，但是要注意：如果只设置一个时间，则该时间表示持续时间，如果设置两个时间则第一个值表示持续时间，第二个值表示延迟时间。
 
-[@keyframe的使用案例](https://github.com/junruchen/junruchen.github.io/wiki/CSS-%E5%8F%98%E6%8D%A2%E3%80%81%E8%BF%87%E6%B8%A1%E4%B8%8E%E5%8A%A8%E7%94%BB%E7%9A%84%E4%BD%BF%E7%94%A8%E6%A1%88%E4%BE%8B)
+[@keyframe的使用案例](https://github.com/junruchen/junruchen.github.io/wiki/CSS-%E5%8F%98%E6%8D%A2%E3%80%81%E8%BF%87%E6%B8%A1%E4%B8%8E%E5%8A%A8%E7%94%BB%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%B1%9E%E6%80%A7)
 
 注意：transition与animate的区别，transition需要触发，如hover时触发，而animate不需要触发。
