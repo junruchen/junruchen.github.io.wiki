@@ -1,6 +1,3 @@
-#### 关于
-* [About me](https://github.com/junruchen/junruchen.github.io/wiki/About-me)
-
 #### CSS相关
 * [CSS Background](https://github.com/junruchen/junruchen.github.io/wiki/CSS---Background)
 * [CSS Background渐变色](https://github.com/junruchen/junruchen.github.io/wiki/CSS---Background%E4%B9%8B%E6%B8%90%E5%8F%98%E8%89%B2)
