@@ -13,17 +13,25 @@
 #### 取值介绍
 1. none 无转换
 2. 2D Transform Functions
-  * `translate()`：平移，第一个参数对应X轴，第二个参数对应Y轴[不指定，则为0]，注意百分比是相对自身的宽度和高度进行计算的，如：```transform:translate(10%,20%);```
-  * `translatex()`：X轴进行平移；
-  * `translatey()`：Y轴进行平移；
-  * `rotate()`：旋转，使用时可结合 transform-origin 设置旋转原点，如：```transform:rotate(45deg);```
-  * `scale()`：缩放，第一个参数对应X轴，第二个参数对应Y轴[不指定，则使用第一个参数的值]；
-  * `scalex()`：X轴进行缩放
-  * `scaley()`：Y轴进行缩放
-  * `skew()`：斜切，第一个参数对应X轴，第二个参数对应Y轴[不指定，则为0]；
-  * `skewx()`：Y轴进行斜切
-  * `skewy()`：Y轴进行斜切
-  * `matrix()`：一个含六值的(a,b,c,d,e,f)变换矩阵的形式指定一个2D变换
+
+* `translate()`：平移，第一个参数对应X轴，第二个参数对应Y轴[不指定，则为0]，注意百分比是相对自身的宽度和高度进行计算的，如：```transform:translate(10%,20%);```
+* `translatex()`：X轴进行平移；
+* `translatey()`：Y轴进行平移；
+* `rotate()`：旋转，使用时可结合 transform-origin 设置旋转原点，如：
+```
+    rotate()取值单位有多种：
+    deg [角度制]，如：transform:rotate(45deg); 旋转45度
+    gard [百分制]，如：transform:rotate(100gard); 旋转90度
+    rad [弧度制]，如：transform:rotate(6.124124rad);
+    turn [比例]，如：transform:rotate(.2turn); 旋转72度
+```
+* `scale()`：缩放，第一个参数对应X轴，第二个参数对应Y轴[不指定，则使用第一个参数的值]；
+* `scalex()`：X轴进行缩放
+* `scaley()`：Y轴进行缩放
+* `skew()`：斜切，第一个参数对应X轴，第二个参数对应Y轴[不指定，则为0]；
+* `skewx()`：Y轴进行斜切
+* `skewy()`：Y轴进行斜切
+* `matrix()`：一个含六值的(a,b,c,d,e,f)变换矩阵的形式指定一个2D变换
 3. 3D Transform Functions
   * `translate3d()`：平移，第一个参数对应X轴，第二个参数对应Y轴，第三个参数对应Z轴，参数不可以省略；
   * `translatez()`：Z轴进行平移；
