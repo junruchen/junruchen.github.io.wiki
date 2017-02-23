@@ -23,7 +23,7 @@
     deg [角度制]，如：transform:rotate(45deg); 旋转45度
     gard [百分制]，如：transform:rotate(100gard); 旋转90度
     rad [弧度制]，如：transform:rotate(6.124124rad);
-    turn [比例]，如：transform:rotate(.2turn); 旋转72度
+    turn [比例]，如：transform:rotate(.2turn); 旋转72度  使用时注意低版本的firefox兼容性问题
 ```
 * `scale()`：缩放，第一个参数对应X轴，第二个参数对应Y轴[不指定，则使用第一个参数的值]；
 * `scalex()`：X轴进行缩放
