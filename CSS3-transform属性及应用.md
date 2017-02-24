@@ -472,8 +472,58 @@ skewY(): 指定Y轴的斜切;
 ![菱形3](http://upload-images.jianshu.io/upload_images/1500315-f61227c73be88c97.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
 
 #### 折角效果
-如果是规则的折角图案，如下图所示，可直接用background实现，详情可见文章
+如果是规则的折角图案，如下图所示，可直接用background实现，详情可见文章[背景应用](https://github.com/junruchen/junruchen.github.io/wiki/CSS---Background%E4%B9%8B%E6%B8%90%E5%8F%98%E8%89%B2)
 
+![折角1](http://upload-images.jianshu.io/upload_images/1500315-32856e5f7eca5bc4.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
+
+[代码就不过多说明了]代码示例：
+```
+    dom结构
+    <div class="box"></div>
+
+    基本样式
+    .box {
+        width: 200px;
+        height: 200px;
+        background-color: #58a; /*hack 回退*/
+        background: linear-gradient(225deg, transparent 20px, rgba(0, 0, 0, .7) 0), linear-gradient(225deg, transparent 20px, yellowgreen 0);
+        background-size: 28px, 100%;
+        background-repeat: no-repeat;
+        background-position: right top, center;
+    }
+```
+
+不同角度的折角实现：
+
+效果图：
+
+![折角2](http://upload-images.jianshu.io/upload_images/1500315-1cb6b37256161901.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
+
+代码：
+```
+    .box{
+        position: relative;
+        background-color: #58a; /*hack 回退*/
+        background: linear-gradient(-150deg, transparent 30px, yellowgreen 0);
+    }
+
+    .box:before {
+        position: absolute;
+        content: '';
+        width: 62px;
+        height: 34px;
+        top: 0;
+        right: 0;
+        background: linear-gradient(-30deg, transparent 30px, rgba(0, 0, 0, .7) 0);
+        transform: rotate(-120deg); 
+   }
+```
+
+仍需要借助渐变色实现背景，然后旋转。
+
+也可以进行更多的优化，如阴影，圆角，效果图如下：
+
+![折角3](http://upload-images.jianshu.io/upload_images/1500315-fa856918e221e419.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
 
 
 
