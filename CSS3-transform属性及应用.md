@@ -337,6 +337,142 @@ skewY(): 指定Y轴的斜切;
 ```
 
 #### 梯形
+梯形的实现相对平行四边形来说要复杂一些，需要借助perspective()透视来实现。
+
+先看效果图：
+
+![梯形](http://upload-images.jianshu.io/upload_images/1500315-4b51815f0758edc3.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+代码：
+```
+    dom结构：
+    <div class="box">home</div>
+
+    基本样式
+    .box {
+        position: relative;
+        width: 200px;
+        height: 60px;
+        margin: 50px;
+        line-height: 60px;
+        text-align: center;
+    }
+```
+
+下面来说明一下如何实现梯形效果：
+
+和平行四边形的原理一样，梯形的背景仍要写在伪元素上，以防止字体变形。
+
+代码如下：
+```
+    .box:after {
+        position: absolute;
+        content: '';
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: -1;
+        background-color: #fb3;
+        transform: perspective(20px) rotatex(5deg);
+
+        -moz-transform: perspective(20px) rotatex(5deg);
+        -ms-transform: perspective(20px) rotatex(5deg);
+        -webkit-transform: perspective(20px) rotatex(5deg);
+    }  
+```
+
+为更好的查看效果，可以给box加上半透明的背景，效果图：
+
+![梯形1](http://upload-images.jianshu.io/upload_images/1500315-876039a3fd91ab89.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+旋转是以元素的中心线进行旋转的，所以要修改一下旋转原点，增加以下代码：
+```
+    transform-origin: bottom;
+    －moz-transform-origin: bottom;
+    -ms-transform-origin: bottom;
+    -webkit-transform-origin: bottom;
+```
+在看效果图：
+
+![梯形2](http://upload-images.jianshu.io/upload_images/1500315-be25337741abed61.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+这时可以发现，元素的高度已经严重缩水了，这时候可以使用scale进行y轴的缩放，修改transform代码如下：
+```
+    transform: perspective(20px) rotatex(5deg) scaley(1.3);
+    －moz-transform-origin: perspective(20px) rotatex(5deg) scaley(1.3);
+    -ms-transform-origin: perspective(20px) rotatex(5deg) scaley(1.3);
+    -webkit-transform-origin: perspective(20px) rotatex(5deg) scaley(1.3);
+```
+效果：
+
+![梯形3](http://upload-images.jianshu.io/upload_images/1500315-872817fb0df6c8af.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+当然也可以利用修改transform-origin的值实现不同的梯形。
+
+![梯形4](http://upload-images.jianshu.io/upload_images/1500315-fed983110cde7d37.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+代码如下[别忘记兼容性，加上浏览器前缀]：
+```
+    右侧直角
+    transform-origin: right;
+    transform: perspective(20px) rotatex(5deg);
+
+    左侧直角
+    transform-origin: left;
+    transform: perspective(20px) rotatex(5deg);
+```
+
+#### 菱形
+菱形的实现有两种，第一种是有rotate结合scale实现，第二种是用clip-path实现。
+
+首先对父级进行旋转
+代码：
+```
+    dom结构
+    <div class="box">
+        <img src="img/test.png">
+    </div>
+
+    基本样式设计：
+    .box{
+        width: 200px;
+        height: 200px;
+        border: 1px solid;
+        overflow: hidden;
+
+        transform: rotate(45deg);
+        -mos-transform: rotate(45deg);
+        -mz-transform: rotate(45deg);
+        -webkit-transform: rotate(45deg);
+    }
+    .box img{
+        width: 100%;
+    }
+```
+效果图：
+
+![菱形1](http://upload-images.jianshu.io/upload_images/1500315-efab41326d7e59b9.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/500)
+
+现在可以加上scale属性了，更改transform属性为：
+```
+    transform: rotate(-45deg) scale(1.41);
+```
+
+![菱形2](http://upload-images.jianshu.io/upload_images/1500315-fc8df148e48d4891.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/500)
+
+但是这个方法有限制，每次必须要计算scale放大的比例，并且当图片不是正方形时，就没办法实现较好的菱形效果。
+
+第二种方案，使用clip-path实现。不需要嵌套任何元素。
+```
+    clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%);
+```
+效果图：
+
+![菱形3](http://upload-images.jianshu.io/upload_images/1500315-f61227c73be88c97.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
+
+#### 折角效果
+如果是规则的折角图案，如下图所示，可直接用background实现，详情可见文章
 
 
 
