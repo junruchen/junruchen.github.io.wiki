@@ -72,7 +72,7 @@ translateZ(): 指定Z轴的位移;
 
 使用translate时需要注意位移量的百分比是相对元素自身宽高来计算的。
 
-translate有一个最常见的应用，即当元素宽度高度不固定时，使用translate可实现上下左右居中。
+translate有一个最常见的应用，即当元素宽度高度不固定时，使用translate可实现水平以及垂直方向的居中。
 
 代码示例：
 ```
@@ -96,6 +96,10 @@ translate有一个最常见的应用，即当元素宽度高度不固定时，�
         left: 50%;
         
         transform: translate(-50%, -50%); /*相对自身*/
+
+        -ms-transform: translate(-50%, -50%); 
+        -moz-transform: translate(-50%, -50%); 
+        -webkit-transform: translate(-50%, -50%); 
     }
 ```
 效果图：
@@ -163,8 +167,56 @@ transform: rotate3D(0,0,1,-45deg);
 transform: rotateZ(-45deg);
 ```
 
-
 ### scale 缩放
+对象进行2D空间或3D空间缩放。常与 transform-origin 一起使用。
+
+使用规则：
+```
+scale(): 第一个参数指定X轴的缩放倍数[必须], 第二个参数指定Y轴的缩放倍数[当不设置时, 默认取第一个参数的值];;
+scaleX(): 指定X轴的缩放倍数;
+scaleY(): 指定Y轴的缩放倍数;
+scale3D(): 第一个参数指定X轴的缩放倍数, 第二个参数指定Y轴的缩放倍数, 第三个参数指定Z轴的缩放倍数, 3个参数缺一不可;
+scaleZ(): 指定Z轴的缩放倍数;
+```
+使用scale时需要注意以下几点：
+
+1. 参数值为倍数，如：```scale(2);``` 表示放大2倍。
+2. 参数值是分别相对元素的宽和高进行计算的。即便是scale只设置了一个值，那也是分别计算的。
+3. 参数值大于1表示放大；0～1之间为缩小；1表示不便；0的时候元素不可见。
+4. 参数值为负数时，除了元素的方向发生改变[x轴反转]，其他规律与正值一致。
+
+负值的情况，代码示例：
+```
+    dom结构
+    <div class="box">
+        <div class="item">Item</div>
+    </div>
+
+    样式设计
+    .box{
+        width: 300px;
+        height: 300px;
+        border: 1px solid;
+    }
+    .item{
+        width: 100px;
+        height: 100px;
+        line-height: 100px;
+        text-align: center;
+        background-color: #fb3;
+
+        transform: scale(-1.2);
+
+        -ms-transform: scale(-1.2);
+        -moz-transform: scale(-1.2);
+        -webkit-transform: scale(-1.2);
+    }
+```
+效果图：
+
+![scale(-1.2)效果图](http://upload-images.jianshu.io/upload_images/1500315-b4b5837e0493769b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
+
+图中可看出，元素相对于x轴发生了反转，但是缩放效果并没有受影响。
 
 ### skew 斜切
 
