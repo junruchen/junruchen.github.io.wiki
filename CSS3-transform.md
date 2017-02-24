@@ -48,7 +48,8 @@ CSS3新增，角度单位有四种，在所有可使用角度的地方均可使�
 | rad |弧度，一个圆共2n弧度，IE9+|
 | turn |转、圈，一个圆共1转，IE＋ FireFox13.0+|
 
-## transform
+
+# transform
 变换，可对元素进行位移、旋转、缩放、倾斜操作，支持2D或者3D转换，IE9+支持。
 
 ### 目录
@@ -59,10 +60,50 @@ CSS3新增，角度单位有四种，在所有可使用角度的地方均可使�
 * 变换综合应用
 
 ### translate 位移
+对象进行2D空间或3D空间的位移。
+使用规则：
+```
+translate(): 第一个参数指定X轴的位移量[必须], 第二个参数指定Y轴的位移量[当不设置时, 默认为0];
+translateX(): 指定X轴的位移;
+translateY(): 指定Y轴的位移;
+translate3D(): 第一个参数指定X轴的位移量, 第二个参数指定Y轴的位移量, 第三个参数指定Z轴的位移量, 3个参数缺一不可;
+translateZ(): 指定Z轴的位移;
+```
 
+使用translate时需要注意位移量的百分比是相对元素自身宽高来计算的。
+
+translate有一个最常见的应用，即当元素宽度高度不固定时，使用translate可实现上下左右居中。
+
+代码示例：
+```
+    dom结构
+    <div class="box">
+        <div class="item">center</div>
+    </div>
+
+    样式设计
+    .box{
+        position: relative;
+        width: 300px;
+        height: 300px;
+        border: 1px solid;
+    }
+    .item{
+        position: absolute;
+        padding: 50px;
+        background-color: #fb3;
+        top: 50%; /*相对于父级*/
+        left: 50%;
+        
+        transform: translate(-50%, -50%); /*相对自身*/
+    }
+```
+效果图：
+
+![translate效果图](http://upload-images.jianshu.io/upload_images/1500315-59e2b94079e70a18.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/500)
 
 ### rotate 旋转
-对象进行2D或3D旋转。
+对象进行2D空间或3D空间旋转。常与 transform-origin 一起使用。
 
 使用规则：
 ```
@@ -72,10 +113,10 @@ rotateX(): 指定X轴的旋转角度;
 rotateY(): 指定Y轴的旋转角度;
 rotateZ(): 指定Z轴的旋转角度;
 ```
-使用rotate()时需要注意以下几点：
+使用rotate时需要注意以下几点：
 
 1. 旋转角度必须有单位，否则将报错。
-2. rotate()值为正值时，顺时针旋转；否则逆时针旋转。
+2. rotate值为正值时，顺时针旋转；否则逆时针旋转。
 3. 在2D情况下，rotate()只能指定一个参数；在3D情况下，rotate3D()必须指定四个参数，否则将报错。
 
 旋转45度，代码示例：
@@ -109,7 +150,18 @@ rotateZ(): 指定Z轴的旋转角度;
 ```
 示例图：
 
-![rotateX(-45deg)](http://upload-images.jianshu.io/upload_images/1500315-10f15f990d577bac.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)![rotateY(-45deg)](http://upload-images.jianshu.io/upload_images/1500315-02217ddf068b3845.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)![4.png](http://upload-images.jianshu.io/upload_images/1500315-bd24ddfe68533230.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
+![rotateX(-45deg)效果图](http://upload-images.jianshu.io/upload_images/1500315-859abd1fb7e204d4.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)![rotateY(-45deg)效果图](http://upload-images.jianshu.io/upload_images/1500315-70f3a2da487e2daf.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)![rotateZ(-45deg)效果图](http://upload-images.jianshu.io/upload_images/1500315-d478a3ba5d4e4ac2.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
+
+上述例子中的 ```rotateZ(-45deg); ```也可以写成 ```rotate3D(0,0,1,-45deg);```，当然相对于X轴、Y轴的也可使用rotate3d的简写形式。
+
+另外，不难看出只指定Z轴的旋转与2D旋转的效果一致。即以下三种写法得到的旋转效果是一样的：
+```
+transform: rotate(-45deg);
+
+transform: rotate3D(0,0,1,-45deg);
+
+transform: rotateZ(-45deg);
+```
 
 
 ### scale 缩放
