@@ -219,9 +219,125 @@ scaleZ(): 指定Z轴的缩放倍数;
 图中可看出，元素相对于x轴发生了反转，但是缩放效果并没有受影响。
 
 ### skew 斜切
+对象进行2D空间斜切。常与 transform-origin 一起使用。
+
+使用规则：
+```
+skew(): 第一个参数对应X轴[必须], 第二个参数对应Y轴[当不设置时, 默认为0];;
+skewX(): 指定X轴的斜切;
+skewY(): 指定Y轴的斜切;
+```
 
 ### 综合应用
 * 平行四边形
 * 梯形
 * 菱形
 * 折角
+
+#### 平行四边形
+
+原理：使用skew斜切来实现。
+
+先看效果图：
+
+![平行四边形](http://upload-images.jianshu.io/upload_images/1500315-ea7a72e945bd1fde.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+看到效果图，最先想到的是对元素使用skew斜切效果。
+
+简单使用斜切代码：
+
+```
+    dom结构：
+    <div class="btn">Home</div>
+
+    样式设计：
+    .btn{
+        width: 150px;
+        height: 40px;
+        text-align: center;
+        line-height: 40px;
+        background-color: #fb3;
+
+        transform: skew(-45deg);
+
+        -moz-transform: skew(-45deg);
+        -ms-transform: skew(-45deg);
+        -webkit-transform: skew(-45deg);
+    }
+```
+确实实现了平行四边形的效果，但是里面的内容也被斜切了，并不完美。
+
+![2.png](http://upload-images.jianshu.io/upload_images/1500315-c8a15cb79ed512e2.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+下面介绍两种方向来实现平行四边形，且内容不会受影响。
+
+第一种是比较常见的，嵌套一层结构，父元素进行斜切，子元素抵消掉斜切。
+
+代码：
+```
+    dom结构：
+    <div class=".box">
+        <div class="btn">home</div> 
+    </div>
+
+    样式设计：
+    .box{
+        width: 150px;
+        height: 40px;
+        text-align: center;
+        line-height: 40px;
+        background-color: #fb3;
+
+        transform: skew(-45deg);
+
+        -moz-transform: skew(-45deg);
+        -ms-transform: skew(-45deg);
+        -webkit-transform: skew(-45deg);
+    }
+    .btn{
+        transform: skew(45deg);
+
+        -moz-transform: skew(45deg);
+        -ms-transform: skew(45deg);
+        -webkit-transform: skew(45deg); 
+    }
+```
+第二种方法是使用伪元素，将斜切背景应用在伪元素上。
+
+代码：
+```
+    dom结构：
+    <div class="btn">home</div> 
+
+    样式设计：
+    .btn{
+        position: relative;
+        width: 150px;
+        height: 40px;
+        text-align: center;
+        line-height: 40px;
+    }
+    .btn:after{
+        position:absolute;
+        content: '';
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        background-color: #fb3;
+
+        z-index: -1; /* 保证背景不会覆盖住文字 */
+
+        transform: skew(-45deg);
+
+        -moz-transform: skew(-45deg);
+        -ms-transform: skew(-45deg);
+        -webkit-transform: skew(-45deg); 
+    }
+```
+
+#### 梯形
+
+
+
+
