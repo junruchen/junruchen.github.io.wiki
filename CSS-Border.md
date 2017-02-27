@@ -268,6 +268,6 @@ box-shadow有6个参数值：X轴偏移量、Y轴偏移量、模糊距离、扩�
 ```
 filter的drop-shadow用法与box-shadow类似，只是扩展半径和inset属性。
 
-
+需要注意的是：box-shadow兼容性稍微好一些，IE9+；而filter的兼容性稍微差一点，IE13+
 
 
