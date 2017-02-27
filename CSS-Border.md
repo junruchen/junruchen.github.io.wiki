@@ -5,7 +5,7 @@
 * 多层边框的几种实现方法
 * border-radius 圆角的使用
 * border-image 边框背景详解
-* box-shadow 邻边投影、单侧投影、对边投影以及一些虚线边框等特殊元素的阴影使用
+* box-shadow 邻边投影、单侧投影、对边投影以及一些虚线边框等特殊元素的不规则阴影使用
 
 ### 透明边框
 要求: 给内部盒子设置一个透明边框, 可以看到外层盒子的背景。
@@ -244,7 +244,7 @@ box-shadow有6个参数值：X轴偏移量、Y轴偏移量、模糊距离、扩�
 
 ![box-shadow](http://upload-images.jianshu.io/upload_images/1500315-2d07232885f3d4ef.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
 
-#### box-shadow阴影的特殊情况
+#### box-shadow阴影的特殊情况－－不规则阴影
 
 使用阴影时经常会遇到伪元素、虚线边框、折角背景等效果，当给这一类元素加上阴影时，往往得不到很好的效果。
 
