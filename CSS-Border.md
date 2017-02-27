@@ -5,6 +5,7 @@
 * 多层边框的几种实现方法
 * border-radius 圆角的使用
 * border-image 边框背景详解
+* box-shadow 邻边投影、单侧投影、对边投影以及一些虚线边框等特殊元素的阴影使用
 
 ### 透明边框
 要求: 给内部盒子设置一个透明边框, 可以看到外层盒子的背景。
@@ -199,3 +200,74 @@ border-image-repeat: repeat;
 第二个效果图代码: 
 border-image: url("border-image.png") 60 / 20px / 10px round;
 ```
+
+### box-shadow各种投影的实现
+#### 属性简单介绍
+
+box-shadow有6个参数值：X轴偏移量、Y轴偏移量、模糊距离、扩展距离、颜色值以及inset设置为内阴影。
+
+#### 邻边投影
+
+最简单，如：
+```
+    box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, .5);
+```
+效果图如下：
+
+![box-shadow](http://upload-images.jianshu.io/upload_images/1500315-1b0598b8e35248fe.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
+
+其中模糊距离以及扩展距离是指四个边都有变化，如模糊距离2px，则四个方向上都会进行2px的扩展。利用这一特性，可实现单边阴影。
+
+#### 单边投影
+
+底边阴影代码示例：
+```
+    box-shadow: 0 8px 4px -4px rgba(0, 0, 0, .5);
+    //Y轴向下偏移8px，四周模糊4px，扩展-4px，正好抵消掉。
+```
+
+效果图：
+
+![box-shadow1](http://upload-images.jianshu.io/upload_images/1500315-cee600fd2f68bd26.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
+
+#### 对边投影
+
+对边阴影实际上就是两个单边阴影
+
+代码示例：
+```
+    box-shadow: 8px 0 4px -4px rgba(0, 0, 0, .5), -8px 0 4px -4px rgba(0, 0, 0, .5);
+    //Y轴向下偏移8px，四周模糊4px，扩展-4px，正好抵消掉。
+```
+
+效果图：
+
+![box-shadow](http://upload-images.jianshu.io/upload_images/1500315-2d07232885f3d4ef.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
+
+#### box-shadow阴影的特殊情况
+
+使用阴影时经常会遇到伪元素、虚线边框、折角背景等效果，当给这一类元素加上阴影时，往往得不到很好的效果。
+
+使用css3 filter可以很好的解决这一问题。
+
+看图[左边是使用box-shadow的效果，右边是使用filter的效果]：
+
+![filter1](http://upload-images.jianshu.io/upload_images/1500315-a91612aa91e61628.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+![filter2](http://upload-images.jianshu.io/upload_images/1500315-92e1c23d36ae8311.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+![filter3](http://upload-images.jianshu.io/upload_images/1500315-cc07483a6acc12c2.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+具体不详细讲解，看代码：
+```
+   //左边的阴影
+   box-shadow: 0 0 4px 4px rgba(0, 0, 0, .5);  
+
+   //右边的阴影
+   filter: drop-shadow(0 0 4px rgba(0, 0, 0, .5));
+```
+filter的drop-shadow用法与box-shadow类似，只是扩展半径和inset属性。
+
+
+
+
