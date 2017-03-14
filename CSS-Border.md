@@ -68,7 +68,7 @@ border-radius是一个简写属性, 分别指定左上角[`border-top-left-radiu
 border-radius 可以分别设置水平半径和垂直半径, 以 "/" 分隔, 水平和垂直半径都可以设置1-4个值,分别指定四个角的半径, 可以是具体的长度值也可以是百分比。
 如: `border-radius: 50% / 20%;` 斜线"/"之前的表示四个角的水平半径均为50%, 之后的表示四个角的垂直半径均为20%。
 
-不论是水平半径还是垂直半径都遵循一下规则: 
+不论是水平半径还是垂直半径都遵循以下规则: 
 * 如果只设置一个值，将用于全部的四个角; 
 * 如果设置两个值，第一个用于左上角、右下角，第二个用于右上角、左下角;
 * 如果设置三个值，第一个用于左上角，第二个用于右上角和左下角，第三个用于右下角。[可以联想margin]
@@ -153,7 +153,7 @@ border-image属性可指定边框样式使用图像来填充, 图像可以是绝
 
 IE11+、Firefox 3.5+、Chrome、Safari 以及 Opera 支持 border-image 属性。为支持低版本, 最好增加带有-moz-以及-webkit-前缀的写法。
 
-border-image为简写属性, 可分别设置以下5个属性的值: `border-image-source`、`border-image-slice`、`border-image-width`、`border-image-outset`、`border-image-repeat`。 属性之前用"/"分隔。
+border-image为简写属性, 可分别设置以下5个属性的值: `border-image-source`、`border-image-slice`、`border-image-width`、`border-image-outset`、`border-image-repeat`。 属性间用"/"分隔。
 
 ##### 1、border-image-source
 
