@@ -105,3 +105,45 @@ clip语法：rect(number number number number)，依据上-右-下-左的顺序�
 ```
 ### 饼图
 
+效果图：
+
+![pie.png](http://upload-images.jianshu.io/upload_images/1500315-c72a05b4600ce613.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+实现方法：
+* 使用渐变色生成背景
+* 借助伪元素旋转效果实现饼图
+
+代码示例：
+```
+    .box {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: linear-gradient(to right, #58a 50%, #fb3 0);
+    }
+
+    .box:before {
+      content: '';
+      position: absolute;
+      width: 50%;
+      height: 100%;
+      background-color: #58a;
+      right: 0;
+      border-radius: 0 100% 100% 0 / 50%;
+      transform-origin: left center;
+      animation: rotate 6s linear infinite, change 12s step-end infinite;
+    }
+
+    @keyframes rotate{
+      to{
+        transform: rotate(180deg);
+      }
+    }
+    @keyframes change{
+      50%{
+        background-color: #fb3;
+      }
+    }
+```
+
