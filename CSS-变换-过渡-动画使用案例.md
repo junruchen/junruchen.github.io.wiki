@@ -105,22 +105,77 @@ clip语法：rect(number number number number)，依据上-右-下-左的顺序�
 ```
 ### 饼图
 
-效果图：
-
-![pie.png](http://upload-images.jianshu.io/upload_images/1500315-c72a05b4600ce613.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+**动态饼图**
 
 实现方法：
-* 使用渐变色生成背景
-* 借助伪元素旋转效果实现饼图
+* 首先绘制饼图基本形状，使用使用渐变色生成背景
+代码：
+```
+.box {
+      border-radius: 50%;
+      background: linear-gradient(to right, #58a 50%, #fb3 0);
+    }
+```
+效果：
+
+![3.png](http://upload-images.jianshu.io/upload_images/1500315-fc146f7b8bd96683.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+* 借助伪元素旋转效果实现饼图，这里要注意，旋转时的中心需要设置为左侧居中，且需要设置圆角。
 
 代码示例：
+```
+    .box:before {
+      content: '';
+      position: absolute;
+      width: 50%;
+      height: 100%;
+      background-color: #58a;
+      right: 0;
+      border-radius: 0 100% 100% 0 / 50%;
+      transform-origin: left center;
+      animation: rotate 6s linear infinite, changeColor 12s step-end infinite;
+    }
+
+    @keyframes rotate{
+      to{
+        transform: rotate(180deg);
+      }
+    }
+    @keyframes changeColor{
+      50%{
+        background-color: #fb3;
+      }
+    }
+```
+[点击查看效果](https://junruchen.github.io/css-pie-1)
+
+**任意大小饼图**
+
+如果知道animation-delay的一个比较神奇的用法，那这个效果就很容易实现了。
+
+注意：一个负值的延时值是合法的，与0s的延迟类似，它意味着动画会立即开始播放，但会自动前进到延时值的绝对值处，就好像动画在过去已经播放了指定的时间一样。因此实际效果就是动画跳过指定时间而从中间开始播放了。
+
+所以我们只需增加伪元素的代码：
+```
+    .box:before {
+      ...
+
+      animation-delay: -3s;
+      animation-play-state: paused;
+    }
+```
+
+最终代码如下：
 ```
     .box {
       position: relative;
       width: 200px;
       height: 200px;
+      margin: 0 auto;
+      margin-top: 50px;
       border-radius: 50%;
       background: linear-gradient(to right, #58a 50%, #fb3 0);
+      animation-delay: -7.5s;
     }
 
     .box:before {
@@ -133,6 +188,8 @@ clip语法：rect(number number number number)，依据上-右-下-左的顺序�
       border-radius: 0 100% 100% 0 / 50%;
       transform-origin: left center;
       animation: rotate 6s linear infinite, change 12s step-end infinite;
+      animation-delay: inherit;
+      animation-play-state: paused;
     }
 
     @keyframes rotate{
@@ -146,4 +203,4 @@ clip语法：rect(number number number number)，依据上-右-下-左的顺序�
       }
     }
 ```
-
+[点击查看效果](https://junruchen.github.io/css-pie-2)
