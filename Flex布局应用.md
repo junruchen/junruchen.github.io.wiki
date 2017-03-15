@@ -1,5 +1,6 @@
 ### 目录
 * 满屏“品”字布局
+* 居左居右布局[上下居中]
 
 ### 满屏“品”字布局
 要求，盒子500*500，顶部盒子width为100%，高度为250，下面两个盒子宽度各占一半，高度占满剩下的所有高度。
@@ -42,5 +43,39 @@
     }
     .item{
         width: 50%;
+    }
+```
+### 居左居右布局[上下居中]
+要求：间距为20像素，上下居中，两个子元素居左，一个子元素居右，父级元素宽度不固定，只能使用flex布局。
+
+效果图:
+
+![demo.png](http://upload-images.jianshu.io/upload_images/1500315-1cb4ec255177082b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/500)
+
+分析：
+
+* 父级元素使用flex布局，上下居中使用align-items控制；
+* 第三个子元素居右采用：margin-left:auto 实现。
+
+[效果预览](https://junruchen.github.io/css-flex-demo.html)
+
+主要代码：
+```
+    //dom结构
+    <div class="box">
+        <div class="box-item"></div>
+        <div class="box-item"></div>
+        <div class="box-item"></div>
+    </div>
+
+    //样式设计
+    .box{
+        ...
+
+        display: flex;
+        align-items: center;
+    }
+    .box .box-item:last-child{
+        margin-left: auto;
     }
 ```
