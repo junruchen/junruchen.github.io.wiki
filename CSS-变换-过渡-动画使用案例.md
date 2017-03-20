@@ -104,7 +104,6 @@ clip语法：rect(number number number number)，依据上-右-下-左的顺序�
     margin-left: -10px;
     margin-top: -10px;
     border: 2px solid #58a;
-    background-color: #58a; 
     box-sizing: border-box;
     animation: move 5s linear infinite;
   }
