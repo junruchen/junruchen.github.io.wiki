@@ -266,7 +266,7 @@ html {
   height: 100%;
 }
 body {
-  height: 100%
+  height: 100%;
 }
 .content {
   width: 100%;
@@ -284,6 +284,8 @@ body {
 
 **2、absolute定位**
 
+absolute定位只能将footer置于底部，还需要将 `div.content` 设置为高度固定的可滚动区域，同理上述实现位于页面底部footer的方式，如：flex布局、absolute定位，calc计算属性，都可转换为固定在浏览器窗口底部的方法。
+
 页面结构：
 ```
 <body>
@@ -297,7 +299,7 @@ html {
   height: 100%;
 }
 body {
-  height: 100%
+  height: 100%;
 }
 .content {
   width: 100%;
@@ -308,6 +310,72 @@ body {
 .footer{
   position: absolute;
   bottom: 0;
+  width: 100%;
+  height: 50px;
+  background-color: #666;
+}
+```
+
+**3、flex布局**
+
+页面结构：
+```
+<body>
+  <div class="content"></div>
+  <footer class="footer"></div>
+</body>
+```
+样式代码：
+```
+html {
+  height: 100%;
+}
+body {
+  height: 100%;
+  display: flex;
+  display: -webkit-flex;
+  flex-direction: column;
+  -webkit-flex-direction: column; 
+}
+.content {
+  flex: 1;
+  -webkit-flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background-color: #ccc;
+}
+.footer{
+  width: 100%;
+  height: 50px;
+  background-color: #666;
+}
+```
+
+**4、calc计算属性**
+
+页面结构：
+```
+<body>
+  <div class="content"></div>
+  <footer class="footer"></div>
+</body>
+```
+样式代码：
+```
+html {
+  height: 100%;
+}
+body {
+  height: 100%;
+}
+.content {
+  width: 100%;
+  height: calc(100% - 50px);
+  overflow-y: auto;
+  background-color: #ccc;
+}
+.footer{
   width: 100%;
   height: 50px;
   background-color: #666;
