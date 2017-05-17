@@ -260,7 +260,7 @@ fixed定位是最常见的实现方式
   <footer class="footer"></div>
 </body>
 ```
-样式代码[注意：样式代码重置]：
+样式代码：
 ```
 html {
   height: 100%;
@@ -275,6 +275,38 @@ body {
 }
 .footer{
   position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 50px;
+  background-color: #666;
+}
+```
+
+**2、absolute定位**
+
+页面结构：
+```
+<body>
+  <div class="content"></div>
+  <footer class="footer"></div>
+</body>
+```
+样式代码：
+```
+html {
+  height: 100%;
+}
+body {
+  height: 100%
+}
+.content {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background-color: #ccc;
+}
+.footer{
+  position: absolute;
   bottom: 0;
   width: 100%;
   height: 50px;
