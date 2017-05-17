@@ -178,7 +178,7 @@ body {
 
 flex布局与前面介绍的几种方式相比，footer的高度设置更加灵活，不需要设计计算，也不需要占位符。
 
-另外，flex布局可见[CSS Flex布局](http:11.)，flex布局扩展用法可见[CSS Flex布局](http:11.)
+另外，flex布局可见[CSS Flex布局](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Flex%E5%B8%83%E5%B1%80)，flex布局扩展用法可见[CSS Flex布局应用](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Flex%E5%B8%83%E5%B1%80%E5%BA%94%E7%94%A8)
 
 页面结构：
 ```
@@ -214,7 +214,7 @@ body {
 ```
 **6、使用grid网格布局**
 
-grid布局可见[CSS Grid布局](http:11.)，grid布局扩展用法可见[CSS Flex布局](http:11.)
+grid布局可见[CSS Grid布局](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Grid%E5%B8%83%E5%B1%80)，grid布局扩展用法可见[CSS Grid布局应用](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Grid%E5%B8%83%E5%B1%80%E5%BA%94%E7%94%A8)
 
 页面结构：
 ```
