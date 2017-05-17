@@ -49,7 +49,9 @@
 
 `flex-direction`四种取值的效果图如下：
 
-![wrap.png](http://upload-images.jianshu.io/upload_images/1500315-7d21694a786b11b6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
+![wrap.png](http://upload-images.jianshu.io/upload_images/1500315-7d21694a786b11b6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/800)
+
+从示例图中不难发现，换行以后两行之间产生了很大的间距，不要着急，在后面介绍的 `align-content` 属性可以很好的解决这个问题。
 
 
 
