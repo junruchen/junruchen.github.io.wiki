@@ -1,6 +1,5 @@
 #### CSS相关
 * [关于 CSS](https://github.com/junruchen/junruchen.github.io/wiki/%E5%85%B3%E4%BA%8E-CSS)
-* [CSS Footer固定底部处理](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Footer固定浏览器底部与固定页面底部的实现)
 * [CSS Background](https://github.com/junruchen/junruchen.github.io/wiki/CSS---Background)
 * [CSS Background渐变色](https://github.com/junruchen/junruchen.github.io/wiki/CSS---Background%E4%B9%8B%E6%B8%90%E5%8F%98%E8%89%B2)
 * [CSS Border](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Border)
@@ -11,6 +10,7 @@
 * [CSS Flex布局常见应用](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Flex布局常见应用)
 * [CSS Grid布局属性介绍](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Grid%E5%B8%83%E5%B1%80%E5%B1%9E%E6%80%A7%E4%BB%8B%E7%BB%8D)
 * [CSS Grid布局常见应用](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Grid布局常见应用)
+* [CSS Footer固定底部处理](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Footer固定浏览器底部与固定页面底部的实现)
 
 #### HTML相关
 * [关于 HTML HTML5](https://github.com/junruchen/junruchen.github.io/wiki/%E5%85%B3%E4%BA%8E-html--html5)
