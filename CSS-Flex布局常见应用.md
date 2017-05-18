@@ -2,12 +2,6 @@
 * 满屏“品”字布局
 * 居左居右布局[上下居中]
 * 栅格系统
-* 混合对齐
-* 圣杯布局
-* 表单应用
-* 媒体类布局
-* footer固定页面底部
-* 居中效果
 
 ### 1、满屏“品”字布局
 【某前端面试题】要求，盒子500*500，顶部盒子width为100%，高度为250，下面两个盒子宽度各占一半，高度占满剩下的所有高度。
@@ -87,43 +81,27 @@
     }
 ```
 
-### 3、居左居右布局[上下居中]
-【某前端面试题】要求：间距为20像素，上下居中，两个子元素居左，一个子元素居右，父级元素宽度不固定，只能使用flex布局。
+### 3、栅格系统
+栅格系统是自适应系统中最为常见的布局
+
+**基础栅格**
+
+要求：每一行等宽登高，且自适应容器宽度
 
 效果图:
 
-![demo.png](http://upload-images.jianshu.io/upload_images/1500315-1cb4ec255177082b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/500)
+![demo.png](http://upload-images.jianshu.io/upload_images/1500315-e9906573f6325f8d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
 
 分析：
 
-* 父级元素使用flex布局，上下居中使用align-items控制；
-* 第三个子元素居右采用：margin-left:auto 实现。
+* 父级元素使用flex布局；
+* 子元素不需要设置宽度，只需要设置 `flex-basis: 50%` 或者  `flex-grow: 1`  就可以实现均分效果。
 
-[效果预览](https://junruchen.github.io/CSS/css-demo/css-flex-demo.html)
+**非等宽栅格**
 
-主要代码：
-```
-    //dom结构
-    <div class="box">
-        <div class="box-item"></div>
-        <div class="box-item"></div>
-        <div class="box-item"></div>
-    </div>
+要求：行中可以给某一项单独设置宽度，剩下的项平分剩余空间
 
-    //样式设计
-    .box{
-        ...
+![demo.png](http://upload-images.jianshu.io/upload_images/1500315-3780035bcf9976e4.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
 
-        display: flex;
-        align-items: center;
-    }
-    .box .box-item:last-child{
-        margin-left: auto;
-    }
-```
-
-
-### 4、
-### 4、
-### 4、
-### 4、
+* 父级元素使用flex布局；
+* 除特殊项外子元素不需要设置宽度，只需要设置 `flex-grow: 1`就可以实现均分效果。`flex-grow` 设置扩展比例，即剩余空间的分配比率。
