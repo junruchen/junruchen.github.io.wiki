@@ -1,5 +1,6 @@
 #### CSS相关
 * [关于 CSS](https://github.com/junruchen/junruchen.github.io/wiki/%E5%85%B3%E4%BA%8E-CSS)
+* [CSS Footer处理](https://github.com/junruchen/junruchen.github.io/wiki/CSS-%E8%87%AA%E9%80%82%E5%BA%94Footer%E4%B8%8E%E5%BA%95%E9%83%A8%E5%9B%BA%E5%AE%9AFooter%E7%9A%84%E5%AE%9E%E7%8E%B0)
 * [CSS Background](https://github.com/junruchen/junruchen.github.io/wiki/CSS---Background)
 * [CSS Background渐变色](https://github.com/junruchen/junruchen.github.io/wiki/CSS---Background%E4%B9%8B%E6%B8%90%E5%8F%98%E8%89%B2)
 * [CSS Border](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Border)
