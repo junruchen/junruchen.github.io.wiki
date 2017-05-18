@@ -126,7 +126,7 @@
 ![align-content.png](http://upload-images.jianshu.io/upload_images/1500315-a7f3503e0c708b8d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1000)
 
 
-### Flex 作用于Item子项上的6个属性介绍
+### Flex 作用于子项上的6个属性介绍
 **1、order**
 
 该属性用来指定Flex子项的排列顺序，数值越小，越靠前，可以为负数
