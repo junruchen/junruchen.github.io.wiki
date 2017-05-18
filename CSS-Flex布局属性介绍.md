@@ -125,4 +125,79 @@
 
 ![align-content.png](http://upload-images.jianshu.io/upload_images/1500315-a7f3503e0c708b8d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1000)
 
-### Flex 作用于Item子项上的属性介绍
+
+### Flex 作用于Item子项上的6个属性介绍
+**1、order**
+
+该属性用来指定Flex子项的排列顺序，数值越小，越靠前，可以为负数
+
+取值：数值，默认值为0
+
+**2、flex-grow**
+
+用来指定Flex子项的扩展比例，不可以为负数，Flex容器会根据Flex子项设置的扩展比例作为比率来分配剩余空间
+
+取值：数值，默认值为0，表示即使存在剩余空间，Flex子项也不会扩展
+
+如下图中，按照1:3分配剩余空间：
+
+![grow.png](http://upload-images.jianshu.io/upload_images/1500315-174c4c96c1b7ff91.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
+
+**3、flex-shrink**
+
+用来指定Flex子项的收缩比例，不可以为负数，Flex容器会根据Flex子项设置的收缩比例作为比率来收缩各个Flex子项
+
+取值：数值，默认值为1，表示所有子项在剩余空间为负数时，等比例收缩
+
+注意：`flex-shrink`只能在不换行的情况下使用
+
+如下图中，按照1:3收缩：
+
+![shrink.png](http://upload-images.jianshu.io/upload_images/1500315-817e044ac869be24.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/200)
+
+**4、flex-basis**
+
+用来指定Flex子项的占据的空间，不可以为负数
+
+取值：auto | length | percentage | content
+* auto：默认值，计算规则：检索Flex子项是否设置了width值（或者height值，取决于flex-direction），如果设置了非auto的值，则使用width值（或者height值），若没有则使用content
+* length：用长度值定义宽度，不可为负数
+* percentage：使用百分比定义宽度，不可为负数
+
+注意：
+1. 设置`flex-grow`进行分配剩余空间，或者使用`flex-shrink`进行收缩都是在flex-basis的基础上进行的；
+
+2. 当`flex-basis`的值以及width（或者height）的值均为非auto时，
+ * 1）若content长度大于`flex-basis`的值以及width（或者height）的值，此时以`flex-basis`与width（或者height）中值大的为准；
+ * 2）制定出
+
+4. 当width（或者height）的值为auto时，且内容的长度大于`flex-basis`设置的值，此时`flex-basis`值无效，且**不能进行flex-shrink收缩**。相反如果内容的长度小于`flex-basis`设置的值，则会使用`flex-basis`设置的值；
+3. 当存在最小值 `min-width`（`min-height`）时，且 `flex-basis`的值小于最小值时，宽度以最小值为准，当 `flex-basis`的值大于最小值时，以 `flex-basis`的值为准
+
+5. 当width（或者height）的值非auto时，且内容的长度大于`flex-basis`设置的值，此时`flex-basis`值无效，且**不能进行flex-shrink收缩**。相反如果内容的长度小于`flex-basis`设置的值，则会使用`flex-basis`设置的值；
+
+如下图中，为Item设置 `flex-basis: 50%; ` ,在按照1:3分配剩余空间：
+
+![grow.png](http://upload-images.jianshu.io/upload_images/1500315-6a9274535cf2f280.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
+
+容器宽度为200px，Item1原始宽度为50px，设置 `flex-basis: 50%; `后宽度变成100px，扩展后宽度为110.5px；而Item2原始宽度为50px，扩展后为81.5px，比例正好是1:3
+
+**5、flex**
+
+用来指定Flex子项的占据的空间，不可以为负数
+
+取值：auto | length | percentage | content
+* auto：默认值，即Flex子项原始大小
+* length：用长度值定义宽度，不可为负数
+* percentage：使用百分比定义宽度，不可为负数
+* content：基于内容自动计算
+
+**6、flex-basis**
+
+用来指定Flex子项的占据的空间，不可以为负数
+
+取值：auto | length | percentage | content
+* auto：默认值，即Flex子项原始大小
+* length：用长度值定义宽度，不可为负数
+* percentage：使用百分比定义宽度，不可为负数
+* content：基于内容自动计算
