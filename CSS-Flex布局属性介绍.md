@@ -1,6 +1,6 @@
 ### Flex布局
-* `display: flex;` ：将对象作为弹性伸缩盒展示，用于块级元素，webkit内核浏览器应增加前缀 `display: -webkit-flex;`
-* `display: inline-flex;` ：将对象作为弹性伸缩盒展示，用于行内元素，webkit内核浏览器，应增加前缀：`display: -webkit-inline-flex;`
+* `display: flex;` 将对象作为弹性伸缩盒展示，用于块级元素，webkit内核浏览器应增加前缀 `display: -webkit-flex;`
+* `display: inline-flex;` 将对象作为弹性伸缩盒展示，用于行内元素，webkit内核浏览器，应增加前缀：`display: -webkit-inline-flex;`
 
 注意：flex布局只能兼容IE11及以上版本浏览器
 
@@ -22,17 +22,19 @@
 .item {
   width: 50px;
   height: 50px;
+  margin: 2px;
   background-color: #fb3;
 }
 ```
 ### Flex 作用于Box容器上的6个属性介绍
 **1、flex-direction**
+
 用于指定Flex主轴的方向，继而决定 Flex子项在Flex容器中的位置
 
 取值：row | row-reverse | column | column-reverse
-* row：默认值，表示水平方向从左到右排列
+* row：默认值，表示水平方向从左到右排列，此时水平方向轴线为主轴
 * row-reverse：与row相反
-* column：表示垂直方向从上到下排列
+* column：表示垂直方向从上到下排列，此时垂直方向轴线为主轴
 * column-reverse：与column相反
 
 `flex-direction`四种取值的效果图如下：
@@ -40,23 +42,70 @@
 ![row.png](http://upload-images.jianshu.io/upload_images/1500315-ae4221ba84201761.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
 ![column.png](http://upload-images.jianshu.io/upload_images/1500315-0f557e69efb8d339.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
 
-**1、flex-wrap**
+**2、flex-wrap**
+
 用于指定Flex子项是否换行
+
 取值：nowrap | wrap | wrap-reverse
 * nowrap：默认值，表示不换行，Flex子项可能会溢出
 * wrap：表示换行，溢出的Flex子项会被放到下一行
 * wrap-reverse：表示反方向换行
 
-`flex-direction`四种取值的效果图如下：
+`flex-wrap`三种取值的效果图如下：
 
 ![wrap.png](http://upload-images.jianshu.io/upload_images/1500315-7d21694a786b11b6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/800)
 
-从示例图中不难发现，换行以后两行之间产生了很大的间距，不要着急，在后面介绍的 `align-content` 属性可以很好的解决这个问题。
+从示例图中不难发现，换行以后两行之间产生了很大的间距，这个问题，在后面介绍的 `align-content` 属性中可以得到很好的解决。
 
+**3、flex-flow**
 
+复合属性，是`flex-direction` 和 `flex-wrap` 的简写属性，是用于指定Flex子项的排列方式
 
+**4、justify-content**
 
+用于指定主轴(水平方向)上Flex子项的对齐方式
 
+取值：flex-start | flex-end | center | space-between | space-around
+* flex-start：默认值，表示与行的起始位置对齐
+* flex-end：表示与行的结束位置对齐
+* center：表示与行中间对其
+* space-between：表示两端对齐，中间间距相等。要注意特殊情况，当剩余空间为负数或者只有一个项时，效果等同于`flex-start`
+* space-around：表示间距相等，中间间距是两端间距的2倍。要注意特殊情况，当剩余空间为负数或者只有一个项时，效果等同于`center`
+
+`justify-content` 的前三种取值的效果图如下：
+
+![normal.png](http://upload-images.jianshu.io/upload_images/1500315-697872b571e8bde8.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/800)
+
+`justify-content` 取值为 `space-between` 的效果图如下(注意特殊情况下效果等同于flex-start)：
+
+![space-between.png](http://upload-images.jianshu.io/upload_images/1500315-8bbfb0edf27b8ce7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/800)
+
+`justify-content` 取值为 `space-around` 的效果图如下(注意特殊情况下效果等同于center)：
+
+![space-around.png](http://upload-images.jianshu.io/upload_images/1500315-cedce0a496df3c74.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/800)
+
+**5、align-items**
+
+用于指定侧轴(垂直方向)上Flex子项的对齐方式
+
+取值：stretch | flex-start | flex-end | center | baseline
+* stretch：默认值，当Flex子项未设置高度或者高度值为auto时，stretch起作用，将Flex子项高度设置为行高度。这里需要注意，在只有一行的情况下，行的高度为容器的高度，即Flex子项高度为容器的高度
+* flex-start：表示与侧轴开始位置对齐
+* flex-end：表示与侧轴的结束位置对齐
+* center：表示与侧轴中间对其
+* baseline：表示基线对齐，当行内轴与侧轴在同一线上，即所有Flex子项的基线在同一线上时，效果等同于`flex-start`
+
+`align-items` 取值为 `stretch` 的效果图如下：
+
+![stretch.png](http://upload-images.jianshu.io/upload_images/1500315-e2f6331d9f1a960e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
+
+`align-items` 取值为 `flex-start flex-end center` 的效果图如下：
+
+![normal.png](http://upload-images.jianshu.io/upload_images/1500315-83fc5339890ff1f7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/800)
+
+`align-items` 取值为 `baseline` 的效果图如下：
+
+![baseline.png](http://upload-images.jianshu.io/upload_images/1500315-95e8d3492d9ad9bb.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
 
 
 ### Flex 作用于Item子项上的属性介绍
