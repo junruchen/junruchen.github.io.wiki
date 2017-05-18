@@ -97,7 +97,7 @@
 
 `align-items` 取值为 `stretch` 的效果图如下：
 
-![stretch.png](http://upload-images.jianshu.io/upload_images/1500315-e2f6331d9f1a960e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
+![stretch.png](http://upload-images.jianshu.io/upload_images/1500315-e2f6331d9f1a960e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
 
 `align-items` 取值为 `flex-start flex-end center` 的效果图如下：
 
@@ -105,7 +105,7 @@
 
 `align-items` 取值为 `baseline` 的效果图如下：
 
-![baseline.png](http://upload-images.jianshu.io/upload_images/1500315-95e8d3492d9ad9bb.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
+![baseline.png](http://upload-images.jianshu.io/upload_images/1500315-95e8d3492d9ad9bb.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
 
 
 ### Flex 作用于Item子项上的属性介绍
