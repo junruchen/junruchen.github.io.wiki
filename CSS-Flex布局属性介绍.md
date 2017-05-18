@@ -107,5 +107,22 @@
 
 ![baseline.png](http://upload-images.jianshu.io/upload_images/1500315-95e8d3492d9ad9bb.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
 
+**6、align-content**
+
+该属性只作用于**多行**的情况下，用于多行的对齐方式
+
+取值：stretch | flex-start | flex-end | center | space-between | space-around
+* stretch：默认值，当Flex子项未设置高度或者高度值为auto时，stretch起作用，将Flex子项高度设置为行高度。
+* flex-start：表示各行与侧轴开始位置对齐，第一行紧靠侧轴开始边界，之后的每一行都紧靠前面一行
+* flex-end：表示各行与侧轴的结束位置对齐，最后一行紧靠侧轴结束边界，之后的每一行都紧靠前面一行
+* center：表示各行与侧轴中间对其
+* space-between：表示两端对齐，中间间距相等。要注意特殊情况，当剩余空间为负数时，效果等同于`flex-start`
+* space-around：表示各行之间间距相等，中间间距是两端间距的2倍。要注意特殊情况，当剩余空间为负数时，效果等同于`center`
+
+再次强调：该属性只作用于多行的情况，在只有一行的Flex容器上无效，另外该属性可以很好的处理，换行以后相邻行之间产生的间距。
+
+`align-content` 各个取值的效果图如下：
+
+![align-content.png](http://upload-images.jianshu.io/upload_images/1500315-a7f3503e0c708b8d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1000)
 
 ### Flex 作用于Item子项上的属性介绍
