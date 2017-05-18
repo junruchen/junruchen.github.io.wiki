@@ -8,7 +8,7 @@
 * [CSS 变换、过渡、动画使用案例](https://github.com/junruchen/junruchen.github.io/wiki/CSS-%E5%8F%98%E6%8D%A2-%E8%BF%87%E6%B8%A1-%E5%8A%A8%E7%94%BB%E4%BD%BF%E7%94%A8%E6%A1%88%E4%BE%8B)
 * [CSS Flex布局属性介绍](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Flex布局属性介绍)
 * [CSS Flex布局常见应用](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Flex布局常见应用)
-* [CSS Grid布局常见应用](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Grid布局常见应用)
+* [CSS Grid布局属性介绍](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Grid%E5%B8%83%E5%B1%80%E5%B1%9E%E6%80%A7%E4%BB%8B%E7%BB%8D)
 * [CSS Grid布局常见应用](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Grid布局常见应用)
 
 #### HTML相关
