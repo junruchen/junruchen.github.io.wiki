@@ -1,8 +1,10 @@
 ### Flex布局
-* `display: flex;` 将对象作为弹性伸缩盒展示，用于块级元素，webkit内核浏览器应增加前缀 `display: -webkit-flex;`
-* `display: inline-flex;` 将对象作为弹性伸缩盒展示，用于行内元素，webkit内核浏览器，应增加前缀：`display: -webkit-inline-flex;`
+* `display: flex;` 将对象作为弹性伸缩盒展示，用于块级元素
+* `display: inline-flex;` 将对象作为弹性伸缩盒展示，用于行内元素
 
-注意：flex布局只能兼容IE11及以上版本浏览器
+注意兼容问题：
+* webkit内核浏览器应使用前缀`-webkit`
+* IE浏览器，可以很好的兼容IE11+版本，对于IE10只有部分可以兼容，且使用时需增加`-ms`，IE10浏览器中容器定义成弹性伸缩盒时，需使用`display: -ms-flexbox`
 
 示例的dom结构：
 ```
