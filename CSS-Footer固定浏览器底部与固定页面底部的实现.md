@@ -5,6 +5,8 @@ Footer应用场景
 ### Footer 自适应内容高度展示在页面最底部的实现方式
 **1、absolute定位**
 
+兼容IE7+
+
 注意：`div.container` 设置最小高度为100%，以保证当内容区高度小于浏览器高度时，footer仍位于底部
 
 页面结构：
@@ -42,6 +44,8 @@ body {
 }
 ```
 **2、借助margin**
+
+兼容IE7+
 
 借助margin的实现方式有两种，一种是在 `div.content` 使用 `margin-bottom: -50px;`；另一种则是在 `div.footer` 使用 `margin-top: -50px;`
 
@@ -106,6 +110,8 @@ body {
 ```
 **3、借助padding**
 
+兼容IE7+
+
 使用padding实现footer置底，需要为 `div.content` 元素增加一个父元素，且需为 `div.footer` 元素设置 `margin-top: -50px` 来抵消使用padding产生的高度
 
 页面结构：
@@ -144,6 +150,8 @@ body {
 ```
 **4、使用calc计算属性**
 
+兼容IE9+，另外webkit内核浏览器使用clac()时，应加前缀'-webkit'
+
 calc的用法比较简单，但是需要注意 'calc' 与 '(' 之间不要有空格，另外运算符前后应该有空格。如：min-height: calc(100% - 50px);
 
 页面结构：
@@ -175,6 +183,8 @@ body {
 ```
 
 **5、使用flex布局**
+
+兼容IE11+
 
 flex布局与前面介绍的几种方式相比，footer的高度设置更加灵活，不需要设计计算，也不需要占位符。
 
@@ -251,6 +261,8 @@ body {
 ### Footer固定于浏览器窗口底部的实现方式
 **1、fixed定位**
 
+兼容IE7+
+
 fixed定位是最常见的实现方式
 
 页面结构：
@@ -283,6 +295,8 @@ body {
 ```
 
 **2、absolute定位**
+
+兼容IE6+
 
 absolute定位只能将footer置于底部，还需要将 `div.content` 设置为高度固定的可滚动区域，同理上述实现位于页面底部footer的方式，如：flex布局、absolute定位，calc计算属性，都可转换为固定在浏览器窗口底部的方法。
 
@@ -317,6 +331,8 @@ body {
 ```
 
 **3、flex布局**
+
+兼容IE11+
 
 页面结构：
 ```
@@ -353,6 +369,8 @@ body {
 ```
 
 **4、calc计算属性**
+
+兼容IE9+
 
 页面结构：
 ```
