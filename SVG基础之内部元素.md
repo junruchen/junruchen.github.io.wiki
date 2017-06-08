@@ -129,22 +129,22 @@
 
 示例代码如下：
 ```
-/* 图一 */
+/* 图一 三次方贝塞尔曲线 */
 <svg width="200" height="200">
   <path d="M10,10 C40,5 40,140 100,100" stroke="#fb3" stroke-width="4px" fill="transparent"></path>
 </svg>
 
-/* 图二 多边形，将起点与终点连接 */
+/* 图二 三次方贝塞尔曲线，与上一条曲线相连 */
 <svg width="200" height="200">
   <path d="M10,10 C40,5 40,140 100,100 S140,180 160,160" stroke="#fb3" stroke-width="4px" fill="transparent"></path>
 </svg>
 
-/* 图三 二次贝塞尔曲线，将起点与终点连接 */
+/* 图三 二次贝塞尔曲线 */
 <svg width="200" height="200">
   <path d="M10,10 Q40,140 100,100" stroke="#fb3" stroke-width="4px" fill="transparent"></path>
 </svg>
 
-/* 图二 多边形，将起点与终点连接 */
+/* 图四 二次方贝塞尔曲线，与上一条曲线相连 */
 <svg width="200" height="200">
   <path d="M10,10 Q40,140 100,100 T160,160" stroke="#fb3" stroke-width="4px" fill="transparent"></path>
 </svg>
