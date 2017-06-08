@@ -160,11 +160,27 @@
 5. sweep-flag：绘制方向(1:顺时针 0:逆时针到终点) 
 6. x y：终点坐标
 
-如：`d="M50,50 A60 30 0 0,0 180,50 Z"`
-**注意：大写字母：表示坐标系中使用绝对坐标，小写字母：使用相对坐标（相对当前画笔所在的点）** 
+示例图：
+
+![demo.png](http://upload-images.jianshu.io/upload_images/1500315-5bf35f95531be178.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
+
+示例代码：
+```
+<svg width="500" height="500">
+    <path d="M50,50 A60 30 0 1,0 150,50 Z" stroke="#fb3" stroke-width="4px" fill="transparent"></path>
+  </svg>
+```
+分析：起点坐标（50，50），终点坐标（150，50），角度为0。角度弧线大小 large-arc-flag为1，选择大弧度，根据下面分析图，即选择红色的弧线，又绘制方向sweep-flag为0，为逆时针，即从起点沿逆时针防线绘制到终点，所以红色弧线位于下方。
+
+![分析图](http://upload-images.jianshu.io/upload_images/1500315-7bd11452437008f6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
+
+注意：当 (起点与终点之间的直线距离／2) > (椭圆的水平半径) 时，角度为0的情况下，此时椭圆会等比放大，到相等为止。
+
 
 **闭合类**参数：
 * Z：closepath，绘制直线将终点与起点连接
+
+**再次提醒：大写字母：表示坐标系中使用绝对坐标，小写字母：使用相对坐标（相对当前画笔所在的点）** 
 
 ### 文字元素
 1. text　
