@@ -39,3 +39,5 @@
 3. 透明度
 4. 字体
 5. 旋转【变换】
+## 四、SVG内部元素
+详情查看[SVG内部元素](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础之内部元素)
