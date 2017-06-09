@@ -15,6 +15,7 @@
 #### HTML相关
 * [关于 HTML HTML5](https://github.com/junruchen/junruchen.github.io/wiki/%E5%85%B3%E4%BA%8E-html--html5)
 * [SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG%E5%9F%BA%E7%A1%80)
+* [SVG基础之内部元素](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础之内部元素)
 
 #### 工具使用
 * [Git 常用命令整理](https://github.com/junruchen/junruchen.github.io/wiki/Git-%E5%91%BD%E4%BB%A4)
