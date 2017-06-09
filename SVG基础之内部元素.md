@@ -1,8 +1,11 @@
 说明：SVG概念，元素样式设置等请查看[SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础)
-## 结构元素
-1. 克隆
-2. 模版
-3. 组
+## 特殊元素
+1. 克隆元素
+2. 模版元素
+3. 组元素
+4. 隐藏元素
+5. tspan元素
+6. a超链接元素
 
 ## 图形元素
 ### 1. 矩形
@@ -182,11 +185,46 @@
 
 **再次提醒：大写字母：表示坐标系中使用绝对坐标，小写字母：使用相对坐标（相对当前画笔所在的点）** 
 
-### 文字元素
-1. text　
-2. tspan
-3. a
-4. textpath
+## 文字元素
+在svg中使用`<text></text>`标签绘制文字。
+
+示例图：
+
+![textDemo.png](http://upload-images.jianshu.io/upload_images/1500315-67ce79f2ebda5ec5.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
+
+示例代码如下：
+```
+<svg width="200" height="200">
+  <text x="10" y="10" dx="10" dy="10" textLength="100" rotate="20">示例文字</text>
+</svg>
+```
+参数说明：
+* x：文字的X坐标
+* y：文字的Y坐标
+* dx：相对于当前位置x方向的距离
+* dy：相对于当前位置y方向的距离
+* textLength：文字的显示长度（不足则拉长，反之则压缩）
+* rotate：旋转角度，也可以使用`transform="rotate(30)"`
+
+** 文本路径 **
+
+如果想实现文字沿着路径排列，可使用`< textPath ></textPath >`标签。需要提前定义好路径`path`，并指定ID，`textPath`使用`xlink:href`定义文字要匹配的路径。
+
+效果图：
+
+![textpathDemo.png](http://upload-images.jianshu.io/upload_images/1500315-22a4f32af60d8e90.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
+
+示例代码如下：
+```
+<svg width="200" height="200">
+  <path id="textPath1" d="M100,100 C140,50 140,240 200,200 S240,280 360,360" stroke="#fb3" stroke-width="4px" fill="transparent"></path>
+  <text x="10" y="10" dx="-10" dy="-10" rotate="20">
+    <textPath xlink:href="#textPath1" textLength="300">
+      很扭曲的测试示例文字
+    </textPath>
+  </text>
+</svg>
+```
 ### 滤镜元素
 1. feBlend
 2. feColorMatrix
