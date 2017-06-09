@@ -1,4 +1,3 @@
-# SVG基础 
 * 概念
 * 作用于SVG标签的属性
 * 作用于SVG内部元素的样式
@@ -23,17 +22,31 @@
 /* 引入后缀名为.svg的文件 */
 <img src="demo.svg" alt="测试svg图片">
 ```
+
 注意：svg为inline水平元素。且需要绘制的所有图形都应被包含在<svg></svg>标签内
 
 2. 贝塞尔曲线
 3. 颜色矩阵
+
 ## 二、作用于SVG标签的属性
 1. width，height
 用来控制SVG的宽度和高度
 2. viewbox
 3. preserveaspectRatio
+
 ## 三、作用于SVG内部元素的样式
-说明：可使用style，class 或者直接写在标签上
+SVG支持使用**css选择器**给元素添加样式，如：
+
+```
+/* 定义样式 */
+.rectStyle {
+  fill: yellow;
+}
+<svg width="200" height="200">
+  <rect class="rectStyle" width="20" height="20"></rect>
+</svg>
+```
+
 1. 填充
 2. 边框
 3. 透明度
