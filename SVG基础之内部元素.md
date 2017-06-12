@@ -1,12 +1,88 @@
 说明：SVG概念，元素样式设置等请查看[SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础)
 ## 特殊元素
-1. 克隆元素
-2. 模版元素
-3. 组元素
-4. 隐藏元素
+1. 克隆元素 use
+2. 模版元素 symbol
+3. 组元素 g
+4. 隐藏元素  clipPath
 5. tspan元素
 6. a超链接元素
-7. mark标记元素
+7. defs definitions缩写 用来定义可重复利用的图形元素
+### 8. mark 标记元素
+可依附于`<path> <line> <polyline> <polygon>`元素上，写在`<des></des>`标签内部，常见的用法是为线段添加箭头。当然也可以为图形元素添加其他内容(如终点处添加圆形、矩形等)
+示例图：
+
+![markDemo1.png](http://upload-images.jianshu.io/upload_images/1500315-482846a6a64c93d1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/200)
+
+示例代码如下：
+```
+<svg width="200" height="200">
+  <defs>
+    <marker 
+      id="markerDemo1"
+      viewBox="0 0 12 12"
+      refX= "6"
+      refY="6"
+      markerUnits="strokeWidth"
+      markerWidth="12"
+      markerHeight="12"
+      orient="auto">
+     <path d="M2,2 L10,6 L2,10 L4,6 L2,2" fill="black"></path>
+    </marker>
+  </defs>
+
+  <line 
+    x1="10" y1="10" 
+    x2="160" y2="160"
+    stroke="blue" stroke-width="2"
+    marker-end="url(#markerDemo1)"></line>
+</svg>
+```
+参数说明：
+* viewBox：坐标系区域
+* refX refY：viewBox内的基准点，绘制时该点在线上
+* makerUnits：标记大小的基准，取值有两个[ strokeWidth| userSpaceOnUse ]，可以是以线的宽度为基准，也可选择以线前端的大小为基准。标记大小根据基准等比放大或者缩小
+* markerWidth markerHeight：标记的大小
+* orient：绘制方向，auto或者角度值
+* id：标记ID
+
+分析图：
+
+![分析图.png](http://upload-images.jianshu.io/upload_images/1500315-880da83d8875dac7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
+
+在使用`marker`绘制的箭头时，可使用`marker-start`，`marker-mid`，`marker-end`来控制箭头的位置。
+* marker-start：路径起点处绘制箭头
+* marker-mid：路径所有的中间端点处绘制箭头，没有中间点，则该属性无效，如上图中的直线，只有终点和起点，使用该属性无效
+* marker-end：路径终点处绘制箭头
+
+多个箭头效果图：
+
+![markerDemo2.png](http://upload-images.jianshu.io/upload_images/1500315-420678fef2844d8f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
+
+代码：
+```
+<svg width="200" height="200">
+  <defs>
+    <marker 
+      id="markerDemo2"
+      viewBox="0 0 12 12"
+      refX= "6"
+      refY="6"
+      markerUnits="strokeWidth"
+      markerWidth="12"
+      markerHeight="12"
+      orient="auto">
+     <path d="M2,2 L10,6 L2,10 L4,6 L2,2" fill="black"></path>
+    </marker>
+  </defs>
+
+  <path 
+    d="M20,70 T80,100 T160,80 T300,120 T200,90"     
+    stroke="blue" stroke-width="2" fill="transparent"
+    marker-start="url(#markerDemo2)"
+    marker-mid="url(#markerDemo2)"
+    marker-end="url(#markerDemo2)"></path>
+</svg>
+```
 
 ## 图形元素
 ### 1. 矩形
