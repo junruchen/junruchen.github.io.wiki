@@ -1,10 +1,27 @@
 说明：SVG概念，元素样式设置等请查看[SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础)
-# 目录
-## [图形元素](#tuxing)
-## [文字元素](#wenzi)
+### 目录
+* [图形元素](#tuxing)
+  * [矩形](#rect)
+  * [圆形](#circle)
+  * [椭圆形](#ellipse)
+  * [线段](#line)
+  * [折线与多边形](#polyline)
+  * [路径](#path)
+* [文字元素](#wenzi)
+* [特殊元素](#teshu)
+  * [克隆](#use)
+  * [模版](#symbol)
+  * [组](#g)
+  * [隐藏元素](#clipPath)
+  * [tspan元素](#tspan)
+  * [超链接](#a)
+  * [defs元素](#defs)
+  * [标记元素](#marker)
+* [滤镜元素](#lvjing)
+* [渐变元素](#jianbian)
 
 ## <h2 id="tuxing">图形元素</h2>
-### 1. 矩形
+### <h3 id="rect">1. 矩形</h3>
 矩形使用`<rect></rect>`标签进行绘制
 
 示例图：
@@ -27,7 +44,7 @@
 
 说明：fill用来设置填充颜色，在文章[SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础)已进行详细说明，这里不做更多解释
 
-### 2. 圆形
+### <h3 id="circle">2. 圆形</h3>
 圆形使用`<circle></circle>`标签进行绘制
 
 示例图：
@@ -45,7 +62,7 @@
 * y：圆心的y坐标
 * r：半径
 
-### 3. 椭圆形
+###<h3 id="ellipse"> 3. 椭圆形</h3>
 椭圆形使用`<ellipse></ellipse>`标签进行绘制，与圆形的绘制方法类似。
 
 示例图：
@@ -64,7 +81,7 @@
 * rx：水平方向上的半径
 * ry：垂直方向上的半径
 
-### 4. 线段
+### <h3 id="line">4. 线段</h3>
 线段使用`<line></line>`标签进行绘制
 
 示例代码如下：
@@ -79,7 +96,7 @@
 * x2：终点的x坐标
 * y2：终点的y坐标
 
-### 5. 折线与多边形
+### 5. <h3 id="polyline">折线与多边形</h3>
 折线与多边形的绘制方法类似，都是用points属性设置各个点的坐标。
 
 折线使用`<polyline></polyline>`标签进行绘制，而多边形使用`<polygon></polygon>`标签进行绘制，且多边形会将起点与终点连接起来，折线不会。
@@ -103,7 +120,7 @@
 参数说明：
 * points：设置各个点的坐标，各组坐标之间使用**空格**分割，x坐标与y坐标之间使用**逗号**分割
 
-### 6. 路径
+### <h3 id="path">6. 路径</h3>
 路径使用`<path></path>`标签进行绘制，使用`d`属性控制路径的类型及绘制。路径的功能最多，前面的所有图形均可使用路径进行绘制。
 
 `d`属性值的书写格式有两种，可以使用逗号分割坐标，如：`d="M10, 10"`，也可使用空格的形式，如：`d="M 10 10"`
@@ -221,8 +238,8 @@
   </text>
 </svg>
 ```
-## 特殊元素
-### 1. 克隆元素 use
+## <h2 id="teshu">特殊元素</h2>
+### <h3 id="use">1. 克隆元素 use</h3>
 `use`标签用来克隆其他元素，克隆后的元素不能修改样式。
 示例图：
 
@@ -244,7 +261,7 @@
 * y：相对被克隆元素y轴偏移量
 * xlink:href：指向被克隆元素的ID
 
-### 2. 模版元素 symbol
+###  <h3 id="symbol">2. 模版元素 symbol</h3>
 `symbol`标签用定义模版，需要结合`use`标签使用，模版在未被使用之前，不会展示在页面上。模版内部可包含多个元素
 
 示例代码：
@@ -260,7 +277,7 @@
   </svg>
 ```
 
-### 3. 组元素 g
+###  <h3 id="g">3. 组元素 g</h3>
 `group`的简写，用来分组，组内所有的元素都会继承`g`的属性，也可以和`use`标签结合使用
 
 示例代码：
@@ -274,9 +291,9 @@
 ```
 `g`标签内部的两个矩形，都会继承`g`标签的样式。
 
-### 4. 隐藏元素 <clipPath></clipPath>
+###  <h3 id="clipPath">4. 隐藏元素 clipPath</h3>
 `<clipPath></clipPath>`标签内部的内容不会被显示
-### 5. tspan元素
+###  <h3 id="tspan">5. tspan元素</h3>
 类似`span`标签，如果想为`text`内文字单独设计样式，可使用 `tspan`标签
 示例图：
 
@@ -290,7 +307,7 @@
   </text>
 </svg>
 ```
-### 6. 超链接元素 
+###  <h3 id="a">6. 超链接元素 </h3>
 类似` a `，使用`xlink:href`指定链接地址
 如：
 ```
@@ -302,10 +319,10 @@ target="_blank">
 </svg>
 ```
 
-### 7. 可重复利用的图形元素 defs
+###  <h3 id="refs">7. 可重复利用的图形元素 defs</h3>
 `definitions`缩写，用来定义可重复利用的元素，使用场景如使用`marker`实现线段箭头（见下文 8. 标记元素marker），渐变效果实现等等
 
-### 8. 标记元素marker
+###  <h3 id="marker">8. 标记元素marker</h3>
 可依附于`<path> <line> <polyline> <polygon>`元素上，写在`<des></des>`标签内部，常见的用法是为线段添加箭头。当然也可以为图形元素添加其他内容(如终点处添加圆形、矩形等)
 示例图：
 
@@ -382,7 +399,7 @@ target="_blank">
 </svg>
 ```
 
-## 滤镜元素
+## <h2 id="lvjing">滤镜元素</h2>
 ### 1. feBlend
 ### 2. feColorMatrix
 ### 3. feComponentTransfer
@@ -403,7 +420,7 @@ target="_blank">
 ### 18. fePointLight
 ### 19. feSpotLight
 
-## 渐变元素
+## <h2 id="jianbian">渐变元素</h2>
 渐变代码写在`defs`标签内部，其他元素使用`url`来指定使用的渐变ID
 ### 1. 线性渐变 linearGradient
 
