@@ -24,7 +24,7 @@
 <img src="demo.svg" alt="测试svg图片">
 ```
 
-注意：svg为inline水平元素。且需要绘制的所有图形都应被包含在<svg></svg>标签内
+注意：svg为inline水平元素。且需要绘制的所有图形都应被包含在`<svg></svg>`标签内
 
 ### 2. 贝塞尔曲线
 ### 3. 颜色矩阵
@@ -58,37 +58,87 @@ SVG支持使用**css选择器**给元素添加样式，如：
   <rect style="fill: yellow;" width="20" height="20"></rect>
 </svg>
 ```
-常见样式说明：
+**常见样式说明：**
 ### 1. 填充
 * fill：定义填充颜色以及文字颜色
 * fill-opacity：定义填充颜色的透明度
-* fill-rule：指定填充规则，取值：[nonzero | evenodd | inherit]，默认值为nonzero。
-  * nonzero： 非零，判断每一个点是否位于图形内部，只有位于图形内部的点才可进行填充。该规则判断点任意方向的射线与图形路径的相交情况，默认为数值0，射线从左到右时，每穿过一条路径，数值加1；从右到左时，每穿过一条路径，数值减1，最后结果若为0，则表示点不在图形内部，不能填充。
-  * evenodd：奇偶，判断每一个点是否位于图形内部，只有位于图形内部的点才可进行填充。该规则判断点任意方向的射线与图形路径的相交情况，相交个数为奇数，则点在图形内部，可进行填充；反之在外部，不进行填充。
+* fill-rule：指定采用的填充规则，符合填充规则 [即位于图形内部的点] 的才可被填充，取值：`[nonzero | evenodd | inherit]`，默认值为`nonzero`。
+  * nonzero： 该规则判断点任意方向的射线与图形路径的相交情况，默认为数值0，射线从左到右时，每穿过一条路径，数值加1；从右到左时，每穿过一条路径，数值减1，最后结果若为0，则表示点不在图形内部，不能填充。
+  * evenodd：该规则判断点任意方向的射线与图形路径的相交情况，相交个数为奇数，则点在图形内部，可进行填充；反之在外部，不进行填充。
 
 ### 2. 边框
 * stroke：边框颜色
 * stroke-width：边框宽度
-* stroke-opacity：边框透明度，取值 [ 0, 1 ]
-* stroke-linecap：边框端点样式, 取值：[ butt | round | square ]
-* stroke-dasharray：
-* stroke-dashoffset：
-* stroke-linejoin：
-* stroke-miterlimit：
+* stroke-opacity：边框透明度，取值`[ 0, 1 ]`
+* stroke-linecap：单条线端点样式，一般应用于直线或者路径， 取值：`[ butt | square | round ]`，分别是对接、方形和圆形
+
+![linecapDemo.png](http://upload-images.jianshu.io/upload_images/1500315-c91ffabd972246e9.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/200)
+
+* stroke-dasharray：虚线边框，可设置每段虚线的长度和间隔，之间使用逗号分隔或者空格分隔，如：`stroke-dasharray="10, 5, 5, 10"`
+
+![dasharrayDemo.png](http://upload-images.jianshu.io/upload_images/1500315-28e03515f3eaf001.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/200)
+
+* stroke-dashoffset：设置虚线描边偏移量，使图案向前移动，如：
+
+```
+<line x1="200" y1="200" x2="400" y2="200"
+          stroke="red" stroke-width="5" stroke-linecap="butt"
+          stroke-dasharray="20 5 5 10"></line>
+
+<line x1="200" y1="220" x2="400" y2="220"
+          stroke="red" stroke-width="5" stroke-linecap="butt"
+          stroke-dasharray="20 5 5 10"
+          stroke-dashoffset="10"></line>
+```
+虚线的样式为` 20 5 5 10`，偏移量为`10`，根据下图可发现第二个虚线，整体向前移动了10个单位
+
+![dashoffsetDemo.png](http://upload-images.jianshu.io/upload_images/1500315-e561ca1069e5faab.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
+
+
+* stroke-linejoin：两条线段之间衔接点的样式，取值：`[ miter | round | bevel ]`，分别是尖角(图左一)、圆角(图左二)和斜角(图左三)
+
+![linejoinDemo.png](http://upload-images.jianshu.io/upload_images/1500315-636f967fd4936a85.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
+
+* stroke-miterlimit：默认值`4`，当`miterLength / stroke-width < stroke-miterlimit`时，`stroke-linejoin`值会变成换成`bevel`斜角。如下图中，stroke-width为15，根据计算公式，miterLength ／ stroke-width 约等于5.2，即当`stroke-miterlimit`小于6时，stroke-linejoin值会变成bevel斜角。
+
+![miterlimitdDemo1.png](http://upload-images.jianshu.io/upload_images/1500315-f46d7237efb72267.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
+![miterlimitdDemo2.png](http://upload-images.jianshu.io/upload_images/1500315-dc554e638171b8c1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
+
+示例代码：
+
+```
+<polyline points="-20,500 60,60 140,500" 
+              stroke="black" stroke-linejoin="miter"
+              stroke-miterlimit="6"              
+              stroke-width="15"
+              fill="none" />
+
+<polyline points="-20,700 60,260 140,700" 
+              stroke="black" stroke-linejoin="miter"
+              stroke-miterlimit="5"
+              stroke-width="15"
+              fill="none" />
+```
 
 ### 3. 透明度
 * opacity：定义整个图形元素透明度
 
 ### 4. 字体
-*  font-size：
-* font-family：
-* font-weight :
-* font-style：
-* text-decoration：
+*  font-size：字体大小
+* font-family：字体系列的名称
+* font-weight : 字体粗细
+* font-style：字体样式，斜体或正常
+* text-decoration：下划线样式
 
-### 5. 旋转【变换】
-* transition：
-* rotate
+### 5. 变换
+基本概念同css
+* transform：同css，默认以左上角为旋转中心，如：`transform="rotate(30)"`
+* transform-origin：同css，设置旋转等操作中心
+* rotate：设置文字元素中每个文字的旋转角度，正值为顺时针旋转，**注意区分rotate与transform中的rotate**，如：`rotate="30"`
+
+![rotateDemo.png](http://upload-images.jianshu.io/upload_images/1500315-207494bd029abe3f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
+
+而transform中的rotate是对整个元素进行旋转操作。
 
 ## 四、SVG内部元素
 详情查看[SVG内部元素](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础之内部元素)
