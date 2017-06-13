@@ -1,7 +1,7 @@
 说明：SVG概念，元素样式设置等请查看[SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础)
 # 目录
 ## [图形元素](*tuxing)
-## [文本元素](*text)
+## [文本元素](#text)
 
 ## <h2 id="tuxing">图形元素</h2>
 ### 1. 矩形
