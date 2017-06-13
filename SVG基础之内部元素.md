@@ -1,89 +1,4 @@
 说明：SVG概念，元素样式设置等请查看[SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础)
-## 特殊元素
-### 1. 克隆元素 use
-### 2. 模版元素 symbol
-### 3. 组元素 g
-### 4. 隐藏元素  clipPath
-### 5. tspan元素
-### 6. a超链接元素
-### 7. defs definitions缩写 用来定义可重复利用的图形元素
-### 8. mark 标记元素
-可依附于`<path> <line> <polyline> <polygon>`元素上，写在`<des></des>`标签内部，常见的用法是为线段添加箭头。当然也可以为图形元素添加其他内容(如终点处添加圆形、矩形等)
-示例图：
-
-![markDemo1.png](http://upload-images.jianshu.io/upload_images/1500315-482846a6a64c93d1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/200)
-
-示例代码如下：
-```
-<svg width="200" height="200">
-  <defs>
-    <marker 
-      id="markerDemo1"
-      viewBox="0 0 12 12"
-      refX= "6"
-      refY="6"
-      markerUnits="strokeWidth"
-      markerWidth="12"
-      markerHeight="12"
-      orient="auto">
-     <path d="M2,2 L10,6 L2,10 L4,6 L2,2" fill="black"></path>
-    </marker>
-  </defs>
-
-  <line 
-    x1="10" y1="10" 
-    x2="160" y2="160"
-    stroke="blue" stroke-width="2"
-    marker-end="url(#markerDemo1)"></line>
-</svg>
-```
-参数说明：
-* viewBox：坐标系区域
-* refX refY：viewBox内的基准点，绘制时该点在线上
-* makerUnits：标记大小的基准，取值有两个[ strokeWidth| userSpaceOnUse ]，可以是以线的宽度为基准，也可选择以线前端的大小为基准。标记大小根据基准等比放大或者缩小
-* markerWidth markerHeight：标记的大小
-* orient：绘制方向，auto或者角度值
-* id：标记ID
-
-分析图：
-
-![分析图.png](http://upload-images.jianshu.io/upload_images/1500315-880da83d8875dac7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
-
-在使用`marker`绘制的箭头时，可使用`marker-start`，`marker-mid`，`marker-end`来控制箭头的位置。
-* marker-start：路径起点处绘制箭头
-* marker-mid：路径所有的中间端点处绘制箭头，没有中间点，则该属性无效，如上图中的直线，只有终点和起点，使用该属性无效
-* marker-end：路径终点处绘制箭头
-
-多个箭头效果图：
-
-![markerDemo2.png](http://upload-images.jianshu.io/upload_images/1500315-420678fef2844d8f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
-
-代码：
-```
-<svg width="200" height="200">
-  <defs>
-    <marker 
-      id="markerDemo2"
-      viewBox="0 0 12 12"
-      refX= "6"
-      refY="6"
-      markerUnits="strokeWidth"
-      markerWidth="12"
-      markerHeight="12"
-      orient="auto">
-     <path d="M2,2 L10,6 L2,10 L4,6 L2,2" fill="black"></path>
-    </marker>
-  </defs>
-
-  <path 
-    d="M20,70 T80,100 T160,80 T300,120 T200,90"     
-    stroke="blue" stroke-width="2" fill="transparent"
-    marker-start="url(#markerDemo2)"
-    marker-mid="url(#markerDemo2)"
-    marker-end="url(#markerDemo2)"></path>
-</svg>
-```
-
 ## 图形元素
 ### 1. 矩形
 矩形使用`<rect></rect>`标签进行绘制
@@ -302,6 +217,167 @@
   </text>
 </svg>
 ```
+## 特殊元素
+### 1. 克隆元素 use
+`use`标签用来克隆其他元素，克隆后的元素不能修改样式。
+示例图：
+
+![useDemo.png](http://upload-images.jianshu.io/upload_images/1500315-b28cc14485d07e15.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
+
+示例代码：
+```
+<svg>
+  <rect id="rect1"
+        x="10" y="10" width="100" height="100"
+        stroke="#5588aa" stroke-width="5"
+        fill="transparent"
+  ></rect>
+  <use x="20" y="20" xlink:href="#rect1"></use>
+  </svg>
+```
+参数说明：
+* x：相对被克隆元素x轴偏移量
+* y：相对被克隆元素y轴偏移量
+* xlink:href：指向被克隆元素的ID
+
+### 2. 模版元素 symbol
+`symbol`标签用定义模版，需要结合`use`标签使用，模版在未被使用之前，不会展示在页面上。模版内部可包含多个元素
+
+示例代码：
+```
+<svg>
+  <symbol id="template1">
+    <rect x="10" y="10" width="100" height="100"
+          stroke="#5588aa" stroke-width="5"
+          fill="transparent"
+    ></rect>
+  </symbol>
+  <use x="20" y="20" xlink:href="#template1"></use>
+  </svg>
+```
+
+### 3. 组元素 g
+`group`的简写，用来分组，组内所有的元素都会继承`g`的属性，也可以和`use`标签结合使用
+
+示例代码：
+```
+<svg>
+  <g stroke="#5588aa" stroke-width="5" fill="transparent">
+    <rect x="10" y="10" width="100" height="100"></rect>
+    <rect x="120" y="120" width="100" height="100"></rect>
+  </g>
+  </svg>
+```
+`g`标签内部的两个矩形，都会继承`g`标签的样式。
+
+### 4. 隐藏元素 <clipPath></clipPath>
+`<clipPath></clipPath>`标签内部的内容不会被显示
+### 5. tspan元素
+类似`span`标签，如果想为`text`内文字单独设计样式，可使用 `tspan`标签
+示例图：
+
+![tspanDemo.png](http://upload-images.jianshu.io/upload_images/1500315-ee713e3025e95550.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
+
+示例代码：
+```
+<svg>
+  <text x="100" y="100" stroke="#5588aa" textLength="200">
+    测试文字<tspan stroke="#ffbb33">单独</tspan>样式
+  </text>
+</svg>
+```
+### 6. 超链接元素 
+类似` a `，使用`xlink:href`指定链接地址
+如：
+```
+<svg height="30" width="200">
+  <a xlink:href="https://github.com/junruchen/junruchen.github.io/wiki/SVG基础" 
+target="_blank">
+    <text x="100" y="100" fill="#ffbb33">SVG基础</text>
+  </a>
+</svg>
+```
+
+### 7. 可重复利用的图形元素 defs
+`definitions`缩写，用来定义可重复利用的元素，使用场景如使用`marker`实现线段箭头（见下文 8. 标记元素marker）等
+
+### 8. 标记元素marker
+可依附于`<path> <line> <polyline> <polygon>`元素上，写在`<des></des>`标签内部，常见的用法是为线段添加箭头。当然也可以为图形元素添加其他内容(如终点处添加圆形、矩形等)
+示例图：
+
+![markDemo1.png](http://upload-images.jianshu.io/upload_images/1500315-482846a6a64c93d1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/200)
+
+示例代码如下：
+```
+<svg width="200" height="200">
+  <defs>
+    <marker 
+      id="markerDemo1"
+      viewBox="0 0 12 12"
+      refX= "6"
+      refY="6"
+      markerUnits="strokeWidth"
+      markerWidth="12"
+      markerHeight="12"
+      orient="auto">
+     <path d="M2,2 L10,6 L2,10 L4,6 L2,2" fill="black"></path>
+    </marker>
+  </defs>
+
+  <line 
+    x1="10" y1="10" 
+    x2="160" y2="160"
+    stroke="blue" stroke-width="2"
+    marker-end="url(#markerDemo1)"></line>
+</svg>
+```
+参数说明：
+* viewBox：坐标系区域
+* refX refY：viewBox内的基准点，绘制时该点在线上
+* makerUnits：标记大小的基准，取值有两个[ strokeWidth| userSpaceOnUse ]，可以是以线的宽度为基准，也可选择以线前端的大小为基准。标记大小根据基准等比放大或者缩小
+* markerWidth markerHeight：标记的大小
+* orient：绘制方向，auto或者角度值
+* id：标记ID
+
+分析图：
+
+![分析图.png](http://upload-images.jianshu.io/upload_images/1500315-880da83d8875dac7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
+
+在使用`marker`绘制的箭头时，可使用`marker-start`，`marker-mid`，`marker-end`来控制箭头的位置。
+* marker-start：路径起点处绘制箭头
+* marker-mid：路径所有的中间端点处绘制箭头，没有中间点，则该属性无效，如上图中的直线，只有终点和起点，使用该属性无效
+* marker-end：路径终点处绘制箭头
+
+多个箭头效果图：
+
+![markerDemo2.png](http://upload-images.jianshu.io/upload_images/1500315-420678fef2844d8f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
+
+代码：
+```
+<svg width="200" height="200">
+  <defs>
+    <marker 
+      id="markerDemo2"
+      viewBox="0 0 12 12"
+      refX= "6"
+      refY="6"
+      markerUnits="strokeWidth"
+      markerWidth="12"
+      markerHeight="12"
+      orient="auto">
+     <path d="M2,2 L10,6 L2,10 L4,6 L2,2" fill="black"></path>
+    </marker>
+  </defs>
+
+  <path 
+    d="M20,70 T80,100 T160,80 T300,120 T200,90"     
+    stroke="blue" stroke-width="2" fill="transparent"
+    marker-start="url(#markerDemo2)"
+    marker-mid="url(#markerDemo2)"
+    marker-end="url(#markerDemo2)"></path>
+</svg>
+```
+
 ## 滤镜元素
 ### 1. feBlend
 ### 2. feColorMatrix
