@@ -1,12 +1,12 @@
 说明：SVG概念，元素样式设置等请查看[SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础)
 ## 特殊元素
-1. 克隆元素 use
-2. 模版元素 symbol
-3. 组元素 g
-4. 隐藏元素  clipPath
-5. tspan元素
-6. a超链接元素
-7. defs definitions缩写 用来定义可重复利用的图形元素
+### 1. 克隆元素 use
+### 2. 模版元素 symbol
+### 3. 组元素 g
+### 4. 隐藏元素  clipPath
+### 5. tspan元素
+### 6. a超链接元素
+### 7. defs definitions缩写 用来定义可重复利用的图形元素
 ### 8. mark 标记元素
 可依附于`<path> <line> <polyline> <polygon>`元素上，写在`<des></des>`标签内部，常见的用法是为线段添加箭头。当然也可以为图形元素添加其他内容(如终点处添加圆形、矩形等)
 示例图：
@@ -302,26 +302,27 @@
   </text>
 </svg>
 ```
-### 滤镜元素
-1. feBlend
-2. feColorMatrix
-3. feComponentTransfer
-4. feComposite
-5. feConvolveMatrix
-6. feDisplacementMap
-7. feFlood
-8. feGaussianBlur
-9. feImage
-10. feMerge
-11. feMorphology
-12. feOffset
-13. feSpecularLighting
-14. feTile
-15. feTurbulence
-16. feDiffuseLighting
-17. feDistantLight
-18. fePointLight
-19. feSpotLight
-### 渐变元素
-1. 线性渐变
-2. 径向渐变
+## 滤镜元素
+### 1. feBlend
+### 2. feColorMatrix
+### 3. feComponentTransfer
+### 4. feComposite
+### 5. feConvolveMatrix
+### 6. feDisplacementMap
+### 7. feFlood
+### 8. feGaussianBlur
+### 9. feImage
+### 10. feMerge
+### 11. feMorphology
+### 12. feOffset
+### 13. feSpecularLighting
+### 14. feTile
+### 15. feTurbulence
+### 16. feDiffuseLighting
+### 17. feDistantLight
+### 18. fePointLight
+### 19. feSpotLight
+
+## 渐变元素
+### 1. 线性渐变
+### 2. 径向渐变
