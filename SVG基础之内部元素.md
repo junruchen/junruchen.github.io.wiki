@@ -299,7 +299,7 @@ target="_blank">
 ```
 
 ### 7. 可重复利用的图形元素 defs
-`definitions`缩写，用来定义可重复利用的元素，使用场景如使用`marker`实现线段箭头（见下文 8. 标记元素marker）等
+`definitions`缩写，用来定义可重复利用的元素，使用场景如使用`marker`实现线段箭头（见下文 8. 标记元素marker），渐变效果实现等等
 
 ### 8. 标记元素marker
 可依附于`<path> <line> <polyline> <polygon>`元素上，写在`<des></des>`标签内部，常见的用法是为线段添加箭头。当然也可以为图形元素添加其他内容(如终点处添加圆形、矩形等)
@@ -400,5 +400,52 @@ target="_blank">
 ### 19. feSpotLight
 
 ## 渐变元素
-### 1. 线性渐变
-### 2. 径向渐变
+渐变代码写在`defs`标签内部，其他元素使用`url`来指定使用的渐变ID
+### 1. 线性渐变 linearGradient
+
+示例图：
+
+![linearGradientDemo.png](http://upload-images.jianshu.io/upload_images/1500315-ff531bcdfdf85fd1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
+示例代码：
+```
+<svg>
+   <defs>
+     <linearGradient id="demo1"
+                     x1="0%" y1="0%"
+                     x2="0%" y2="100%">
+       <stop offset="0%" stop-color="#5588aa" stop-opacity="1" />          
+       <stop offset="100%" stop-color="#ffbb33" stop-opacity="1" />
+     </linearGradient>
+   </defs>
+   <rect x="20" y="20" width="100" height="100" fill="url(#demo1)"></rect>
+ </svg>
+```
+参数说明：
+* x1 y1 x2 y2：定义渐变的方向
+* `stop`标签：`offset`用来指定渐变位置，`stop-color`用来指定该位置的颜色，`stop-opacity`用来控制颜色透明度，可以设置多个`stop`标签
+
+注意：
+* 当y1和y2相等，而x1和x2不等时，生成水平渐变色
+* 当y1和y2不等，而x1和x2相等时，生成垂直渐变色
+* 当y1和y2不等，而x1和x2也不等，生成斜向渐变色
+
+如 `x1="50%" x2="30%" y1="0%" y2="0%"`：
+
+![demo.png](http://upload-images.jianshu.io/upload_images/1500315-0ac556ed9c39b1a9.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
+
+### 2. 径向渐变 radialGradient
+示例图：
+![demo2.png](http://upload-images.jianshu.io/upload_images/1500315-109844b7e83c226a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
+
+示例代码：
+```
+<svg>
+  <defs>
+    <radialGradient id="demo2" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="0%"  stop-color="#5588aa"/>
+      <stop offset="100%" stop-color="#ffbb33"/>
+    </radialGradient>
+  </defs>
+  <rect x="20" y="20" width="100" height="100" fill="url(#demo2)"></rect>
+</svg>
+```
