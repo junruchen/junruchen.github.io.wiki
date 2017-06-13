@@ -1,7 +1,7 @@
 说明：SVG概念，元素样式设置等请查看[SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础)
 # 目录
-## [图形元素](*tuxing)
-## [文本元素](#text)
+## [图形元素](#tuxing)
+## [文字元素](#wenzi)
 
 ## <h2 id="tuxing">图形元素</h2>
 ### 1. 矩形
@@ -181,7 +181,7 @@
 
 **再次提醒：大写字母：表示坐标系中使用绝对坐标，小写字母：使用相对坐标（相对当前画笔所在的点）** 
 
-## <h2 id="text">文字元素</h2>
+## <h2 id="wenzi">文字元素</h2>
 在svg中使用`<text></text>`标签绘制文字。
 
 示例图：
