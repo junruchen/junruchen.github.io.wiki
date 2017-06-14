@@ -129,6 +129,7 @@ SVG支持使用**css选择器**给元素添加样式，如：
 * font-weight : 字体粗细
 * font-style：字体样式，斜体或正常
 * text-decoration：下划线样式
+* text-anchor：设置文本的排列属性，属性值`[start | middle | end | inherit]`，如：middle表示，将文字定位原点移动至文字中心。
 
 ### 5. 变换
 基本概念同css
