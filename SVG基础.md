@@ -4,7 +4,7 @@
 * [SVG内部元素](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础之内部元素)
 
 ## 一、概念
-该部分主要说明**SVG**、**贝塞尔曲线**以及**颜色矩阵**的基本概念以及使用，以便于对其他SVG基础元素的理解。
+该部分主要说明**SVG**的一些基本概念，以便于对其他SVG基础元素的理解。
 ### 1. SVG (Scalable Vector Graphics 可伸缩矢量图形)
 * 使用XML格式定义图形；
 * 用来定义web上使用的矢量图；
