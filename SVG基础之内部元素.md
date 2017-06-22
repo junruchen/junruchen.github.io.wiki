@@ -415,6 +415,47 @@ target="_blank">
 
 
 ## 滤镜元素
+使用`filter`标签来标记滤镜，需放在`defs`标签内部，其他元素通过ID引用滤镜。
+如：
+
+```
+<svg height="110" width="110">
+  <defs>
+    <filter id="f1" x="0" y="0">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="15" />
+    </filter>
+  </defs>
+  <rect width="90" height="90" stroke="green" stroke-width="3"  fill="yellow" filter="url(#f1)" />
+</svg>
+```
+说明：
+1. filter：引用的滤镜
+2. x y 用来定义滤镜相对于图形元素的位置，如：x="0.2"，相当于图形元素宽度的20%，也可以使用百分比表示。
+3. feGaussianBlur：`feGaussianBlur `表示模糊滤镜
+4. in：应用的对象，[SourceGraphic | SourceAlpha]，SourceGraphic表示效果应用于整个RGBA图像，SourceAlpha表示使用alpha通道进行效果处理。
+5. in2：in3... 应用多个对象，in2="某对象"，使用result输出的对象
+6. result：输出对象
+7. stdDeviation：定义模糊程度
+
+如：
+```
+<svg height="120" width="120">
+  <defs>
+    <filter id="f1" x="0" y="0" width="200%" height="200%">
+      <feOffset result="offOut" in="SourceGraphic" dx="20" 
+dy="20" />
+      <feBlend in="SourceGraphic" in2="offOut" 
+mode="normal" />
+    </filter>
+  </defs>
+  <rect width="90" height="90" stroke="green" stroke-width="3"
+  fill="yellow" filter="url(#f1)" />
+</svg>
+```
+效果图：
+
+![filter.png](http://upload-images.jianshu.io/upload_images/1500315-04436afc2b62e5eb.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
+
 ### 1. feBlend
 ### 2. feColorMatrix
 ### 3. feComponentTransfer
