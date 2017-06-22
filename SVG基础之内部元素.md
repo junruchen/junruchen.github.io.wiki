@@ -1,3 +1,4 @@
+# SVG基础之内部元素
 说明：SVG概念，元素样式设置等请查看[SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础)
 ### 目录
 * 图形元素
@@ -386,6 +387,34 @@ target="_blank">
 </svg>
 ```
 
+### 9. 笔刷元素 pattern
+可用来制作纹理背景，写在`<defs></defs>`标签内部。
+
+示例图：
+
+![patternDemo.png](http://upload-images.jianshu.io/upload_images/1500315-d2c2c16c5c68252a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
+
+代码：
+```
+ <svg>
+  <defs>
+    <pattern id="p1" x="0" y="0" width="0.2" height="0.2">
+      <circle cx="10" cy="10" r="5" fill="#fb3"></circle>
+      <rect x="18" y="18" width="10" height="10" fill="#58a"></rect>
+      <polygon points="30 10 60 50 0 50" fill="#58a"></polygon>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="200" height="200" fill="url(#p1)"</rect>
+</svg>
+```
+
+参数说明：
+* x y：笔刷的坐标
+* width height：笔刷的大小，上述例子中，0.2表示占rect图形元素的50%，也可以使用百分比表示。
+* patternUnits：指定`pattern`标签上的单位计算，取值：`[objectBoundingBox | userSpaceOnUse]`，`objectBoundingBox`表示想对图形自身坐标系计算，`userSpaceOnUse`表示想对原始坐标系计算
+* patternContentUnits：指定`pattern`标签内部的元素长度、位置的单位计算，取值：`[objectBoundingBox | userSpaceOnUse]`，`objectBoundingBox`表示想对图形自身坐标系计算，`userSpaceOnUse`表示想对原始坐标系计算
+
+
 ## 滤镜元素
 ### 1. feBlend
 ### 2. feColorMatrix
@@ -430,6 +459,10 @@ target="_blank">
 ```
 参数说明：
 * x1 y1 x2 y2：定义渐变的方向
+* gradientUnits：用来控制x1 y1 x2 y2的参照对象，取值：[objectBoundingBox | userSpaceOnUse]，objectBoundingBox：默认值，表示参考图形自身坐标系计算；userSpaceOnUse表示参考原始坐标系计算。如下图，均用`x1="0" y1="0" x2="0" y2="10%"`，第一个使用`objectBoundingBox`参考自身坐标系，`y2="10%"`计算的数值大，所以渐变区域也要大。
+
+![gradientUnits.png](http://upload-images.jianshu.io/upload_images/1500315-2d3d9c78b09fd24d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
+
 * `stop`标签：`offset`用来指定渐变位置，`stop-color`用来指定该位置的颜色，`stop-opacity`用来控制颜色透明度，可以设置多个`stop`标签
 
 注意：
@@ -457,3 +490,10 @@ target="_blank">
   <rect x="20" y="20" width="100" height="100" fill="url(#demo2)"></rect>
 </svg>
 ```
+
+参数说明：
+* cx cy：定义渐变的圆心
+* r：定义渐变半径
+* fx fy：定义渐变的焦点，可实现类似聚光灯的效果
+* gradientUnits：用来控制cx cy r fx fy等的参照对象，取值：[objectBoundingBox | userSpaceOnUse]，与线性渐变一致。
+* `stop`标签：`offset`用来指定渐变位置，`stop-color`用来指定该位置的颜色，`stop-opacity`用来控制颜色透明度，可以设置多个`stop`标签
