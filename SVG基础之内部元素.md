@@ -274,7 +274,7 @@
     <rect x="10" y="10" width="100" height="100"></rect>
     <rect x="120" y="120" width="100" height="100"></rect>
   </g>
-  </svg>
+</svg>
 ```
 `g`标签内部的两个矩形，都会继承`g`标签的样式。
 
