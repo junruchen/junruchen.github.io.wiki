@@ -1,4 +1,3 @@
-# SVG基础之内部元素
 说明：SVG概念，元素样式设置等请查看[SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础)
 ### 目录
 * 图形元素
@@ -157,11 +156,11 @@
 
 **绘制弧线类**参数：
 * A：el liptical arc，绘制椭圆曲线到指定坐标，需设置的参数有：
-1. rx ry：x轴方向半径、y轴方向半径
-3. x-axis-rotation：x轴与水平顺时针方向夹角 
-4. large-arc-flag：角度弧线大小(1:大 0:小) 
-5. sweep-flag：绘制方向(1:顺时针 0:逆时针到终点) 
-6. x y：终点坐标
+  1. rx ry：x轴方向半径、y轴方向半径
+  2. x-axis-rotation：x轴与水平顺时针方向夹角 
+  3. large-arc-flag：角度弧线大小(1:大 0:小) 
+  4. sweep-flag：绘制方向(1:顺时针 0:逆时针到终点) 
+  5. x y：终点坐标
 
 示例图：
 
@@ -171,7 +170,7 @@
 ```
 <svg width="500" height="500">
     <path d="M50,50 A60 30 0 1,0 150,50 Z" stroke="#fb3" stroke-width="4px" fill="transparent"></path>
-  </svg>
+  </svg>    
 ```
 分析：起点坐标（50，50），终点坐标（150，50），角度为0。角度弧线大小 large-arc-flag为1，选择大弧度，根据下面分析图，即选择红色的弧线，又绘制方向sweep-flag为0，为逆时针，即从起点沿逆时针防线绘制到终点，所以红色弧线位于下方。
 
