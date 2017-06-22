@@ -30,10 +30,57 @@
 ### 3. 颜色矩阵
 
 ## 二、作用于SVG标签的属性
-1. width，height
-用来控制SVG的宽度和高度
-2. viewbox
-3. preserveaspectRatio
+### 1. width，height
+用来控制SVG视图的宽度和高度
+### 2. viewBox
+定义用户视野的位置以及大小，即定义用来观察SVG视图一个矩形区域，如：`viewBox ='20 20 100 100'`，前两个参数表示viewBox视野相对svg视图的x y坐标，后两个参数表示viewBox的大小。
+
+与svg实际大小的关系如下：
+
+![viewBox](http://upload-images.jianshu.io/upload_images/1500315-f100056d938a38fc.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
+
+如上图所示，用户可以看到的部分是蓝色的星星，而星星的另一侧是看不到的。
+
+viewBox的使用案例：
+1) 绘制矩形
+```
+<svg width="200" height="200" style="border: 2px solid #58a">
+  <rect x="30" y="30" width="100" height="100" fill="#fb3" stroke="none"></rect>
+</svg>
+```
+![rectDemo1.png](http://upload-images.jianshu.io/upload_images/1500315-ce81e58af70c7f1e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/200)
+
+2) 增加视野viewBox  `viewBox='0 0 100 100'`，相当于用户只能看到SVG视图中viewBox定义的区域，即下图红色框内区域：
+
+![rectDemo3.png](http://upload-images.jianshu.io/upload_images/1500315-c9de288eae1d2da5.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/200)
+
+最终效果图：
+
+![rectDemo2.png](http://upload-images.jianshu.io/upload_images/1500315-2def1cf878c9fd83.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/200)
+
+### 3.  preserveaspectRatio
+作用于viewBox，取值：`[参数值 | none]`有两个参数，第一个参数用来控制viewBox的对齐方式，第二个参数控制viewBox的缩放方式。另外：`none` 表示变形以充分适应svg
+
+1) 第一个参数有两个值组成，第一个值控制x轴的对齐方式，第二个轴控制y的对齐方式，如：`xMinYMin`
+参数说明：
+* xMin：与x轴左边对齐
+* xMid：与x轴中心对齐
+* xMax：与x轴右边对齐
+* YMin：与y轴上边缘对齐
+* YMid：与y轴中心对齐
+* YMax：与y轴下边缘对齐
+第二个参数取值：
+* meet：保持横纵比缩放
+* slice：保持横纵比缩放的同时以比例小的方向为准放大填满svg区域
+
+示例图：
+
+![preserveaspectRatio.png](http://upload-images.jianshu.io/upload_images/1500315-2f9fdad679a6184b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
+
+1. 图1：红色区域为不设置preserveaspectRatio时的可视区域；
+2. 图2: 采用与x轴左边对齐、与y轴上边缘对齐的方式，保持纵横比缩放；
+3. 图3：保持纵横比的同时，以比例小的方向即x轴等比放大，填充svg区域
+4. 图4：`preserveaspectRatio="none"`，变形充分适应svg
 
 ## 三、作用于SVG内部元素的样式
 SVG支持使用**css选择器**给元素添加样式，如：
