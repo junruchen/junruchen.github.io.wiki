@@ -278,8 +278,8 @@
 ```
 `g`标签内部的两个矩形，都会继承`g`标签的样式。
 
-###  4. 隐藏元素 clipPath
-`<clipPath></clipPath>`标签内部的内容不会被显示
+###  4. 剪裁元素 clipPath
+`<clipPath></clipPath>`标签内部的内容不会被显示，内容需放在`defs`标签内部，而其他元素引用时，clipPath外的内容则会被剪裁。
 ###  5. tspan元素
 类似`span`标签，如果想为`text`内文字单独设计样式，可使用 `tspan`标签
 示例图：
