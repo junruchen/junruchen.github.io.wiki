@@ -278,8 +278,27 @@
 ```
 `g`标签内部的两个矩形，都会继承`g`标签的样式。
 
-###  4. 剪裁元素 clipPath
-`<clipPath></clipPath>`标签内部的内容不会被显示，内容需放在`defs`标签内部，而其他元素引用时，clipPath外的内容则会被剪裁。
+###  4. 裁剪元素 clipPath
+`clipPath`元素主要用来剪裁元素，`clipPath`元素定义范围外的内容将不会被展示。另外要注意写在`<clipPath></clipPath>`标签内部的元素不会被显示，clipPath标签需要放在defs标签内。其他元素在引用clipPath元素时，需要使用`clip-path="url(#ID)"`。
+
+示例代码如：
+```
+<svg height="200" width="200">
+    <defs>
+      <clipPath id="clip">
+        <rect width="100" height="100"></rect>
+      </clipPath>
+    </defs>
+    <circle cx="90" cy="90" r="90" clip-path="url(#clip)" stroke="none" fill="yellow" />
+  </svg>
+```
+分析图：
+
+![clipPathDemo.png](http://upload-images.jianshu.io/upload_images/1500315-edfb2ffe237735a7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
+
+最终效果图：
+
+![clipPathDemo2.png](http://upload-images.jianshu.io/upload_images/1500315-6d7664a8541af973.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
 ###  5. tspan元素
 类似`span`标签，如果想为`text`内文字单独设计样式，可使用 `tspan`标签
 示例图：
