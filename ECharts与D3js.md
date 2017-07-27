@@ -10,4 +10,5 @@ ECharts官网的教程十分的详细，根据需要的图表类型，传入相�
 * [ECharts 主题构建工具](http://echarts.baidu.com/theme-builder/)，可构建通用主题，在初始化实例时，注册即可。
 
 ## D3 js
+* [D3 API文档](https://github.com/d3/d3/wiki)，内包含低版本、高版本的多语言文档。
 
