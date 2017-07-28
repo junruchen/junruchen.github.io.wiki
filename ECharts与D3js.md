@@ -13,7 +13,13 @@ ECharts官网的教程十分的详细，根据需要的图表类型，传入相�
 * [SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG%E5%9F%BA%E7%A1%80)，包含svg属性介绍以及svg内部元素基础内容。
 * [D3 API文档](https://github.com/d3/d3/wiki)，内包含低版本、高版本的多语言文档。
 * [D3 图表demo](https://github.com/d3/d3/wiki/Gallery)，基本的图表类型实例都能找到。
-
-
+### D3介绍
+d3js是一个可以基于数据来操作文档的JavaScript库。可以帮助你使用HTML,CSS,SVG以及Canvas来展示数据。D3遵循现有的Web标准，可以不需要其他任何框架独立运行在现代浏览器中，它结合强大的可视化组件来驱动DOM操作。
+### D3 Demo
+* [入门--散点图]()
+* [入门--矩状图]()
+* [进阶--饼图]()
+* [进阶--力导向图]()
+* [进阶--折线图](）
 
 
