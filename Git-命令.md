@@ -1,19 +1,19 @@
 # Git 命令
 Git 分布式版本控制系统
 
-### 安装成功后的配置命令
+## 1. 安装成功后的配置命令
 ```
 $ git config --global user.name "Your Name" 
 $ git config --global user.email "email@example.com"
 ```
 
-### 工作流
+## 2. 工作流
 
 1. 工作目录[Dir]，保存实际文件; ----add---->
 2. 缓存区[Index]，临时保存改动; ----commit----> 
 3. HEAD，指向最近一次提交的结果
 
-### 常用命令
+## 3. 常用命令
 ```
 $ git init      //创建仓库［master分支］
 //注意：使用命令 $ ls -ah 可以查看被隐藏的 .git 目录，该目录用来跟踪管理版本库，最好不要手动修改
