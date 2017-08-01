@@ -1,4 +1,5 @@
 Git 分布式版本控制系统
+
 ### 安装成功后的配置命令
 ```
 $ git config --global user.name "Your Name" 
@@ -8,13 +9,16 @@ $ git config --global user.email "email@example.com"
 ```
 $ git init      //创建仓库［master分支］
 //注意：使用命令 $ ls -ah 可以查看被隐藏的 .git 目录，该目录用来跟踪管理版本库，最好不要手动修改
- 
-$ git add file  //添加文件到仓库，如：$ git add newFile.txt
-$ git add -A    //添加所有文件到仓库
-
-$ git commit -m "commit message"  //提交更改到仓库，引号内为说明信息
 
 $ git status    //查看仓库状态
+ 
+$ git add file  //添加文件到仓库，如：$ git add newFile.txt
+$ git add -A    //添加所有变化到仓库，包括：修改文件，删除文件，增加新文件
+$ git add *    //添加所有变化到仓库，与 `$ git add -A` 一样
+$ git add .    //仅添加文件内容修改以及新文件到仓库，不包括被删除的文件
+$ git add -u    //仅添加已经add的文件产生的变化到仓库，不会提交新文件
+
+$ git commit -m "commit message"  //提交更改到仓库，引号内为说明信息
 
 $ git diff file //查看某个文件修改的内容，如：$ git diff newFile.txt
 
