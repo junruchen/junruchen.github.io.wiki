@@ -1,3 +1,4 @@
+# Git 命令
 Git 分布式版本控制系统
 
 ### 安装成功后的配置命令
@@ -5,6 +6,13 @@ Git 分布式版本控制系统
 $ git config --global user.name "Your Name" 
 $ git config --global user.email "email@example.com"
 ```
+
+### 工作流
+
+1. 工作目录[Dir]，保存实际文件; ----add---->
+2. 缓存区[Index]，临时保存改动; ----commit----> 
+3. HEAD，指向最近一次提交的结果
+
 ### 常用命令
 ```
 $ git init      //创建仓库［master分支］
@@ -14,7 +22,7 @@ $ git status    //查看仓库状态
  
 $ git add file  //添加文件到仓库，如：$ git add newFile.txt
 $ git add -A    //添加所有变化到仓库，包括：修改文件，删除文件，增加新文件
-$ git add *    //添加所有变化到仓库，与 `$ git add -A` 一样
+$ git add *    //添加所有变化到仓库，与 $ git add -A 一样
 $ git add .    //仅添加文件内容修改以及新文件到仓库，不包括被删除的文件
 $ git add -u    //仅添加已经add的文件产生的变化到仓库，不会提交新文件
 
@@ -106,3 +114,4 @@ $ git config --global alias.别名 命令名称   //为命令指定别名
 如：$ git config --global alias.st status
 如：$ git config --global alias.unstage 'reset HEAD'
 ```
+
