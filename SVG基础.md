@@ -39,7 +39,7 @@ SVG中坐标系的特点：
 ### 3. 颜色 RGB和HSL
 **RGB:**  三个分量：红色、绿色、蓝色，每个分量的取值范围`[0, 255]`，优点是显示器更容易解析。
 
-** HSL:**  三个分量：颜色h、饱和度s%、亮度l%，每个分量的取值范围分别是`[0, 359], [0, 100%], [0, 100%],`，其中，`h=0`表示红色， `h=0`表示120绿色，`h=0`表示240 蓝色。
+**HSL:**  三个分量：颜色h、饱和度s%、亮度l%，每个分量的取值范围分别是`[0, 359], [0, 100%], [0, 100%],`，其中，`h=0`表示红色， `h=0`表示120绿色，`h=0`表示240 蓝色。
 
 基于HSL的配色方案[http://paletton.com/](http://paletton.com/)
 
@@ -196,7 +196,7 @@ SVG支持使用**css选择器**给元素添加样式，如：
 基本概念同css
 * transform：同css，默认以左上角为旋转中心，如：`transform="rotate(30)"`
 * transform-origin：同css，设置旋转等操作中心
-* rotate：设置文字元素中每个文字的旋转角度，正值为顺时针旋转，**注意区分rotate与transform中的rotate**，如：`rotate="30"`
+* rotate：设置文字元素的旋转角度，正值为顺时针旋转，**注意区分rotate与transform中的rotate**，如：`rotate="30"`
 
 ![rotateDemo.png](http://upload-images.jianshu.io/upload_images/1500315-207494bd029abe3f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/300)
 
