@@ -205,7 +205,7 @@
 * textLength：文字的显示长度（不足则拉长，反之则压缩）
 * rotate：旋转角度，也可以使用`transform="rotate(30)"`
 
-** 文本路径 **
+**文本路径**
 
 如果想实现文字沿着路径排列，可使用`< textPath ></textPath >`标签。需要提前定义好路径`path`，并指定ID，`textPath`使用`xlink:href`定义文字要匹配的路径。
 
