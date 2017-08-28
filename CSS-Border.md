@@ -266,8 +266,7 @@ box-shadow有6个参数值：X轴偏移量、Y轴偏移量、模糊距离、扩�
    //右边的阴影
    filter: drop-shadow(0 0 4px rgba(0, 0, 0, .5));
 ```
-filter的drop-shadow用法与box-shadow类似，只是扩展半径和inset属性。
+filter的drop-shadow用法与box-shadow类似，四个属性分别是：x轴y轴扩展半径和模糊距离以及颜色。
 
 需要注意的是：box-shadow兼容性稍微好一些，IE9+；而filter的兼容性差一点，IE13+，android4+
-
 
