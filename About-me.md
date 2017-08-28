@@ -10,7 +10,7 @@
 
 #### 专业技能
 * 语言：HTML    CSS    javascript    ES6 
-* 前端：HTML5    CSS3    Stylus    FlexBox    jQuery    Vue    Webpack 
+* 前端：HTML5    CSS3    Stylus    FlexBox    jQuery    Vue    Webpack    D3
 * 版本：Git 
 * 其他：Http协议   
 
