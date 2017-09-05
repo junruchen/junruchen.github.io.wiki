@@ -1,5 +1,6 @@
 # SVG基础
 * 概念
+* [特殊元素](#svg_spec)
 * [作用于SVG标签的属性](#svg_pro)
 * [作用于SVG内部元素的样式](#svg_ele)
 * [SVG内部元素](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础之内部元素)
@@ -43,7 +44,25 @@ SVG中坐标系的特点：
 
 基于HSL的配色方案[http://paletton.com/](http://paletton.com/)
 
-## <span id="svg_pro">二、作用于SVG标签的属性</span>
+## <span id="svg_spec">二、特殊元素</span>
+### 1. foreignObject
+foreignObject元素通常被用来在**svg**代码中嵌入html节点。注意：该属性对IE不支持。
+
+通常会与<switch>标签一起使用，在用户浏览器不支持时，告知用户。
+
+如：常见的svg内部文字换行操作
+```
+<svg>
+  <switch>
+    <foreignObject x="20" y="0" width="50">
+      <p>测试换行文本，测试换行文本，测试换行文本</p>
+    </foreignObject>
+    <text x="20" y="20">Your SVG viewer cannot display html.</text>
+  </switch>
+<svg>
+```
+
+## <span id="svg_pro">三、作用于SVG标签的属性</span>
 ### 1. width，height
 用来控制SVG视图的宽度和高度
 ### 2. viewBox
@@ -97,7 +116,7 @@ viewBox的使用案例：
 3. 图3：保持纵横比的同时，以比例小的方向即x轴等比放大，填充svg区域
 4. 图4：`preserveaspectRatio="none"`，变形充分适应svg
 
-## <span id="svg_ele">三、作用于SVG内部元素的样式</span>
+## <span id="svg_ele">四、作用于SVG内部元素的样式</span>
 SVG支持使用**css选择器**给元素添加样式，如：
 ```
 /* 定义样式 */
