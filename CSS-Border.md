@@ -52,7 +52,6 @@ dom结构:
 ```
 border: 5px solid #fb3 ;
 outline: 5px solid #58a ;
-border: 5px solid #fb3 ;
 box-shadow: 0 0 0 5px #58a, 0 0 0 5px #fb3 ;
 ```
 注意: `outline` 描边绝大多数情况下都是矩形, 所以如果想实现带圆角的多重边框, 可以选择使用 `box-shadow` 。
