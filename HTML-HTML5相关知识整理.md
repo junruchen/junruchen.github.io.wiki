@@ -1,3 +1,9 @@
+# HTML/HTML5相关知识整理
+
+标签（空格分隔）： html
+
+---
+
 超文本标记语言(HyperText Markup Language)
 
  - [基础知识](#bese)
@@ -26,60 +32,66 @@
 ### <a name="bese_browser"></a>浏览器
 
 #### 1、对浏览器内核的理解
-> 
-浏览器内核分两部分：**渲染引擎**和**JS引擎**。
-**渲染引擎**：负责渲染网页的内容，如获取HTML内容，加入CSS等。
-**JS引擎**：服务解析和执行javascript来实现网页的动态效果。
+
+```
+浏览器内核分两部分：渲染引擎和JS引擎。
+- 渲染引擎：负责渲染网页的内容，如获取HTML内容，加入CSS等。
+- JS引擎：服务解析和执行javascript来实现网页的动态效果。
+```
 
 #### 2、常见的浏览器内核
-> 
-**Webkit内核**: Safari, Google Chrome, Opera, 百度、猎豹等浏览器
-**Trident内核**: IE浏览器
-**Gecko内核**: Firefox浏览器
-**Presto内核**: Opera mini移动端浏览器
+
+```
+Webkit内核: Safari, Google Chrome, Opera, 百度、猎豹等浏览器
+Trident内核: IE浏览器
+Gecko内核: Firefox浏览器
+Presto内核: Opera mini移动端浏览器
+```
 
 #### 3、标准模式与兼容模式
-> 
-**标准模式**下的排版和JS运作模式都是以浏览器支持的最高标准运行；
-**兼容模式**中，页面以宽松的向后兼容的方式展示。
+```
+标准模式下的排版和JS运作模式都是以浏览器支持的最高标准运行；
+兼容模式中，页面以宽松的向后兼容的方式展示。
 DOCTYPE声明位于HTML文档的第一行，用来告知浏览器解析文档的标准。
+```
 
 #### 4、DOM文档加载的顺序
-> 
+```
 解析HTML结构；
 加载外部脚本和样式表文件；
 解析并执行脚本代码、
 DOM树构建完成 // DOMContentLoaded；
 加载图片等外部文件；
 页面加载完毕 // load
+```
 
 ### <a name="bese_tag"></a>元素
 
 #### 1、常见的块级元素、行内元素、空元素
-> 
-**块级元素**: div hr p h1-h6 header nav footer ul ol li table tr dl dt dd
-**行内元素**: span a img strong b i input select
-**空元素**: img hr br  input link meta
+
+```
+块级元素: div hr p h1-h6 header nav footer ul ol li table tr dl dt dd
+行内元素: span a img strong b i input select
+空元素: img hr br  input link meta
+```
 
 ### <a name="bese_link"></a>link与script
 
 #### 1、link与@import的区别
-> 
-**link**: 页面被加载时，link会被同时加载；
-**@import**: 等到页面加载完成，才会也在@import引用的css。另外这样会导致页面重构问题，对用户不友好。
+``` 
+link: 页面被加载时，link会被同时加载；
+@import: 等到页面加载完成，才会也在@import引用的css。另外这样会导致页面重构问题，对用户不友好。
+```
 
 #### 2、script元素 defer/async属性 的不同点
-> 
-**无defer/async属性**: 按照文档自上而下解析顺序，当解析到script元素时，立即加载，且等到执行完成才可以继续解析。
-**async属性**: 表示会立即异步下载脚本文档，下载完成后，立即执行，此时停止解析dom，直至脚本执行完毕，继续解析dom
-**defer属性**: 表示会立即下载脚本文档，且等到dom解析完毕，DOMContentLoaded事件出发之前执行脚本。
 
-具体执行流程见下图：
-
-![image.png](http://upload-images.jianshu.io/upload_images/1500315-a53ec87f1f6c9c34.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+```
+无defer/async属性: 按照文档自上而下解析顺序，当解析到script元素时，立即加载，且等到执行完成才可以继续解析。
+async属性: 表示会立即异步下载脚本文档，下载完成后，立即执行，此时停止解析dom，直至脚本执行完毕，继续解析dom
+defer属性: 表示会立即下载脚本文档，且等到dom解析完毕，DOMContentLoaded事件出发之前执行脚本。
+```
 
 #### 3、为什么建议link放在header, script放在</body>之前？
-> why?
 
 ### <a name="bese_meta"></a>meta
 ### <a name="bese_safe"></a>web 安全 xss csrf
@@ -92,47 +104,56 @@ DOM树构建完成 // DOMContentLoaded；
 
 #### 1、新增内容
 
-> 
+```
 主要是关于图像、存储等功能的增加。
-**新特性**：
-绘图：canvas
-媒介标签：audio video
-表单：新控件，如：calendar、date、time、email、url、search
-结构标签，比如 article、footer、header、nav、section等
-存储：对本地离线存储的更好的支持。localStorage，长期存储，关闭浏览器数据不丢失。
-新的技术**：webworker, websocket, Geolocation;
+
+新特性：
+    绘图：canvas
+    媒介标签：audio video
+    表单：新控件，如：calendar、date、time、email、url、search
+    结构标签，比如 article、footer、header、nav、section等
+    存储：对本地离线存储的更好的支持。localStorage，长期存储，关闭浏览器数据不丢失。
+
+新的技术：webworker, websocket, Geolocation;
+```
 
 #### 2、移除元素
 
-> 
-**移除的元素**：
+```
+移除的元素：
 纯表现的元素：basefont，big，center，font, s，strike，tt，u;
 对可用性产生负面影响的元素：frame，frameset，noframes；
+```
 
 ### <a name="html5bese_semantic"></a>语义化
-> 
+```
 html语义化：根据内容的结构化，选择合适的标签，即用正确的标签做正确的事。
+
 为什么要实现html语义化：
         1. 便于开发者维护与优化；
         2. 在没有css的情况下，也能呈现很好的代码结构，便于阅读；
         3. 利于SEO，搜索引擎的爬虫依赖于HTML标记来确定上下文和各个关键字的权重；
         4. 方便设备解析，盲人设备，移动设备等
-实现html语义化：尽可能少用没有含义的标签，如：span；应该准确使用语义样式标签，如 strong em, 但不能滥用, 如果不能确定时首选使用自然样式标签，如 b i。
+
+实现html语义化：尽可能少用没有含义的标签，如：span；应该准确使用语义样式标签，如 strong em, 但不能滥用,如果不能确定时首选使用自然样式标签，如 b i。
+```
 
 ### <a name="html5bese_storage"></a>离线存储
-> 
+
+```
 cookies数据会在浏览器与服务器之间来回传递，且每次http请求时，在可选条件允许的情况下，每个请求中都将cookies数据返回至服务器。
 不会发送cookie的情况：expires过期情况下；非Set-Cookie中设置的domain域名；与Set-Cookie中设置的path不匹配。
 要注意的是只有在domain选项核实完毕之后才会对path属性进行比较。path属性的默认值是发送Set-Cookie消息头所对应的URL中的path部分。
 
-> 存储大小：
+存储大小：
 cookies 最大为4k;
 sessionStorage和localStorage比cookies大的多，一般可以达到5M甚至更多。 
   
-> 存储时间：
+存储时间：
 cookies 根据设置的过期时间而定;
 sessionStorage 关闭浏览器数据自动删除；
 localStorage 存储永久，关闭浏览器数据也不会丢失，除非主动删除数据。
+```
 
 ### <a name="html5bese_storage"></a>缓存详解
 ### <a name="html5bese_webSocket"></a>webSocket sharedworker
