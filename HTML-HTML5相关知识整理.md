@@ -1,9 +1,3 @@
-# HTML/HTML5相关知识整理
-
-标签（空格分隔）： html
-
----
-
 超文本标记语言(HyperText Markup Language)
 
  - [基础知识](#bese)
@@ -90,13 +84,12 @@ link: 页面被加载时，link会被同时加载；
 async属性: 表示会立即异步下载脚本文档，下载完成后，立即执行，此时停止解析dom，直至脚本执行完毕，继续解析dom
 defer属性: 表示会立即下载脚本文档，且等到dom解析完毕，DOMContentLoaded事件出发之前执行脚本。
 ```
-
 #### 3、为什么建议link放在header, script放在</body>之前？
 
 ### <a name="bese_meta"></a>meta
 ### <a name="bese_safe"></a>web 安全 xss csrf
 
-----------
+---
 
 ## <a name="html5bese"></a>HTML5相关知识
 
