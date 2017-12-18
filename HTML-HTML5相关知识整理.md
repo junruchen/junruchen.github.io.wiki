@@ -85,6 +85,7 @@ async属性: 表示会立即异步下载脚本文档，下载完成后，立即�
 defer属性: 表示会立即下载脚本文档，且等到dom解析完毕，DOMContentLoaded事件出发之前执行脚本。
 ```
 #### 3、为什么建议link放在header, script放在</body>之前？
+jhbijkm
 
 ### <a name="bese_meta"></a>meta
 ### <a name="bese_safe"></a>web 安全 xss csrf
@@ -413,4 +414,3 @@ script标签async与defer属性的区别(蓝色：js脚本加载的时间；红�
       ev.target.appendChild(document.getElementById(data));
     }
 ```
-
