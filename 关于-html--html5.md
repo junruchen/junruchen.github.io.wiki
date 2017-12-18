@@ -1,5 +1,14 @@
-## HTML
+# HTML/HTML基础知识整理
+
+标签（空格分隔）： html
+
+---
+
 超文本标记语言(HyperText Markup Language)
+
+ - [列表项](#test)
+ - 列表项
+ - 列表项 
 
 1、 Doctype的用法、作用；标准模式和兼容模式的区别；HTML5可以只写<!DOCTYPE HTML>的原因
 ```
@@ -12,6 +21,8 @@
   SGML：Standard Generalized Markup Language 标准通用标记语言
   DTD：Document Type Definition  文档类型定义
 ```
+
+
 2、 HTML5新特性；新特性、移除的元素；兼容性问题；如何区分
 ```
   不基于SGML，主要是关于图像、存储等功能的增加。
@@ -37,6 +48,7 @@
   区分HTML与HTML5：
          查看doctype写法，有无HTML5新特性
 ```
+### <a name="test"></a>test1 
 3、什么是html语义化，为什么要html语义化，实现html语义化
 ```
   html语义化：根据内容的结构化，选择合适的标签，即用正确的标签做正确的事。
@@ -346,3 +358,4 @@ script标签async与defer属性的区别(蓝色：js脚本加载的时间；红�
       ev.target.appendChild(document.getElementById(data));
     }
 ```
+
