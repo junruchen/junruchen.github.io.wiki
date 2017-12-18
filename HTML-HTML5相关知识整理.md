@@ -3,7 +3,7 @@
  - [基础知识](#bese)
     - [浏览器](#bese_browser)
     - [元素](#bese_tag)
-    - [link与script](#bese_link)
+    - [link/script](#bese_link)
     - [meta](#bese_meta)
     - [web 安全](#bese_safe)
  - [HTML5相关知识](#html5bese)
@@ -69,7 +69,7 @@ DOM树构建完成 // DOMContentLoaded；
 空元素: img hr br  input link meta
 ```
 
-### <a name="bese_link"></a>link与script
+### <a name="bese_link"></a>link/script
 
 #### 1、link与@import的区别
 ``` 
@@ -84,7 +84,7 @@ link: 页面被加载时，link会被同时加载；
 async属性: 表示会立即异步下载脚本文档，下载完成后，立即执行，此时停止解析dom，直至脚本执行完毕，继续解析dom
 defer属性: 表示会立即下载脚本文档，且等到dom解析完毕，DOMContentLoaded事件出发之前执行脚本。
 ```
-#### 3、为什么建议link放在header, script放在</body>之前？
+#### 3、为什么建议link放在header, script放在`</body>`之前？
 jhbijkm
 
 ### <a name="bese_meta"></a>meta
