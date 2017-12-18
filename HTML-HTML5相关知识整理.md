@@ -1,99 +1,146 @@
-# HTML/HTML基础知识整理
-
----
-
 超文本标记语言(HyperText Markup Language)
 
-1、 Doctype的用法、作用；标准模式和兼容模式的区别；HTML5可以只写<!DOCTYPE HTML>的原因
-```
-  Doctype位于文档第一行，<html>标签之前。用来指定浏览器解析文档的标准。
+ - [基础知识](#bese)
+    - [浏览器](#bese_browser)
+    - [元素](#bese_tag)
+    - [link与script](#bese_link)
+    - [meta](#bese_meta)
+    - [web 安全](#bese_safe)
+ - [HTML5相关知识](#html5bese)
+    - [元素与特性](#html5bese_new)
+    - [语义化](#html5bese_semantic)
+    - [离线存储](#html5bese_manifest)
+    - [缓存详解](#html5bese_storage)
+    - [webSocket](#html5bese_webSocket)
+    - [page visibility api](#html5bese_pageva)
+ - [HTML5 新增属性详解](#html5-details1)
+ - [HTML5 新增标签详解](#html5-details2)
+ - [HTML5 新增全局属性详解](#html5bese-details3)
 
-  标准模式：standard mode, 结构排版以及js运作都采用浏览器的最高标准执行；
-  兼容模式：quirks mode, 页面以宽松向后兼容的模式呈现，模拟老版本的行为以防止站点无法工作。
-  
-  HTML5不基于SGML，所以不需要引用DTD，但是还需要DOCTYPE来规范浏览器的行为；
-  SGML：Standard Generalized Markup Language 标准通用标记语言
-  DTD：Document Type Definition  文档类型定义
-```
+----------
 
+## <a name="bese"></a>基础知识
 
-2、 HTML5新特性；新特性、移除的元素；兼容性问题；如何区分
-```
-  不基于SGML，主要是关于图像、存储等功能的增加。
+以下是对容易混淆或者未深入理解问题的整理。
 
-  新特性：
-        绘图：canvas
-        媒介标签：audio video
-        表单：新控件，如：calendar、date、time、email、url、search
-        结构标签，比如 article、footer、header、nav、section等
-        存储：对本地离线存储的更好的支持。localStorage，长期存储，关闭浏览器数据不丢失。
-        新的技术webworker, websocket, Geolocation;
-  移除的元素：
-        纯表现的元素：basefont，big，center，font, s，strike，tt，u;
-        对可用性产生负面影响的元素：frame，frameset，noframes；
+### <a name="bese_browser"></a>浏览器
 
-  兼容性处理[针对IE9以下版本]：
-        可以采用document.createElement("newName");添加新的标签元素，并为这个元素赋上默认样式；
-        也可以使用框架
-          <!--[if lt IE 9]>
-            <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-          <![endif]-->
+#### 1、对浏览器内核的理解
+> 
+浏览器内核分两部分：**渲染引擎**和**JS引擎**。
+**渲染引擎**：负责渲染网页的内容，如获取HTML内容，加入CSS等。
+**JS引擎**：服务解析和执行javascript来实现网页的动态效果。
 
-  区分HTML与HTML5：
-         查看doctype写法，有无HTML5新特性
-```
+#### 2、常见的浏览器内核
+> 
+**Webkit内核**: Safari, Google Chrome, Opera, 百度、猎豹等浏览器
+**Trident内核**: IE浏览器
+**Gecko内核**: Firefox浏览器
+**Presto内核**: Opera mini移动端浏览器
 
-3、什么是html语义化，为什么要html语义化，实现html语义化
-```
-  html语义化：根据内容的结构化，选择合适的标签，即用正确的标签做正确的事。
+#### 3、标准模式与兼容模式
+> 
+**标准模式**下的排版和JS运作模式都是以浏览器支持的最高标准运行；
+**兼容模式**中，页面以宽松的向后兼容的方式展示。
+DOCTYPE声明位于HTML文档的第一行，用来告知浏览器解析文档的标准。
 
-  为什么要实现html语义化：
+#### 4、DOM文档加载的顺序
+> 
+解析HTML结构；
+加载外部脚本和样式表文件；
+解析并执行脚本代码、
+DOM树构建完成 // DOMContentLoaded；
+加载图片等外部文件；
+页面加载完毕 // load
+
+### <a name="bese_tag"></a>元素
+
+#### 1、常见的块级元素、行内元素、空元素
+> 
+**块级元素**: div hr p h1-h6 header nav footer ul ol li table tr dl dt dd
+**行内元素**: span a img strong b i input select
+**空元素**: img hr br  input link meta
+
+### <a name="bese_link"></a>link与script
+
+#### 1、link与@import的区别
+> 
+**link**: 页面被加载时，link会被同时加载；
+**@import**: 等到页面加载完成，才会也在@import引用的css。另外这样会导致页面重构问题，对用户不友好。
+
+#### 2、script元素 defer/async属性 的不同点
+> 
+**无defer/async属性**: 按照文档自上而下解析顺序，当解析到script元素时，立即加载，且等到执行完成才可以继续解析。
+**async属性**: 表示会立即异步下载脚本文档，下载完成后，立即执行，此时停止解析dom，直至脚本执行完毕，继续解析dom
+**defer属性**: 表示会立即下载脚本文档，且等到dom解析完毕，DOMContentLoaded事件出发之前执行脚本。
+
+具体执行流程见下图：
+
+![image.png](http://upload-images.jianshu.io/upload_images/1500315-a53ec87f1f6c9c34.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+#### 3、为什么建议link放在header, script放在</body>之前？
+> why?
+
+### <a name="bese_meta"></a>meta
+### <a name="bese_safe"></a>web 安全 xss csrf
+
+----------
+
+## <a name="html5bese"></a>HTML5相关知识
+
+### <a name="html5bese_new"></a>元素与特性
+
+#### 1、新增内容
+
+> 
+主要是关于图像、存储等功能的增加。
+**新特性**：
+绘图：canvas
+媒介标签：audio video
+表单：新控件，如：calendar、date、time、email、url、search
+结构标签，比如 article、footer、header、nav、section等
+存储：对本地离线存储的更好的支持。localStorage，长期存储，关闭浏览器数据不丢失。
+新的技术**：webworker, websocket, Geolocation;
+
+#### 2、移除元素
+
+> 
+**移除的元素**：
+纯表现的元素：basefont，big，center，font, s，strike，tt，u;
+对可用性产生负面影响的元素：frame，frameset，noframes；
+
+### <a name="html5bese_semantic"></a>语义化
+> 
+html语义化：根据内容的结构化，选择合适的标签，即用正确的标签做正确的事。
+为什么要实现html语义化：
         1. 便于开发者维护与优化；
         2. 在没有css的情况下，也能呈现很好的代码结构，便于阅读；
         3. 利于SEO，搜索引擎的爬虫依赖于HTML标记来确定上下文和各个关键字的权重；
         4. 方便设备解析，盲人设备，移动设备等
+实现html语义化：尽可能少用没有含义的标签，如：span；应该准确使用语义样式标签，如 strong em, 但不能滥用, 如果不能确定时首选使用自然样式标签，如 b i。
 
-  实现html语义化：尽可能少用没有含义的标签，如：span；应该准确使用语义样式标签，如 strong em, 但不能滥用, 如果不能确定时首选使用自然样式标签，如 b i。
-    
-```
-4、cookies，sessionStorage 和 localStorage
-```
-  cookies数据会在浏览器与服务器之间来回传递，且每次http请求时，在可选条件允许的情况下，每个请求中都将cookies数据返回至服务器。
-  不会发送cookie的情况：expires过期情况下；非Set-Cookie中设置的domain域名；与Set-Cookie中设置的path不匹配。
-  要注意的是只有在domain选项核实完毕之后才会对path属性进行比较。path属性的默认值是发送Set-Cookie消息头所对应的URL中的path部分。
+### <a name="html5bese_storage"></a>离线存储
+> 
+cookies数据会在浏览器与服务器之间来回传递，且每次http请求时，在可选条件允许的情况下，每个请求中都将cookies数据返回至服务器。
+不会发送cookie的情况：expires过期情况下；非Set-Cookie中设置的domain域名；与Set-Cookie中设置的path不匹配。
+要注意的是只有在domain选项核实完毕之后才会对path属性进行比较。path属性的默认值是发送Set-Cookie消息头所对应的URL中的path部分。
 
-  存储大小：
-      cookies 最大为4k;
-      sessionStorage和localStorage 比cookies大的多，一般可以达到5M甚至更多。 
-  存储时间：
-      cookies 根据设置的过期时间而定;
-      sessionStorage 关闭浏览器数据自动删除；
-      localStorage 存储永久，关闭浏览器数据也不会丢失，除非主动删除数据。
-```
-5、label标签
-```
-  为input元素定义标注。用户选择该标签时，浏览器将焦点转移到和该标签关联的表单元素上。
-```
-6、浏览器内核
-```
-  内核分两部分：渲染引擎和JS引擎，JS引擎越来越独立，内核就倾向于只指渲染引擎。
-  常见内核：
-      Trident内核：IE,MaxThon,TT,The World,360,搜狗浏览器等。［又称MSHTML］ -ms-
-      Gecko内核：Netscape6及以上版本，FF,MozillaSuite/SeaMonkey等          -moz-
-      Presto内核：Opera7及以上。［Opera内核原为：Presto，现为：Blink;］      -o-
-      Webkit内核：Safari,Chrome等。 ［ Chrome的：Blink（WebKit的分支）］    -webkit-
-```
-7、DOM文档加载的顺序
-```
-解析HTML结构。
-加载外部脚本和样式表文件。
-解析并执行脚本代码。
-DOM树构建完成。//DOMContentLoaded
-加载图片等外部文件。
-页面加载完毕。//load
-```
+> 存储大小：
+cookies 最大为4k;
+sessionStorage和localStorage比cookies大的多，一般可以达到5M甚至更多。 
+  
+> 存储时间：
+cookies 根据设置的过期时间而定;
+sessionStorage 关闭浏览器数据自动删除；
+localStorage 存储永久，关闭浏览器数据也不会丢失，除非主动删除数据。
 
-## HTML5 标签
+### <a name="html5bese_storage"></a>缓存详解
+### <a name="html5bese_webSocket"></a>webSocket sharedworker
+### <a name="html5bese_pageva"></a>page visibility api
+
+----------
+
+## <a name="html5-details1"></a>HTML5 新增标签详解
 HTML5增加了主要增加了一些结构标签，媒体标签，表单标签以及一些功能性标签。
 
 1、 结构标签
@@ -235,7 +282,7 @@ HTML5增加了主要增加了一些结构标签，媒体标签，表单标签以
 
 * menu 菜单，目前主流浏览器不支持
 ```
-## HTML5 属性
+## <a name="html5-details2"></a>HTML5 新增属性详解
 1、sizes 定义链接属性的大小，只对rel="icon"起作用，宽度高度之间用x或者X分隔，如：
 ```
   <link src="demo.ico" rel="icon" sizes="20x20">
@@ -317,7 +364,7 @@ script标签async与defer属性的区别(蓝色：js脚本加载的时间；红�
 2. defer：文档的加载与js脚本的加载同时执行，等文档所有元素解析完成后，DomContentLoaded事件触发致歉才执行js脚本
 3. async： 文档与js脚本的加载与执行是并行进行的，即异步执行。
 ```
-## HTML5 新增全局属性
+## <a name="html5-details3"></a>HTML5 新增全局属性详解
 1、data-* 自定义数据属性，属性名中不要包含大写字母，如：```<p data-type=“content">内容</p>```
 
 2、hidden 隐藏
