@@ -7,7 +7,7 @@
 
 ----------
 
-#### <a name="boxmodel"></a>盒模型
+### <a name="boxmodel"></a>盒模型
 
 盒模型包含四部分：margin、border、padding、content。如果不使用doctype声明，浏览器默认使用自己的模式解析。如IE使用IE盒模型，firefo则使用标准盒子模型等。
 
@@ -18,7 +18,7 @@ IE盒子模型的区别是，content区域包含border和padding
 ![IE盒子模型.png](http://upload-images.jianshu.io/upload_images/1500315-74686c292b221f54.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 
-#### <a name="selector"></a>选择器
+### <a name="selector"></a>选择器
 选择器分类：
 
 - 元素选择器
@@ -54,7 +54,7 @@ IE盒子模型的区别是，content区域包含border和padding
 
 伪元素：用于将特殊的效果添加到某些选择器，如：:after :before，（添加新元素后加以标识）伪元素的效果需要通过添加一个实际的元素才能达到 
 
-#### <a name="weight"></a>权重与优先级
+### <a name="weight"></a>权重与优先级
 权重等级
 
  - 內联样式 1000
@@ -71,7 +71,7 @@ IE盒子模型的区别是，content区域包含border和padding
  - 同权重：內联样式 > 嵌入样式表 > 外部样式表
 
  
-#### <a name="inherit"></a>继承 inherit
+### <a name="inherit"></a>继承 inherit
 继承均是沿着dom树向下继承，只有一个特殊情况，即body的背景内容会向上传播到html。
 
 不可继承的属性(与盒模型、position�相关�的)：
