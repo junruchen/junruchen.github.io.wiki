@@ -12,9 +12,11 @@
 盒模型包含四部分：margin、border、padding、content。如果不使用doctype声明，浏览器默认使用自己的模式解析。如IE使用IE盒模型，firefo则使用标准盒子模型等。
 
 标准盒子模型
+
 ![标准盒子模型.png](http://upload-images.jianshu.io/upload_images/1500315-3deb84742151e74d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 IE盒子模型的区别是，content区域包含border和padding
+
 ![IE盒子模型.png](http://upload-images.jianshu.io/upload_images/1500315-74686c292b221f54.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 
