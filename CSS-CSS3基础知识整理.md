@@ -1,35 +1,90 @@
-CSS: 层叠样式表(Cascading Style Sheets)
+层叠样式表(Cascading Style Sheets)
 
-1、 IE盒子模型，标准盒子模型
-```
-  盒子模型包括：margin、border、padding、content。
-  IE盒子模型的content区域包含border和padding。
-  如果页面顶部不加上doctype声明，各个浏览器会按照自己的模式解析，如IE会使用IE的盒子模型，firefox则使用标准盒子模型。
-```
-2、选择器
-```
-  id选择器，class选择器，标签选择器，属性选择器，伪类选择器，后代选择去[div p]，子代选择器[div>p]，兄弟选择器[选择后面所有兄弟h1 ~ p, 选择相邻兄弟h1 + p]
+- [盒模型](#boxmodel)
+- [选择器](#selector)
+- [权重与优先级](#weight)
+- [继承](#inherit)
 
-  可继承属性：与基本的样式设计有关的，如 字体颜色、字体大小、背景颜色、行高等等
+----------
 
-  不可继承属性：与盒子模型相关、position相关的，如float、border、padding、width、height等等
-```
-3、css权重，优先级
-```
-  优先级：
-      !important > id > class > tag；
-      !important的优先级比内联优先级高；
-      同权重: 内联样式表（标签内部）> 嵌入样式表（当前文件中）> 外部样式表（外部文件中）。
+#### <a name="boxmodel"></a>盒模型
 
-  权重计算：
-      第一等［1000］：内联样式；
-      第二等［100］：ID选择器；
-      第三等［10］：类选择器，伪类选择器，属性选择器；
-      第四等［1］：标签选择器，伪元素选择器
+盒模型包含四部分：margin、border、padding、content。如果不使用doctype声明，浏览器默认使用自己的模式解析。如IE使用IE盒模型，firefo则使用标准盒子模型等。
 
-  伪类：用于向某些选择器添加特殊的效果，如：:link :active，（在原有的元素上添加类别）伪类的效果可以通过添加一个实际的类来达到
-  伪元素：用于将特殊的效果添加到某些选择器，如：:after :before，（添加新元素后加以标识）伪元素的效果需要通过添加一个实际的元素才能达到 
-```
+标准盒子模型
+![标准盒子模型.png](http://upload-images.jianshu.io/upload_images/1500315-3deb84742151e74d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+IE盒子模型的区别是，content区域包含border和padding
+![IE盒子模型.png](http://upload-images.jianshu.io/upload_images/1500315-74686c292b221f54.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+
+#### <a name="selector"></a>选择器
+选择器分类：
+
+- 元素选择器
+- 通配符选择器 *
+- 类选择器
+- 属性选择器
+    - [attribute] 匹配带指定属性的元素
+    - [attribute=value] 匹配带指定属性和值的元素
+    - [attribute^=value] 匹配属性值以指定值开头的每个元素，如：`h1[class^=bar]` 匹配class以bar开头的h1元素
+    - [attribute$=value] 匹配属性值以指定值结尾的每个元素
+    - [attribute*=value] 匹配属性值中包含指定值的每个元素
+    - [attribute~=value] 匹配属性值中包含指定值的元素， 必须匹配整个的单词
+    - [attribute|=value] 匹配属性值以指定值开头的元素，必须匹配整个单词，或者是`-`前的整个单词
+- 后代选择器
+    - 匹配后代元素 如：`h1 span`，匹配h1后的所有span标签
+    - 匹配子元素 如：`h1 > span`，匹配h1后的所有span子标签
+    - 匹配相邻兄弟元素 如：`h1 + .bother`
+    - 匹配同父级的后面的兄弟节点 如：`h1 ~ .bother`
+- 伪类选择器(针对元素的状态)
+    - 使用顺序可以是：:link、:visited、:focus、:hover、:active，因为如果 `:link`和`:visited`放在最后，那所有的元素都会是已访问或者未访问的状态，设置好的`:focus` `:hover` `:active`失效，所以 `:link`和`:visited`最好放置在前面。
+    - 链接伪类 `:link` `:visited`
+    - 动态伪类 `:focus` `:hover` `:active`
+    - 元素伪类 `:first-child`等
+- 伪元素选择器(必须放在出现该伪元素的选择器的后面)
+    - :first-letter 块级元素的首字母样式
+    - :first-line 首行样式
+    - :after 元素之后
+    - :before 元素之前
+
+**伪类与伪元素区分**
+
+伪类：用于向某些选择器添加特殊的效果，如：:link :active，（在原有的元素上添加类别）伪类的效果可以通过添加一个实际的类来达到
+
+伪元素：用于将特殊的效果添加到某些选择器，如：:after :before，（添加新元素后加以标识）伪元素的效果需要通过添加一个实际的元素才能达到 
+
+#### <a name="weight"></a>权重与优先级
+权重等级
+
+ - 內联样式 1000
+ - ID选择器 0100
+ - 类选择器、属性选择器、伪类选择器 0010
+ - 元素选择器、伪元素选择器 0001
+ - 通配符选择器 0000
+
+
+优先级计算
+
+ - !important > 內联样式 > 高权重 > 低权重
+ - !important > id > class > tag
+ - 同权重：內联样式 > 嵌入样式表 > 外部样式表
+
+ 
+#### <a name="inherit"></a>继承 inherit
+继承均是沿着dom树向下继承，只有一个特殊情况，即body的背景内容会向上传播到html。
+
+不可继承的属性(与盒模型、position�相关�的)：
+ - margin，padding等
+ - border，border-radius、box-shadow等
+ - float，width，height等
+
+可继承属性(与基本样式设计有关的)：
+ - 字体相关，字体颜色、字体大小等
+ - 行高
+ - 背景颜色等
+
+
 4、居中
 ```
   普通元素水平居中（已知宽）：
@@ -152,3 +207,7 @@ CSS: 层叠样式表(Cascading Style Sheets)
   5、布局：flex布局等
   6、其他：转变、过渡、动画、媒体查询、为对象选择符::selection[选择被选择的部分，应用少量 CSS 属性：color、background、cursor 以及 outline]等
 ```
+
+
+
+
