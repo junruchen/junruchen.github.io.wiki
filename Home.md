@@ -5,7 +5,7 @@
 * [SVG基础之内部元素](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础之内部元素)
 
 #### CSS相关
-* [CSS／CSS3基础知识整理](https://github.com/junruchen/junruchen.github.io/wiki/%E5%85%B3%E4%BA%8E-CSS)
+* [CSS／CSS3基础知识整理](https://github.com/junruchen/junruchen.github.io/wiki/CSS%EF%BC%8FCSS3%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E6%95%B4%E7%90%86)
 * [CSS Background](https://github.com/junruchen/junruchen.github.io/wiki/CSS---Background)
 * [CSS Background渐变色](https://github.com/junruchen/junruchen.github.io/wiki/CSS---Background%E4%B9%8B%E6%B8%90%E5%8F%98%E8%89%B2)
 * [CSS Border](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Border)
