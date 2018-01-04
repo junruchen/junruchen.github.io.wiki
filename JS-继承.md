@@ -1,13 +1,8 @@
 继承的目的：将父级【Super】的属性变成自己的属性，且实例之间不会互相影响；共用父级原型【Super.prototype】中的方法。
 
-* [构造函数方式继承](#way1)
-  - [原型链与构造函数结合方法继承](#prototype)
-  - [原型式继承Object.create()](#null)
-  - [拷贝](#copy)
-* [非构造函数方式继承](#way2)
-  - [深拷贝](#deepcopy)
+- [原型链与构造函数结合方法继承](#prototype)
+- [原型式继承](#create)
 
-## <a name="way1"></a>构造函数方式继承
 ### <a name="prototype"></a>原型链与构造函数结合方法继承
 1）原型链的方式直接实现继承
 ```
@@ -63,6 +58,7 @@ function Child (name) {
   this.name = 'name'
 }
 Child.prototype = new Super()
+Child.prototype.constructor = Child
 var child1 = new Child('cat')
 var child2 = new Child('dog')
 
@@ -71,7 +67,10 @@ console.log(child1.colors) // [ 'red', 'blue', 'black' ]
 console.log(child2.colors) // [ 'red', 'blue', 'black', 'pink' ]
 ```
 
-### <a name="null"></a>原型式继承Object.create()
+### <a name="create"></a>原型式继承Object.create()
+
+**ES6中，Class使用extends关键字继承的原理**
+
 通过Object.create()可以继承到Super.prototype的方法，在使用call或者apply获取到Super的属性
 ```
 function Super () {
@@ -84,8 +83,19 @@ function Child (name) {
   this.name = 'name'
 }
 Child.prototype = Object.create(Super.prototype)
+Child.prototype.constructor = Child
 var child = new Child('cat')
 ```
+
+**注意：**
+其中
+```Child.prototype = Object.create(Super.prototype)```
+可以使用以下方法代替：
+```
+Object.setPrototypeOf(Child.prototype, Super.prototype)
+Child.prototype.__proto__ = Super.prototype
+```
+
 **Object.create()**
 接收两个参数：新对象原型的对象；[可选]新对象定义额外属性的对象
 
@@ -112,10 +122,3 @@ var newPerson = Object.create(person, {
   }
 })
 ```
-
-### <a name="copy"></a>拷贝
-```
-```
-
-### <a name="way2"></a>非构造函数方式继承
-### <a name="deepcopy"></a>深拷贝
