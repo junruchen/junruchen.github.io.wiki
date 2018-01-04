@@ -2,7 +2,7 @@
 
 * [构造函数方式继承](#way1)
   - [原型链与构造函数结合方法继承](#prototype)
-  - [借助空对象](#null)
+  - [原型式继承Object.create()](#null)
   - [拷贝](#copy)
 * [非构造函数方式继承](#way2)
   - [深拷贝](#deepcopy)
@@ -52,8 +52,6 @@ var child = new Child('cat')
 ```
 
 **3）使用原型链与构造函数相结合的方式实现继承**
-
-唯一的坏处是父级构造函数中的属性有点浪费。
 ```
 function Super () {
   this.type = 'super'
@@ -73,12 +71,51 @@ console.log(child1.colors) // [ 'red', 'blue', 'black' ]
 console.log(child2.colors) // [ 'red', 'blue', 'black', 'pink' ]
 ```
 
+### <a name="null"></a>原型式继承Object.create()
+通过Object.create()可以继承到Super.prototype的方法，在使用call或者apply获取到Super的属性
+```
+function Super () {
+  this.type = 'super'
+  this.colors = ['red', 'blue', 'black']
+}
+function Child (name) {
+  Super.call(this)
+  this.type = 'child'
+  this.name = 'name'
+}
+Child.prototype = Object.create(Super.prototype)
+var child = new Child('cat')
+```
+**Object.create()**
+接收两个参数：新对象原型的对象；[可选]新对象定义额外属性的对象
 
+当只传递一个参数时，Object.create()相当于做了以下事情：
+```
+function object (o) {
+  function F () {}
+  F.prototype = o
+  return new F()
+}
+```
+第二个参数为【新对象定义额外属性的对象】，对象中的每一个属性都是通过自己的描述符定义的，与Object.defineProperties()的第二个参数格式相同。且以这种方式指定的属性会覆盖原型对象上的原始属性。
 
+如：
+```
+var person = {
+  name: 'test',
+  age: 20
+}
 
+var newPerson = Object.create(person, {
+  name: {
+    value: 'newName'
+  }
+})
+```
 
-### <a name="null"></a>借助空对象
 ### <a name="copy"></a>拷贝
+```
+```
 
 ### <a name="way2"></a>非构造函数方式继承
 ### <a name="deepcopy"></a>深拷贝
