@@ -1,6 +1,5 @@
 继承的目的：将父级【Super】的属性变成自己的属性，且实例之间不会互相影响；共用父级原型【Super.prototype】中的方法。
 
-常用继承方式总结
 * [构造函数方式继承](#way1)
   - [原型链与构造函数结合方法继承](#prototype)
   - [借助空对象](#null)
@@ -52,8 +51,9 @@ var child = new Child('cat')
 // 问题二：不能继承原型中的方法
 ```
 
-3）使用原型链与构造函数相结合的方式实现继承
-使用Super.call(this)将Super本身的属性绑定到Child中，就可以解决上述问题。
+**3）使用原型链与构造函数相结合的方式实现继承**
+
+唯一的坏处是父级构造函数中的属性有点浪费。
 ```
 function Super () {
   this.type = 'super'
@@ -64,7 +64,7 @@ function Child (name) {
   this.type = 'child'
   this.name = 'name'
 }
-Child.prototype = new Child()
+Child.prototype = new Super()
 var child1 = new Child('cat')
 var child2 = new Child('dog')
 
