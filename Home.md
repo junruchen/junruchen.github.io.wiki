@@ -18,6 +18,9 @@
 * [CSS Grid布局常见应用](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Grid布局常见应用)
 * [CSS Footer固定底部处理](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Footer固定浏览器底部与固定页面底部的实现)
 
+#### JavaScript相关
+* [JS-继承](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E7%BB%A7%E6%89%BF)
+
 #### 工具使用
 * [Git 常用命令整理](https://github.com/junruchen/junruchen.github.io/wiki/Git-%E5%91%BD%E4%BB%A4)
 * [书签](https://github.com/junruchen/junruchen.github.io/wiki/%E4%B9%A6%E7%AD%BE%E6%95%B4%E7%90%86)
