@@ -19,7 +19,8 @@
 * [CSS Footer固定底部处理](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Footer固定浏览器底部与固定页面底部的实现)
 
 #### JavaScript相关
-* [JS-继承](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E7%BB%A7%E6%89%BF)
+* [JS 创建新对象](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E5%88%9B%E5%BB%BA%E6%96%B0%E5%AF%B9%E8%B1%A1)
+* [JS 继承](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E7%BB%A7%E6%89%BF)
 
 #### 工具使用
 * [Git 常用命令整理](https://github.com/junruchen/junruchen.github.io/wiki/Git-%E5%91%BD%E4%BB%A4)
