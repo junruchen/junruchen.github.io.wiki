@@ -1,4 +1,4 @@
-#### HTML相关
+#### HTML部分
 * [HTML5新增标签属性详细说明](https://github.com/junruchen/junruchen.github.io/wiki/HTML5%E6%96%B0%E5%A2%9E%E6%A0%87%E7%AD%BE%E5%B1%9E%E6%80%A7%E6%95%B4%E7%90%86)
 * [ECharts与D3js整理](https://github.com/junruchen/junruchen.github.io/wiki/ECharts%E4%B8%8ED3js)
 * [SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG%E5%9F%BA%E7%A1%80)
