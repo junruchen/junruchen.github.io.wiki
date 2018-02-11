@@ -1,5 +1,5 @@
 #### HTML相关
-* [HTML HTML5基础知识整理](https://github.com/junruchen/junruchen.github.io/wiki/HTML-HTML5%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86%E6%95%B4%E7%90%86)
+* [HTML HTML5基础知识整理](https://github.com/junruchen/junruchen.github.io/wiki/HTML5%E6%96%B0%E5%A2%9E%E6%A0%87%E7%AD%BE%E5%B1%9E%E6%80%A7%E6%95%B4%E7%90%86)
 * [ECharts与D3js整理](https://github.com/junruchen/junruchen.github.io/wiki/ECharts%E4%B8%8ED3js)
 * [SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG%E5%9F%BA%E7%A1%80)
 * [SVG基础之内部元素](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础之内部元素)
