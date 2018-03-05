@@ -16,8 +16,9 @@
 
 ### CSS相关
 ---
-* [Background属性详解]()
-* [Background神奇的渐变色]()
+* [Background属性详解](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Background%E5%B1%9E%E6%80%A7%E8%AF%A6%E8%A7%A3)
+* [Background神奇的渐变色](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Background%E7%A5%9E%E5%A5%87%E7%9A%84%E6%B8%90%E5%8F%98%E8%89%B2)
+
 
 * [CSS CSS3基础知识整理](https://github.com/junruchen/junruchen.github.io/wiki/CSS-CSS3%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E6%95%B4%E7%90%86)
 * [CSS Background](https://github.com/junruchen/junruchen.github.io/wiki/CSS---Background)

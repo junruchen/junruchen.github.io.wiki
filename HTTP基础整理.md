@@ -1,9 +1,3 @@
-遗留问题：
-- URI URL的区别
-- cookie链接更改
-
-# HTTP
-
 - [基础](#base)
   - [TCP/IP](#base-tcpip)
   - [TCP协议](#base-tcp)

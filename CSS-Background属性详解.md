@@ -1,4 +1,4 @@
-background属性的简写用法, 以及常见背景属性的理解。另外background可以创造出更多神奇的背景效果，比如[渐变色]()
+background属性的简写用法, 以及常见背景属性的理解。另外background可以创造出更多神奇的背景效果，比如[渐变色](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Background%E7%A5%9E%E5%A5%87%E7%9A%84%E6%B8%90%E5%8F%98%E8%89%B2)
 
 ### background属性的简写用法
 background简写属性在一个声明中可设置所有的背景属性。
@@ -126,7 +126,6 @@ background-origin: border-box;
 示例图:
 
 ![background-clip不同取值的效果图][6]
-
 
   [1]: http://img.mukewang.com/589981ca0001311f05070211.png
   [2]: http://img.mukewang.com/589982cd000181ca05330255.png
