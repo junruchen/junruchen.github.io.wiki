@@ -4,7 +4,7 @@
 
 ----------
 
-## <a name="html5-details1"></a>HTML5 新增标签详解
+### <a name="html5-details1"></a>HTML5 新增标签详解
 HTML5增加了主要增加了一些结构标签，媒体标签，表单标签以及一些功能性标签。
 
 1、 结构标签
@@ -47,7 +47,9 @@ HTML5增加了主要增加了一些结构标签，媒体标签，表单标签以
 * search 搜索，如： <input type="search">
 * color 颜色选取，可获取颜色相应的十六进制颜色值，如： <input type="color" value="#FFFFFF"> 
 ```
+
 3、媒体标签
+
 ```
 * video 定义视频，IE9+，目前只支持MP4、Ogg、WebM格式，如：
   <video src="movie.mp4" controls>您的浏览器不支持video标签</video>
@@ -93,7 +95,9 @@ HTML5增加了主要增加了一些结构标签，媒体标签，表单标签以
       type： 嵌入内容的MIME类型，如：application/x-shockwave-flash
       还有一些其它属性可以根据引入的内容类型来选择使用，如当引用内容为音频或视频时，可使用autoplay、loop、volume[音量调节]等属性。
 ```
+
 4、新增其他功能标签
+
 ```
 * mark 标记文本，IE9+，如：<mark>被标记文本</mark>
 * progress 进度条，IE9+，如：<progress value＝"10" max="100"></progress>
@@ -146,11 +150,16 @@ HTML5增加了主要增加了一些结构标签，媒体标签，表单标签以
 
 * menu 菜单，目前主流浏览器不支持
 ```
-## <a name="html5-details2"></a>HTML5 新增属性详解
+
+---
+
+### <a name="html5-details2"></a>HTML5 新增属性详解
+
 1、sizes 定义链接属性的大小，只对rel="icon"起作用，宽度高度之间用x或者X分隔，如：
 ```
   <link src="demo.ico" rel="icon" sizes="20x20">
 ```
+
 2、base 为页面上所有的相对链接规定默认URL或默认目标，如：
 ```
   一个页面最多只能有一个base标签，且必须位于head标签内，最好放置在第一行。
@@ -160,6 +169,7 @@ HTML5增加了主要增加了一些结构标签，媒体标签，表单标签以
       <a href="www.baidu.com">将在新窗口打开，因为base的target属性为_blank</a>
   </body>
 ```
+
 3、input标签新增属性
 ```
   新增属性：
@@ -182,6 +192,7 @@ HTML5增加了主要增加了一些结构标签，媒体标签，表单标签以
     formnovalidate：覆盖表单的 novalidate 属性，如果使用该属性，则提交表单时不进行验证。
     formtarget：覆盖表单的 target 属性。
 ```
+
 4、a 超链接，注意：如果没有href属性，则hreflang、media、rel、target、type不可用。
 ```
   新增属性：
@@ -189,6 +200,7 @@ HTML5增加了主要增加了一些结构标签，媒体标签，表单标签以
     media：指定媒介类型
     type：指定MIME类型
 ```
+
 5、ol 有序列表，如：
 ```
   新增属性：
@@ -199,6 +211,7 @@ HTML5增加了主要增加了一些结构标签，媒体标签，表单标签以
     <li>three</li>
   </ol>
 ```
+
 6、style 内嵌样式，如：
 ```
   作用范围为父级下的所有元素。
@@ -211,13 +224,15 @@ HTML5增加了主要增加了一些结构标签，媒体标签，表单标签以
     <p>内容</p>
   </div>
 ```
-7、iframe  
+
+7、iframe
 ```
   新增属性介绍：
     seamless：使iframe看起来是父文档的一部分，无边框，无边距
     srcdoc：指定页面中html内容展示在iframe中，src失效
     sandbox：禁止一些行为，禁止表单提交，禁止运行js脚本等，有四个参数可指定允许的操作。
 ```
+
 8、script，新增async属性，规定异步执行脚本（仅适用于外部脚本）
 
 script标签async与defer属性的区别(蓝色：js脚本加载的时间；红色：js脚本执行的时间；绿色：html解析的时间)：
@@ -228,7 +243,10 @@ script标签async与defer属性的区别(蓝色：js脚本加载的时间；红�
 2. defer：文档的加载与js脚本的加载同时执行，等文档所有元素解析完成后，DomContentLoaded事件触发致歉才执行js脚本
 3. async： 文档与js脚本的加载与执行是并行进行的，即异步执行。
 ```
-## <a name="html5-details3"></a>HTML5 新增全局属性详解
+
+---
+
+### <a name="html5-details3"></a>HTML5 新增全局属性详解
 1、data-* 自定义数据属性，属性名中不要包含大写字母，如：```<p data-type=“content">内容</p>```
 
 2、hidden 隐藏

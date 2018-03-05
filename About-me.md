@@ -9,7 +9,7 @@
 2012 - 2016    中华女子学院    计算机科学与技术专业
 
 #### 专业技能
-* 语言：HTML    CSS    javascript    ES6 
+* 语言：HTML    CSS    JavaScript    ES6
 * 前端：HTML5    CSS3    Stylus    FlexBox    jQuery    Vue    Webpack    D3
 * 版本：Git 
 * 其他：Http协议   
@@ -20,8 +20,14 @@
 * 2015.9 - 2016.5    正益移动互联股份有限公司, 负责正益工作项目的CRM模块开发, 以及整个项目的Bug修改与优化。
 
 #### 项目经验
+* **墨者**
+访问地址：测试中
+项目说明：为甜橙云开发的类似阿里云的私有云管理平台，单页面应用
+主要模块：用户、实例、资源、产品等模块
+技术说明：以 Vue 技术栈为主 **vue + vuex + vue-router + element-UI**
+
 * **zCloud for MySQL**  
-访问地址：测试中     
+访问地址：测试中
 项目说明：类似阿里云的私有云管理平台，单页面应用     
 主要模块：权限、服务、资源、模版等模块      
 技术说明：以 Vue 技术栈为主 **vue + vuex + vue-router**；使用 axios 进行Http数据请求；使用 D3 与 SVG实现折线图、饼图、拓扑图等图表的绘制。

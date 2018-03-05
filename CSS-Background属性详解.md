@@ -1,11 +1,6 @@
-## Background
-background属性的简写用法, 常见背景属性的理解。
-### 目录
-* background属性的简写用法
-* 常见背景属性介绍
-* 神奇的渐变色
+background属性的简写用法, 以及常见背景属性的理解。另外background可以创造出更多神奇的背景效果，比如[渐变色]()
 
-### background属性
+### background属性的简写用法
 background简写属性在一个声明中可设置所有的背景属性。
 
 可设置属性如下: 
@@ -47,7 +42,7 @@ background: url("image.png") 0% 0%/60px 60px no-repeat padding-box,
 
 ![多层背景图像效果图][1]
 
-### 常见背景属性
+### 背景属性详解
 **background-position**
 
 background-position属性用来设置背景图像的位置, 默认值: 0% 0%, 效果等同于 left top。
@@ -129,6 +124,7 @@ background-origin: border-box;
 ```
 
 示例图:
+
 ![background-clip不同取值的效果图][6]
 
 

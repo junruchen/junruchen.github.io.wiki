@@ -1,11 +1,10 @@
-## 渐变图像
-利用CSS3新增的 `linear-gradient()` `repeating-linear-gradient()` `radial-gradient()` `repeating-radial-gradient()` 属性, 可实现各种意想不到的渐变图像。
+Background属性的用法不仅仅停留在引入背景图片，设置背景颜色，还可以创造出更多神奇的渐变效果。
 
-各种渐变效果图:
+利用CSS3新增的 `linear-gradient()` `repeating-linear-gradient()` `radial-gradient()` `repeating-radial-gradient()` 属性, 可实现各种意想不到的渐变图像，如下图：
 
 ![渐变效果图][7]
 
-###线性渐变 linear-gradient()
+### 线性渐变 linear-gradient( )
 第一个参数: 可不写, 默认值为 to bottom (即180%), 用来指定渐变的方向, 可是是具体的角度值, 也可以直接指定方位 to left/ to right/ to top/ to bottom。
 
 为实现渐变, 还需要至少定义两个颜色结点, 每个颜色节点可由两个参数组成, [颜色值 位置值, 颜色值 位置值, ...], 其中颜色值为必填项, 位置值可为长度, 也可以是百分比, 非必填项。
