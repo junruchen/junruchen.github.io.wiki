@@ -207,4 +207,4 @@ Flex布局
 * auto：默认值，查找父元素的`align-items`值，如果没有则取值为`stretch`
 * 其他值同`align-items`
 
-如果想了解更多关于Flex布局的内容，可以查看[Flex布局常见应用]()
+如果想了解更多关于Flex布局的内容，可以查看[Flex布局常见应用](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Flex%E5%B8%83%E5%B1%80%E5%B8%B8%E8%A7%81%E5%BA%94%E7%94%A8)
