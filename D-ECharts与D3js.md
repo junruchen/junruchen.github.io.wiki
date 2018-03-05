@@ -16,7 +16,6 @@ ECharts官网的教程十分的详细，根据需要的图表类型，传入相�
 ### D3介绍
 d3js是一个可以基于数据来操作文档的JavaScript库。可以帮助你使用HTML,CSS,SVG以及Canvas来展示数据。D3遵循现有的Web标准，可以不需要其他任何框架独立运行在现代浏览器中，它结合强大的可视化组件来驱动DOM操作。
 ### D3 Demo
-
 Demo中采用的d3版本为最新版本(4.7.3)，即页面引用：`<script src="https://d3js.org/d3.v4.min.js"></script>`
 
 * [散点图Demo](https://junruchen.github.io/demo/D3/demo/scatter.html)

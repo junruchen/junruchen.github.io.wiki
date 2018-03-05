@@ -1,5 +1,4 @@
-## Border
-几种常见的边框用法。
+常见的边框用法。
 ### 目录
 * 透明边框的实现
 * 多层边框的几种实现方法
@@ -17,7 +16,7 @@ dom结构:
     <div class="border-item">内部盒子区</div>
 </div>
 ```
-先看效果<span style="color: red">图</span>:
+先看效果图:
 
 ![透明边框]( http://img.mukewang.com/588172f90001fd2902840192.png)
 

@@ -109,7 +109,7 @@ background: linear-gradient(30deg, #58a 25%, #fb3 0, #fb3 50%, #58a 0, #58a 75% 
 
 如果想实现各种角度的斜向条纹, CSS3提供了很好的方法, linear-gradient() 的超级版 `repeating-linear-gradient()` 。
 
-### repeating-linear-gradient()
+### repeating-linear-gradient( )
 用重复的线性渐变创建图像, 语法与 `linear-gradient()` 相同。
 
 ![斜向条纹4][14]
@@ -193,7 +193,7 @@ background-size: 50% 50%;
 background-position: top left, top right, bottom left, bottom right;
 background-repeat: no-repeat;
 ```
-### 径向渐变 radial-gradient()
+### 径向渐变 radial-gradient( )
 
 第一组参数用来指定渐变的类型[shape]、渐变的半径长度[size]、以及圆心的位置[position]。 
 
@@ -256,7 +256,7 @@ background-size: 40px;
 background-position: 0 0 , 20px 20px;
 ```
 
-### repeating-radial-gradient()
+### repeating-radial-gradient( )
 
 用重复的径向渐变创建图像。语法与radial-gradient()相同, 也可以实现一些有意思的效果, 如下图:
 

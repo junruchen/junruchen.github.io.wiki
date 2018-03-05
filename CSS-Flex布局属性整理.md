@@ -1,4 +1,4 @@
-### Flex布局
+Flex布局
 * `display: flex;` 将对象作为弹性伸缩盒展示，用于块级元素
 * `display: inline-flex;` 将对象作为弹性伸缩盒展示，用于行内元素
 
@@ -207,4 +207,4 @@
 * auto：默认值，查找父元素的`align-items`值，如果没有则取值为`stretch`
 * 其他值同`align-items`
 
-如果想了解更多关于Flex布局的内容，可以查看[Flex布局应用](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Flex布局应用)
+如果想了解更多关于Flex布局的内容，可以查看[Flex布局常见应用]()
