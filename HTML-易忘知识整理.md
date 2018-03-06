@@ -126,7 +126,7 @@ HTML5不基于SGML，因此不需要对DTD进行引用，但是需要使用docty
 
 2、简述HTML5增加了哪些新特性？
 
-[HTML5新增标签属性详细说明](#https://github.com/junruchen/junruchen.github.io/wiki/HTML5%E6%96%B0%E5%A2%9E%E6%A0%87%E7%AD%BE%E5%B1%9E%E6%80%A7%E6%95%B4%E7%90%86)
+[HTML5新增标签属性详细说明](https://github.com/junruchen/junruchen.github.io/wiki/HTML-HTML5%E6%96%B0%E5%A2%9E%E6%A0%87%E7%AD%BE%E5%B1%9E%E6%80%A7%E6%95%B4%E7%90%86)
 
 ```
 主要是关于位置、图像、存储、多任务等功能的增加

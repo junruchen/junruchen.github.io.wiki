@@ -18,9 +18,9 @@ d3js是一个可以基于数据来操作文档的JavaScript库。可以帮助你
 ### D3 Demo
 Demo中采用的d3版本为最新版本(4.7.3)，即页面引用：`<script src="https://d3js.org/d3.v4.min.js"></script>`
 
-* [散点图Demo](https://junruchen.github.io/demo/D3/demo/scatter.html)
-* [柱状图Demo](https://junruchen.github.io/demo/D3/demo/bar.html)
-* [力导向图Demo](https://junruchen.github.io/demo/D3/demo/force.html)
-* [折线图Demo](https://junruchen.github.io/demo/D3/demo/line.html)
+* [散点图Demo](https://junruchen.github.io/data/d3/demo/scatter.html)
+* [柱状图Demo](https://junruchen.github.io/data/d3/demo/bar.html)
+* [力导向图Demo](https://junruchen.github.io/data/d3/demo/force.html)
+* [折线图Demo](https://junruchen.github.io/data/d3/demo/line.html)
 * [推荐一个其他人实现的树图](https://github.com/justincy/d3-pedigree-examples)
 

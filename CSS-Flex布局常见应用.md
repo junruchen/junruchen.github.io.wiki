@@ -58,7 +58,7 @@
 * 父级元素使用flex布局，上下居中使用align-items控制；
 * 第三个子元素居右采用：margin-left:auto 实现。
 
-[效果预览](https://junruchen.github.io/CSS/css-demo/css-flex-demo.html)
+[效果预览](https://junruchen.github.io/css/demo/css-flex-usage1.html)
 
 主要代码：
 ```

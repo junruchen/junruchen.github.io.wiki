@@ -472,7 +472,7 @@ skewY(): 指定Y轴的斜切;
 ![菱形3](http://upload-images.jianshu.io/upload_images/1500315-f61227c73be88c97.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
 
 #### 折角效果
-如果是规则的折角图案，如下图所示，可直接用background实现，详情可见文章[背景应用](https://github.com/junruchen/junruchen.github.io/wiki/CSS---Background%E4%B9%8B%E6%B8%90%E5%8F%98%E8%89%B2)
+如果是规则的折角图案，如下图所示，可直接用background实现，详情可见文章[背景应用](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Background%E7%A5%9E%E5%A5%87%E7%9A%84%E6%B8%90%E5%8F%98%E8%89%B2)
 
 ![折角1](http://upload-images.jianshu.io/upload_images/1500315-32856e5f7eca5bc4.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
 

@@ -25,6 +25,7 @@
 ### JavaScript相关
 * [创建新对象](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E5%88%9B%E5%BB%BA%E6%96%B0%E5%AF%B9%E8%B1%A1)
 * [继承](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E7%BB%A7%E6%89%BF)
+* [ES6学习笔记]()
 
 ### 可视化部分
 * [ECharts与D3js整理](https://github.com/junruchen/junruchen.github.io/wiki/ECharts%E4%B8%8ED3js)

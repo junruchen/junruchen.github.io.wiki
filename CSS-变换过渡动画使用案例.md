@@ -13,7 +13,7 @@
 
 ![demo-1.png](http://upload-images.jianshu.io/upload_images/1500315-582e58f2c40d7c76.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
-[点击查看效果](https://junruchen.github.io/CSS/css-demo/css-z-move)
+[点击查看效果](https://junruchen.github.io/css/demo/css-animation-z-move.html)
 
 重点代码说明：
 ```
@@ -79,7 +79,7 @@ clip语法：rect(number number number number)，依据上-右-下-左的顺序�
 
 ![demo-2.png](http://upload-images.jianshu.io/upload_images/1500315-790af22f20bcb0f7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
-[点击查看效果](https://junruchen.github.io/CSS/css-demo/css-line-move)
+[点击查看效果](https://junruchen.github.io/css/demo/css-animation-line-move.html)
 
 代码示例：
 ```
@@ -128,7 +128,7 @@ clip语法：rect(number number number number)，依据上-右-下-左的顺序�
 
 **动态饼图**
 
-[点击查看效果](https://junruchen.github.io/CSS/css-demo/css-pie-1)
+[点击查看效果](https://junruchen.github.io/css/demo/css-animation-pie-1.html)
 
 实现方法：
 * 首先绘制饼图基本形状，使用使用渐变色生成背景
@@ -175,7 +175,7 @@ clip语法：rect(number number number number)，依据上-右-下-左的顺序�
 
 **任意大小饼图**
 
-[预览效果](https://junruchen.github.io/CSS/css-demo/css-pie-2)
+[预览效果](https://junruchen.github.io/css/demo/css-animation-pie-2.html)
 
 如果知道animation-delay一个比较神奇的用法，那这个效果就很容易实现了。
 
@@ -239,7 +239,7 @@ clip语法：rect(number number number number)，依据上-右-下-左的顺序�
 
 ![loading.png](http://upload-images.jianshu.io/upload_images/1500315-3e283ecf764fb9b7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
 
-[预览效果](https://junruchen.github.io/CSS/css-demo/css-loading-demo)
+[预览效果](https://junruchen.github.io/css/demo/css-animation-loading.html)
 
 实现方法[个人见解]：左侧与右侧分别控制，分别旋转。
 

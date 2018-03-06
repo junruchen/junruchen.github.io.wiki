@@ -1,4 +1,4 @@
-说明：SVG概念，元素样式设置等请查看[SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础)
+说明：SVG概念，元素样式设置等请查看[SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG%E5%9F%BA%E7%A1%80)
 ### 目录
 * 图形元素
 * 文字元素
@@ -28,7 +28,7 @@
 * rx：圆角矩形，x轴方向的半径
 * ry：圆角矩形，y轴方向的半径
 
-说明：fill用来设置填充颜色，在文章[SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础)已进行详细说明，这里不做更多解释
+说明：fill用来设置填充颜色，在文章[SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG%E5%9F%BA%E7%A1%80)已进行详细说明，这里不做更多解释
 
 ### 2. 圆形
 圆形使用`<circle></circle>`标签进行绘制
