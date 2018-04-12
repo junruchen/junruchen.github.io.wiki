@@ -14,7 +14,7 @@ Flex布局
   <div class="item">3</div>
 </div>
 ```
-基础样式设计：
+示例的基础样式：
 ```
 .box {
   width: 200px;

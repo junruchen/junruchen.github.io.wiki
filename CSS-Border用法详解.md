@@ -1,12 +1,13 @@
 常见的边框用法。
-### 目录
+
+#### 目录
 * 透明边框的实现
 * 多层边框的几种实现方法
 * border-radius 圆角的使用
 * border-image 边框背景详解
 * box-shadow 邻边投影、单侧投影、对边投影以及一些虚线边框等特殊元素的不规则阴影使用
 
-### 透明边框
+### 透明边框的实现
 要求: 给内部盒子设置一个透明边框, 可以看到外层盒子的背景。
 
 dom结构:
@@ -59,6 +60,7 @@ box-shadow: 0 0 0 5px #58a, 0 0 0 5px #fb3 ;
 
 ![outline描边](http://img.mukewang.com/588175660001eb9d02540134.png)
 ### border-radius 圆角的使用
+#### 属性说明
 IE9+、Firefox 4+、Chrome、Safari 5+ 以及 Opera 支持 border-radius 属性。
 
 border-radius是一个简写属性, 分别指定左上角[`border-top-left-radius`]、右上角[`border-top-right-radius`]、右下角[`border-bottom-right-radius`]、左下角[`border-bottom-left-radius`]的圆角半径。
