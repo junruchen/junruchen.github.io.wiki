@@ -1,4 +1,4 @@
-`AJAX`的核心是`XMLHttpRequest`对象
+`Ajax`的核心是`XMLHttpRequest`对象
 
 使用`XMLHttpRequest`对象要注意一个兼容性问题，`XMLHttpRequest`对象只支持IE7及以上版本。
 
