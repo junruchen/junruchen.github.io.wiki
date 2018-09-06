@@ -19,7 +19,7 @@ dom结构:
 ```
 先看效果图:
 
-![透明边框]( http://img.mukewang.com/588172f90001fd2902840192.png)
+![透明边框][image1]
 
 浏览器默认从边框外沿剪裁背景图, 所以为了使边框透明, 需将浏览器的剪裁范围缩小到内边距的外沿, 而 background-clip 属性正好可以实现此效果。
 
@@ -44,7 +44,7 @@ dom结构:
 
 效果图:
 
-![多层边框](http://img.mukewang.com/5881745f00014efa05580152.png)
+![多层边框][image2]
 
 利用 `box-shadow` 实现多重边框, 不会影响布局, 不受 `box-sizing` 影响, 可通过内外边距来模拟边框所需占据的空间。
 
@@ -58,7 +58,7 @@ box-shadow: 0 0 0 5px #58a, 0 0 0 5px #fb3 ;
 
 圆角情况下outline描边效果图:
 
-![outline描边](http://img.mukewang.com/588175660001eb9d02540134.png)
+![outline描边][image3]
 ### border-radius 圆角的使用
 #### 属性说明
 IE9+、Firefox 4+、Chrome、Safari 5+ 以及 Opera 支持 border-radius 属性。
@@ -90,12 +90,12 @@ border-radius: 50% ;
 
 效果图:
 
-![椭圆](http://img.mukewang.com/588177390001bf7b02550139.png)
+![椭圆][image4]
 
 #### 自适应半椭圆以及自适应四分之一椭圆
 
 效果图:
-![半椭圆 1/4椭圆](http://img.mukewang.com/5881778e000189cb05000141.png)
+![半椭圆 1/4椭圆][image5]
 
 上图中半椭圆水平对称, 所以左上角和左下角的半径相等, 右上角和右下角的半径相等; 
 
@@ -110,7 +110,7 @@ border-radius: 50% ;
 1/4椭圆border-radius: 100% 0 0 0;
 ```
 #### 其他形状多变的圆角效果图:
-![圆角效果图](http://img.mukewang.com/58817872000183f607310095.png)
+![圆角效果图][image6]
 
 代码示例
 ```
@@ -140,11 +140,11 @@ border-radius: 50% ;
 
 左上角和左下角根据新的半径, 画圆效果如下图所示:
 
-![圆角1](http://img.mukewang.com/5881799200016efd08000537.png)
+![圆角1][image7]
 
 最终效果图:
 
-![圆角2](http://img.mukewang.com/588179b00001aa0e08000535.png)
+![圆角2][image8]
 
 当然, 除了可以实现各类圆角按钮, 还可以做一些更有意思的事情, 比如一个小黄人, 再或者一个萌萌的大叔。
 
@@ -165,7 +165,7 @@ border-image为简写属性, 可分别设置以下5个属性的值: `border-imag
 
 border-image-slice属性指定从上，右，下，左方位来分隔图像，将图像分成4个角，4条边和中间区域共9份，中间区域始终是透明的（即没图像填充），除非加上关键字 fill, 此时中间区域会覆盖背景。
 
-![slice属性](http://img.mukewang.com/58817b16000123f107370275.png)
+![slice属性][image9]
 
 ##### 3、border-image-width 指定边框背景的宽度
 
@@ -176,7 +176,7 @@ border-image-slice属性指定从上，右，下，左方位来分隔图像，�
 
 取值: {1,4} number | length ; number是相对于 border-width 的倍数。
 
-![outset属性](http://img.mukewang.com/58817b300001c08f04850170.png)
+![outset属性][image10]
 
 ##### 5、border-image-repeat 指定边框背景的平铺方式
 
@@ -186,7 +186,7 @@ border-image-slice属性指定从上，右，下，左方位来分隔图像，�
 
 效果图：
 
-![repeat属性](http://img.mukewang.com/58817b3b0001f64005300146.png)
+![repeat属性][image11]
 
 代码示例
 ```
@@ -214,7 +214,7 @@ box-shadow有6个参数值：X轴偏移量、Y轴偏移量、模糊距离、扩�
 ```
 效果图如下：
 
-![box-shadow](http://upload-images.jianshu.io/upload_images/1500315-1b0598b8e35248fe.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
+![box-shadow][image12]
 
 其中模糊距离以及扩展距离是指四个边都有变化，如模糊距离2px，则四个方向上都会进行2px的扩展。利用这一特性，可实现单边阴影。
 
@@ -228,7 +228,7 @@ box-shadow有6个参数值：X轴偏移量、Y轴偏移量、模糊距离、扩�
 
 效果图：
 
-![box-shadow1](http://upload-images.jianshu.io/upload_images/1500315-cee600fd2f68bd26.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
+![box-shadow1][image13]
 
 #### 对边投影
 
@@ -242,7 +242,7 @@ box-shadow有6个参数值：X轴偏移量、Y轴偏移量、模糊距离、扩�
 
 效果图：
 
-![box-shadow](http://upload-images.jianshu.io/upload_images/1500315-2d07232885f3d4ef.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600)
+![box-shadow][image14]
 
 #### box-shadow阴影的特殊情况－－不规则阴影
 
@@ -252,11 +252,11 @@ box-shadow有6个参数值：X轴偏移量、Y轴偏移量、模糊距离、扩�
 
 看图[左边是使用box-shadow的效果，右边是使用filter的效果]：
 
-![filter1](http://upload-images.jianshu.io/upload_images/1500315-a91612aa91e61628.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![filter1][image15]
 
-![filter2](http://upload-images.jianshu.io/upload_images/1500315-92e1c23d36ae8311.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![filter2][image16]
 
-![filter3](http://upload-images.jianshu.io/upload_images/1500315-cc07483a6acc12c2.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![filter3][image17]
 
 具体不详细讲解，看代码：
 ```
@@ -270,3 +270,20 @@ filter的drop-shadow用法与box-shadow类似，四个属性分别是：x轴y轴
 
 需要注意的是：box-shadow兼容性稍微好一些，IE9+；而filter的兼容性差一点，IE13+，android4+
 
+[image1]: http://img.mukewang.com/588172f90001fd2902840192.png
+[image2]: http://img.mukewang.com/5881745f00014efa05580152.png
+[image3]: http://img.mukewang.com/588175660001eb9d02540134.png
+[image4]: http://img.mukewang.com/588177390001bf7b02550139.png
+[image5]: http://img.mukewang.com/5881778e000189cb05000141.png
+[image6]: http://img.mukewang.com/58817872000183f607310095.png
+[image7]: http://img.mukewang.com/5881799200016efd08000537.png
+[image8]: http://img.mukewang.com/588179b00001aa0e08000535.png
+[image9]: http://img.mukewang.com/58817b16000123f107370275.png
+[image10]: http://img.mukewang.com/58817b300001c08f04850170.png
+[image11]: http://img.mukewang.com/58817b3b0001f64005300146.png
+[image12]: http://upload-images.jianshu.io/upload_images/1500315-1b0598b8e35248fe.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600
+[image13]: http://upload-images.jianshu.io/upload_images/1500315-cee600fd2f68bd26.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600
+[image14]: http://upload-images.jianshu.io/upload_images/1500315-2d07232885f3d4ef.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/600
+[image15]: http://upload-images.jianshu.io/upload_images/1500315-a91612aa91e61628.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240
+[image16]: http://upload-images.jianshu.io/upload_images/1500315-92e1c23d36ae8311.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240
+[image17]: http://upload-images.jianshu.io/upload_images/1500315-cc07483a6acc12c2.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240

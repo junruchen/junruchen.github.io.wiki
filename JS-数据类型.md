@@ -1,10 +1,11 @@
-数据类型包含5种基本类型和1种引用类型
-## 基本数据类型
-## 1. Undefined
+> 数据类型：5种基本类型 ES6的symbol类型 引用类型
+
+## 一、5种基本数据类型
+### 1. Undefined
 只有一个特殊值`unfefined`，变量在未初始化的情况下，值为`undefined`
-## 2. Null
+### 2. Null
 只有一个特殊值`null`，表示**空对象指针**
-## 3. Boolean
+### 3. Boolean
 包含两个字面值：`true`、`false`。
 
 数据类型 | true | false
@@ -14,12 +15,15 @@ String|任何非空字符串|空字符串
 Number|任何非零数字值(包含正负无穷值)|NaN, 0
 Object|任何非空对象|null
 Undefined||undefined
-## 4. Number
+### 4. Number
 * 十进制：如`let number = 12`
 * 八进制：第一位为0，然后是八进制数字序列0-7，如：`let number = 012`，表示十进制的数字`10`。数值超出范围时，前导0将被忽略，后面的数值当成十进制处理。**严格模式无效**
 * 十六进制：前两位为0x,=，然后是十六进制数字0-9及A-F/a-f，如：`let number = 0xA`，表示十进制的数字`10`。
 
-#### 概念
+#### 注意
+* 浮点数：计算会产生误差
+
+#### 常用方法、属性
 * 浮点数：计算会产生误差
 * Number.MIN_VALUE：ECMAScript可表示的最小值
 * Number.MAX_VALUE：ECMAScript可表示的最大值
@@ -53,7 +57,7 @@ Undefined||undefined
 * `parseFloat( )`：将**字符型**参数转成数值，忽略空格，与parseInt(
    )用法类似，只是只解析十进制，不提供第二个参数，且认为第一个小数点为有效的
 
-## 5. String
+### 5. String
 
 特殊的字符字面量，转义序列，用于表示非打印序列
 
@@ -70,7 +74,7 @@ Undefined||undefined
 \xnn|以十六进制nn表示的字符
 \unnn|以十六进制nnnn表示的Unicode字符
 
-注意：
+#### 注意：
 
 * 获取字符串长度时，`string.length`空格算1个字符，多个字符的转义序列算一个字符。
 * `toString()`方法：转成字符型，数值、布尔值、对象和字符串都有该方法，**null和undefined**没有该方法，使用该方法会报错。对于数字的的转换，默认采用十进制，toString方法可以接受一个参数，来指定转换数字采用的进制类型。
@@ -80,7 +84,11 @@ Undefined||undefined
 * `toUpperCase()`方法：转成大写
 * `toLocaleUpperCase()`方法：转成大写，针对特定地区
 
-## 引用类型
+## 二、ES6的symbol类型
+
+
+
+## 三、引用类型
 一组数据与功能的集合。
 
 Object是所有它的实例的基础，即Object类型所具有的任何属性和方法也同样存在于更具象的实例中。

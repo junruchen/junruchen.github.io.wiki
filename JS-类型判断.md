@@ -1,6 +1,7 @@
 - 基本数据类型 number string boolean null undefined symbol
-- 引用类型 object function array regexp等
+- 引用类型 object function array regExp等
 
+## 根据数据类型判断
 ### typeof
 * 未定义、未初始化：返回`"undefined"`
 * 布尔值：返回`"boolean"`
@@ -11,6 +12,7 @@
 
 **注意**： `typeof`可以判断基本类型，无法判断对象的类型或者null
 
+## 根据数据类型判断
 ### instanceof
 语法：`variable instanceof constructor`
 
@@ -37,6 +39,7 @@ console.log(obj3 instanceof Object) // true
 ```
 
 #### Object.prototype.toString
+所有的数据类型都可以使用此方法进行检测，且非常精准。
 如：
 ```
 let obj = {}

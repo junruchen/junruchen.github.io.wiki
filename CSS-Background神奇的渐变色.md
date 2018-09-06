@@ -1,4 +1,4 @@
-![渐变效果图][7]
+![渐变效果图][image1]
 
 `Background`属性的用法不仅仅停留在引入背景图片，设置背景颜色，还可以创造出更多神奇的渐变效果。
 
@@ -33,7 +33,7 @@
 
 **实现简单的渐变背景**
 
-![简单渐变效果][8]
+![简单渐变效果][image2]
 
 ```
 图一: background: linear-gradient(#58a, #fb3);
@@ -48,7 +48,7 @@
 
 #### 实现简单的条纹图案
 
-![大条纹][9]
+![大条纹][image3]
 
 
 ```
@@ -69,7 +69,7 @@
 - 使用 `background-size` 来控制每一块条纹背景的大小
 - `background-repeat` 设置为 `repeat`
 
-![条纹背景][10]
+![条纹背景][image4]
 
 **代码示例**:
 
@@ -86,7 +86,7 @@ background-size: 50px 100%;
 
 如果只是简单的设置一个角度, 是不能实现斜向条纹背景的, 如下图所示:
 
-![斜向条纹1][11]
+![斜向条纹1][image5]
 
 图一将渐变条纹旋转了45度, 图二设置切片大小后进行重复, 并不能实现斜向条纹背景。
 
@@ -102,7 +102,7 @@ background-size: 50px 50px;
 
 为了实现斜向条纹背景, 联想使用位图生成条纹的方法, 将切片设置称为四条条纹, 如下图所示:
 
-![斜向条纹2][12]
+![斜向条纹2][image6]
 
 代码示例:
 
@@ -116,7 +116,7 @@ background-size: 50px 50px;
 
 上述的方法有局限性, 如果想实现30度或者其他角度的斜向条纹, 使用刚刚的方法效果则会很糟糕, 如下图:
 
-![斜向条纹3][13]
+![斜向条纹3][image7]
 
 ```
 background: linear-gradient(30deg, #58a 25%, #fb3 0, #fb3 50%, #58a 0, #58a 75% #fb3 0);
@@ -128,7 +128,7 @@ background: linear-gradient(30deg, #58a 25%, #fb3 0, #fb3 50%, #58a 0, #58a 75% 
 ### repeating-linear-gradient实现多种角度渐变
 用重复的线性渐变创建图像, 语法与 `linear-gradient()` 相同。
 
-![斜向条纹4][14]
+![斜向条纹4][image8]
 
 代码示例:
 
@@ -146,7 +146,7 @@ background: repeating-linear-gradient(30deg, #58a, #58a 20px, #fb3 0, #fb3 40px)
 
 如: 实现一个简单的黄蓝渐变, 渐变范围为容器中间60%区域。
 
-![简单渐变效果图][15]
+![简单渐变效果图][image9]
 
 ```
 使用 linear-gradient() 实现(可简写):
@@ -162,7 +162,7 @@ background: repeating-linear-gradient(#fb3, #fb3 20%, #58a 80%, #58a 100%);
 
 #### 其他条纹背景以及缺角背景的实现
 
-![效果图][16]
+![效果图][image10]
 
 ```
 图一:
@@ -233,7 +233,7 @@ background-repeat: no-repeat;
 
 #### 简单的径向渐变:
 
-![径向渐变][17]
+![径向渐变][image11]
 
 代码示例:
 
@@ -255,7 +255,7 @@ background: radial-gradient(ellipse 50px 70px at 60px bottom, #58A, #FB3);
 
 #### 实现波点背景
 
-![波点背景][18]
+![波点背景][image12]
 
 代码示例:
 
@@ -274,24 +274,23 @@ background-position: 0 0 , 20px 20px;
 
 用重复的径向渐变创建图像。语法与radial-gradient()相同, 也可以实现一些有意思的效果, 如下图:
 
-![环形背景][19]
+![环形背景][image13]
 
 ```
 background: repeating-radial-gradient(rgba(200, 0, 0, 0.5) 0, rgba(200, 0, 0, 0.5) 20px, transparent 0, transparent 40px);
 ```
 
 
-
-  [7]: http://img.mukewang.com/589984d70001271f07540171.png
-  [8]: http://img.mukewang.com/589985380001937c06850247.png
-  [9]: http://img.mukewang.com/589985910001d7f306790251.png
-  [10]: http://img.mukewang.com/589985d70001bef405070245.png
-  [11]: http://img.mukewang.com/58998610000113e104590254.png
-  [12]: http://img.mukewang.com/589986450001d6c804630253.png
-  [13]: http://img.mukewang.com/589986710001d87e02310234.png
-  [14]: http://img.mukewang.com/589986de0001d30e06700246.png
-  [15]: http://img.mukewang.com/589987290001a56b02370233.png
-  [16]: http://img.mukewang.com/5899877400012d1a06870501.png
-  [17]: http://img.mukewang.com/589988520001d70206870510.png
-  [18]: http://img.mukewang.com/589989050001e16004500256.png
-  [19]: http://img.mukewang.com/58998ab80001a2b302330223.png
+[image1]: http://img.mukewang.com/589984d70001271f07540171.png
+[image2]: http://img.mukewang.com/589985380001937c06850247.png
+[image3]: http://img.mukewang.com/589985910001d7f306790251.png
+[image4]: http://img.mukewang.com/589985d70001bef405070245.png
+[image5]: http://img.mukewang.com/58998610000113e104590254.png
+[image6]: http://img.mukewang.com/589986450001d6c804630253.png
+[image7]: http://img.mukewang.com/589986710001d87e02310234.png
+[image8]: http://img.mukewang.com/589986de0001d30e06700246.png
+[image9]: http://img.mukewang.com/589987290001a56b02370233.png
+[image10]: http://img.mukewang.com/5899877400012d1a06870501.png
+[image11]: http://img.mukewang.com/589988520001d70206870510.png
+[image12]: http://img.mukewang.com/589989050001e16004500256.png
+[image13]: http://img.mukewang.com/58998ab80001a2b302330223.png

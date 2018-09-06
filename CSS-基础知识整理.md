@@ -13,11 +13,11 @@
 
 标准盒子模型
 
-![标准盒子模型.png](http://upload-images.jianshu.io/upload_images/1500315-3deb84742151e74d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![标准盒子模型.png][image1]
 
 IE盒子模型的区别是，content区域包含border和padding
 
-![IE盒子模型.png](http://upload-images.jianshu.io/upload_images/1500315-74686c292b221f54.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![IE盒子模型.png][image2]
 
 
 ### <a name="selector"></a>选择器
@@ -201,4 +201,6 @@ IE盒子模型的区别是，content区域包含border和padding
   2、background-position-x/background-position-x在版本稍低的firefox中不支持，可选择使用background-position
 ```
 
+[image1]: http://upload-images.jianshu.io/upload_images/1500315-3deb84742151e74d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240
+[image2]: http://upload-images.jianshu.io/upload_images/1500315-74686c292b221f54.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240
 

@@ -3,9 +3,6 @@
 - [基础](#html)
 - [HTML5](#html5)
 - [语义化](#html-semantic)
-- [存储](#html-storage)
-- [MATE](#html-mate)
-- [Canvas](#html-canvas)
 
 ------
 

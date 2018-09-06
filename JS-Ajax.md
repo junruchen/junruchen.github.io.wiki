@@ -14,7 +14,7 @@
 
 基本思想：使用自定义HTTP头，让浏览器与服务器进行沟通，从而决定请求或响应是否应该成功。
 
-下面是一段兼容浏览器的CORS代码
+下面是一段兼容浏览器的CORS代码，支持IE10+
 ```
 function createCORSRequest(method, url) {
   var xhr = new XMLHttpRequest()
@@ -42,7 +42,8 @@ img.src = 'http://example.com?name=test'
 
 缺点：
 - 只能是get请求
-- 不能访问服务器的响应文本
+- 单向通信，不能访问服务器的响应文本
+- 容易被浏览器缓存
 
 #### 方案三 JSONP
 (JSON width padding) (填充式JSON、参数式JSON)，与JSON类似，是被包含在函数调用中的JSON，目前很少会用了。
@@ -59,7 +60,10 @@ document.body.insertBefore(script, document.body.firstChild)
 
 - 与图片方式相比较，优点是可以获取响应数据
 - 缺点1：是在其他域中执行，有可能加带恶意代码
-- 缺点2：确定JSONP是都失败困难，可使用window.onerror方法，但需要注意兼容性问题
+- 缺点2：确定JSONP是否失败困难，可使用window.onerror方法，但需要注意兼容性问题
+- 缺点3：只能发送get请求
+
+#### 方案四 [Web Sockets](https://github.com/junruchen/junruchen.github.io/wiki/JS-WebSockets)
 
 ### Ajax的扩展Comet
 Ajax是一种从页面向服务器请求数据的技术，Comet是一种服务器向页面推送数据的技术，能够让信息近乎实时的被推送到页面上。

@@ -41,8 +41,8 @@ Flex布局
 
 `flex-direction`四种取值的效果图如下：
 
-![row.png](http://upload-images.jianshu.io/upload_images/1500315-ae4221ba84201761.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
-![column.png](http://upload-images.jianshu.io/upload_images/1500315-0f557e69efb8d339.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
+![row.png][image1]
+![column.png][image2]
 
 **2、flex-wrap**
 
@@ -55,7 +55,7 @@ Flex布局
 
 `flex-wrap`三种取值的效果图如下：
 
-![wrap.png](http://upload-images.jianshu.io/upload_images/1500315-7d21694a786b11b6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/800)
+![wrap.png][image3]
 
 从示例图中不难发现，换行以后两行之间产生了很大的间距，这个问题，在后面介绍的 `align-content` 属性中可以得到很好的解决。
 
@@ -76,15 +76,15 @@ Flex布局
 
 `justify-content` 的前三种取值的效果图如下：
 
-![normal.png](http://upload-images.jianshu.io/upload_images/1500315-697872b571e8bde8.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/800)
+![normal.png][image4]
 
 `justify-content` 取值为 `space-between` 的效果图如下(注意特殊情况下效果等同于flex-start)：
 
-![space-between.png](http://upload-images.jianshu.io/upload_images/1500315-8bbfb0edf27b8ce7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/800)
+![space-between.png][image5]
 
 `justify-content` 取值为 `space-around` 的效果图如下(注意特殊情况下效果等同于center)：
 
-![space-around.png](http://upload-images.jianshu.io/upload_images/1500315-cedce0a496df3c74.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/800)
+![space-around.png][image6]
 
 **5、align-items**
 
@@ -99,15 +99,15 @@ Flex布局
 
 `align-items` 取值为 `stretch` 的效果图如下：
 
-![stretch.png](http://upload-images.jianshu.io/upload_images/1500315-e2f6331d9f1a960e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
+![stretch.png][image7]
 
 `align-items` 取值为 `flex-start flex-end center` 的效果图如下：
 
-![normal.png](http://upload-images.jianshu.io/upload_images/1500315-83fc5339890ff1f7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/800)
+![normal.png][image8]
 
 `align-items` 取值为 `baseline` 的效果图如下：
 
-![baseline.png](http://upload-images.jianshu.io/upload_images/1500315-95e8d3492d9ad9bb.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
+![baseline.png][image9]
 
 **6、align-content**
 
@@ -125,7 +125,7 @@ Flex布局
 
 `align-content` 各个取值的效果图如下：
 
-![align-content.png](http://upload-images.jianshu.io/upload_images/1500315-a7f3503e0c708b8d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1000)
+![align-content.png][image10]
 
 
 ### Flex 作用于子项上的6个属性介绍
@@ -143,7 +143,7 @@ Flex布局
 
 如下图中，按照1:3分配剩余空间：
 
-![grow.png](http://upload-images.jianshu.io/upload_images/1500315-174c4c96c1b7ff91.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
+![grow.png][image11]
 
 **3、flex-shrink**
 
@@ -155,7 +155,7 @@ Flex布局
 
 如下图中，按照1:3收缩：
 
-![shrink.png](http://upload-images.jianshu.io/upload_images/1500315-817e044ac869be24.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/200)
+![shrink.png][image12]
 
 **4、flex-basis**
 
@@ -168,7 +168,7 @@ Flex布局
 
 如下图中，为Item设置 `flex-basis: 50%; ` ,在按照1:3分配剩余空间：
 
-![grow.png](http://upload-images.jianshu.io/upload_images/1500315-6a9274535cf2f280.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
+![grow.png][image13]
 
 容器宽度为200px，Item1原始宽度为50px，设置 `flex-basis: 50%; `后宽度变成100px，扩展后宽度为110.5px；而Item2原始宽度为50px，扩展后为81.5px，比例正好是1:3
 
@@ -207,6 +207,23 @@ Flex布局
 * auto：默认值，查找父元素的`align-items`值，如果没有则取值为`stretch`
 * 其他值同`align-items`
 
-[flex属性用法示例](https://junruchen.github.io/css/demo/css-flex-demo.html)
+[flex属性用法示例][link1]
 
-如果想了解更多关于Flex布局的内容，可以查看[Flex布局常见应用](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Flex%E5%B8%83%E5%B1%80%E5%B8%B8%E8%A7%81%E5%BA%94%E7%94%A8)
+如果想了解更多关于Flex布局的内容，可以查看[Flex布局常见应用][link2]
+
+[image1]: http://upload-images.jianshu.io/upload_images/1500315-ae4221ba84201761.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400
+[image2]: http://upload-images.jianshu.io/upload_images/1500315-0f557e69efb8d339.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400
+[image3]: http://upload-images.jianshu.io/upload_images/1500315-7d21694a786b11b6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/800
+[image4]: http://upload-images.jianshu.io/upload_images/1500315-697872b571e8bde8.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/800
+[image5]: http://upload-images.jianshu.io/upload_images/1500315-8bbfb0edf27b8ce7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/800
+[image6]: http://upload-images.jianshu.io/upload_images/1500315-cedce0a496df3c74.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/800
+[image7]: http://upload-images.jianshu.io/upload_images/1500315-e2f6331d9f1a960e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400
+[image8]: http://upload-images.jianshu.io/upload_images/1500315-83fc5339890ff1f7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/800
+[image9]: http://upload-images.jianshu.io/upload_images/1500315-95e8d3492d9ad9bb.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400
+[image10]: http://upload-images.jianshu.io/upload_images/1500315-a7f3503e0c708b8d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1000
+[image11]: http://upload-images.jianshu.io/upload_images/1500315-174c4c96c1b7ff91.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400
+[image12]: http://upload-images.jianshu.io/upload_images/1500315-817e044ac869be24.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/200
+[image13]: http://upload-images.jianshu.io/upload_images/1500315-6a9274535cf2f280.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400
+
+[link1]: https://junruchen.github.io/css/demo/css-flex-demo.html
+[link2]: https://github.com/junruchen/junruchen.github.io/wiki/CSS-Flex%E5%B8%83%E5%B1%80%E5%B8%B8%E8%A7%81%E5%BA%94%E7%94%A8

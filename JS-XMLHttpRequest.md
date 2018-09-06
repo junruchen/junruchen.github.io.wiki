@@ -5,7 +5,6 @@
 - XMLHttpRequest对象的使用
 - XMLHttpRequest对象使用的一些注意事项
 - XMLHttpRequest对象 2级
-- 跨域资源共享问题
 
 ### XMLHttpRequest对象的使用
 

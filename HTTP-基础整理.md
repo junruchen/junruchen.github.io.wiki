@@ -8,6 +8,7 @@
   - [HTTP报文](#http-text)
   - [HTTP方法](#http-method)
   - [HTTP状态码](#http-status)
+  - [常见问题](#http-problems)
 
 名词说明：
 - HTTP（HyperText Transfer Protocol）超文本传输协议
@@ -110,3 +111,18 @@ HTTP首部字段是构成HTTP报文的要素之一，在客户端与服务器之
 | 404 | Not Found |表示服务器上无法找到请求的资源|
 | 500 | Internal Server Error|表示服务器在执行请求时发生了错误或者web应用存在的bug或者某些临时故障|
 | 503 | Service Unavailable |表示服务器暂时处于超负载或者正在停机维护，无法处理请求|
+
+#### <a name="http-problems"></a>常见问题
+**1、get与post的区别**
+>1）get方法的请求参数是放在URL中，所以与post有以下明显区别：
+> - get请求可以被添加到书签中，也可以保存在历史记录中，post不能
+  - get请求可以给浏览器缓存，post不能
+  - get请求URL长度受限制，数据长度受限制，post不会
+  - get请求只能传输ASCII字，post不受限制，还可以传递二进制数据
+
+>2）get通常被用来获取数据，post通常被用来向指定资源提交数据
+>3）get产生一个TCP数据包，而post产生两个TCP数据包
+  - 对于get方式的请求，浏览器会把http header和data一并发送出去，服务器响应200（返回数据）
+  - 对于post，浏览器先发送header，服务器响应100 continue，浏览器再发送data，服务器响应200 ok（返回数据）
+  - 注意，Firefox进行post请求时，只会发送一次包
+

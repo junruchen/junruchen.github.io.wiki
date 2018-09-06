@@ -1,3 +1,5 @@
+如果想了解更多关于Flex布局的内容，可以查看[Flex布局属性整理][link2]
+
 ### 目录
 * 满屏“品”字布局
 * 居左居右布局[上下居中]
@@ -8,7 +10,7 @@
 
 效果图：
 
-![满屏“品”字布局](http://upload-images.jianshu.io/upload_images/1500315-c0710d355d691c8e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
+![满屏“品”字布局][image1]
 
 分析：
 首先上下两层盒子，第一层高度固定为250px，第二个盒子高度要求占满，所以要使用flex布局；另外这两层盒子是垂直排列的，所以要设置布局的方向。
@@ -51,14 +53,14 @@
 
 效果图:
 
-![demo.png](http://upload-images.jianshu.io/upload_images/1500315-1cb4ec255177082b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/500)
+![demo.png][image2]
 
 分析：
 
 * 父级元素使用flex布局，上下居中使用align-items控制；
 * 第三个子元素居右采用：margin-left:auto 实现。
 
-[效果预览](https://junruchen.github.io/css/demo/css-flex-usage1.html)
+[效果预览][link1]
 
 主要代码：
 ```
@@ -90,7 +92,7 @@
 
 效果图:
 
-![demo.png](http://upload-images.jianshu.io/upload_images/1500315-e9906573f6325f8d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
+![demo.png][image3]
 
 分析：
 
@@ -101,7 +103,15 @@
 
 要求：行中可以给某一项单独设置宽度，剩下的项平分剩余空间
 
-![demo.png](http://upload-images.jianshu.io/upload_images/1500315-3780035bcf9976e4.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400)
+![demo.png][image4]
 
 * 父级元素使用flex布局；
 * 除特殊项外子元素不需要设置宽度，只需要设置 `flex-grow: 1`就可以实现均分效果。`flex-grow` 设置扩展比例，即剩余空间的分配比率。
+
+[image1]: http://upload-images.jianshu.io/upload_images/1500315-c0710d355d691c8e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400
+[image2]: http://upload-images.jianshu.io/upload_images/1500315-1cb4ec255177082b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/500
+[image3]: http://upload-images.jianshu.io/upload_images/1500315-e9906573f6325f8d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400
+[image4]: http://upload-images.jianshu.io/upload_images/1500315-3780035bcf9976e4.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/400
+
+[link1]: (https://junruchen.github.io/css/demo/css-flex-usage1.html)
+[link2]: (https://github.com/junruchen/junruchen.github.io/wiki/CSS-Flex%E5%B8%83%E5%B1%80%E5%B1%9E%E6%80%A7%E6%95%B4%E7%90%86)

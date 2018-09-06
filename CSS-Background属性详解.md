@@ -7,7 +7,7 @@
   - background-clip
   - background-size
 - 简写用法
-- [神奇的渐变色](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Background%E7%A5%9E%E5%A5%87%E7%9A%84%E6%B8%90%E5%8F%98%E8%89%B2)
+- [神奇的渐变色][link1]
 
 ## 背景属性详解
 ### background-repeat
@@ -28,7 +28,7 @@
 
 **示例图**:
 
-![background-repeat效果图][4]
+![background-repeat效果图][image4]
 
 ### background-attachment
 `background-attachment` 属性用来设置背景图像是随对象内容滚动还是固定的，默认值 `scroll`。
@@ -55,7 +55,7 @@
 
 **示例图如下**:
 
-![background-position的超级用法][2]
+![background-position的超级用法][image2]
 
 可使用 `background-position-x` 或 `background-position-y` 来分别设置横坐标或纵坐标的偏移量。
 
@@ -76,7 +76,7 @@ background-origin: padding-box; // border-box, content-box
 
 **示例图(红色框内为content区域)**:
 
-![background-origin不同取值的效果图][5]
+![background-origin不同取值的效果图][image5]
 
 ### background-clip
 
@@ -100,7 +100,7 @@ background-origin: border-box;
 
 **示例图**:
 
-![background-clip不同取值的效果图][6]
+![background-clip不同取值的效果图][image6]
 
 ### background-size
 
@@ -118,7 +118,7 @@ background-origin: border-box;
 
 图片: 宽640px  高448px, 容器: 宽200px  高200px
 
-![background-size取值比较][3]
+![background-size取值比较][image3]
 
 
 ## background属性的简写用法
@@ -163,11 +163,13 @@ background: url("image.png") 0% 0%/60px 60px no-repeat padding-box,
 ```
 **效果图如下**:
 
-![多层背景图像效果图][1]
+![多层背景图像效果图][image1]
 
-  [1]: http://img.mukewang.com/589981ca0001311f05070211.png
-  [2]: http://img.mukewang.com/589982cd000181ca05330255.png
-  [3]: http://img.mukewang.com/5899839e0001399004870264.png
-  [4]: http://img.mukewang.com/589984030001fa4804950267.png
-  [5]: https://user-gold-cdn.xitu.io/2018/3/30/16276023edd33290?w=728&h=318&f=png&s=187636
-  [6]: http://img.mukewang.com/589984910001e0ab07160290.png
+[image1]: http://img.mukewang.com/589981ca0001311f05070211.png
+[image2]: http://img.mukewang.com/589982cd000181ca05330255.png
+[image3]: http://img.mukewang.com/5899839e0001399004870264.png
+[image4]: http://img.mukewang.com/589984030001fa4804950267.png
+[image5]: https://user-gold-cdn.xitu.io/2018/3/30/16276023edd33290?w=728&h=318&f=png&s=187636
+[image6]: http://img.mukewang.com/589984910001e0ab07160290.png
+
+[link1]: https://github.com/junruchen/junruchen.github.io/wiki/CSS-Background%E7%A5%9E%E5%A5%87%E7%9A%84%E6%B8%90%E5%8F%98%E8%89%B2
