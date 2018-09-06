@@ -1,8 +1,8 @@
 # SVG基础
 * 概念
-* [特殊元素](#svg_spec)
-* [作用于SVG标签的属性](#svg_pro)
-* [作用于SVG内部元素的样式](#svg_ele)
+* 特殊元素
+* 作用于SVG标签的属性
+* 作用于SVG内部元素的样式
 * [SVG内部元素](https://github.com/junruchen/junruchen.github.io/wiki/SVG基础之内部元素)
 
 ## 一、概念
@@ -62,7 +62,7 @@ foreignObject元素通常被用来在**svg**代码中嵌入html节点。注意�
 <svg>
 ```
 
-## <span id="svg_pro">三、作用于SVG标签的属性</span>
+## 三、作用于SVG标签的属性</span>
 ### 1. width，height
 用来控制SVG视图的宽度和高度
 ### 2. viewBox
@@ -116,7 +116,7 @@ viewBox的使用案例：
 3. 图3：保持纵横比的同时，以比例小的方向即x轴等比放大，填充svg区域
 4. 图4：`preserveaspectRatio="none"`，变形充分适应svg
 
-## <span id="svg_ele">四、作用于SVG内部元素的样式</span>
+## 四、作用于SVG内部元素的样式</span>
 SVG支持使用**css选择器**给元素添加样式，如：
 ```
 /* 定义样式 */
