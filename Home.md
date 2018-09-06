@@ -34,7 +34,7 @@
 * [正则表达式基础.md](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F)
 * [原型链与构造函数结合实现继承 以及 原型式继承](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E7%BB%A7%E6%89%BF)
 * [事件](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E4%BA%8B%E4%BB%B6)
-* [客户端检测的方法](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%A3%80%E6%B5%8B)
+* [客户端检测(判断引擎、浏览器、平台等)](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%A3%80%E6%B5%8B)
 * [Ajax](https://github.com/junruchen/junruchen.github.io/wiki/JS-Ajax)
 * [XMLHttpRequest对象](https://github.com/junruchen/junruchen.github.io/wiki/JS-XMLHttpRequest)
 * [WebSockets使用](https://github.com/junruchen/junruchen.github.io/wiki/JS-WebSockets)
