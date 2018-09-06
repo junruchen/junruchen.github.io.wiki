@@ -17,7 +17,7 @@
 * [HTML5新增标签属性详细说明](https://github.com/junruchen/junruchen.github.io/wiki/HTML-HTML5%E6%96%B0%E5%A2%9E%E6%A0%87%E7%AD%BE%E5%B1%9E%E6%80%A7%E6%95%B4%E7%90%86)
 
 #### CSS相关
-* [基础知识整理](https://github.com/junruchen/junruchen.github.io/wiki/CSS-%E6%98%93%E5%BF%98%E7%9F%A5%E8%AF%86%E6%95%B4%E7%90%86)
+* [基础知识整理](https://github.com/junruchen/junruchen.github.io/wiki/CSS-%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E6%95%B4%E7%90%86)
 * [Background属性详解](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Background%E5%B1%9E%E6%80%A7%E8%AF%A6%E8%A7%A3)
 * [Background神奇的渐变色](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Background%E7%A5%9E%E5%A5%87%E7%9A%84%E6%B8%90%E5%8F%98%E8%89%B2)
 * [Border用法详解](https://github.com/junruchen/junruchen.github.io/wiki/CSS-Border%E7%94%A8%E6%B3%95%E8%AF%A6%E8%A7%A3)
