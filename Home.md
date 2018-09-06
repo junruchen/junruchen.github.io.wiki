@@ -29,25 +29,23 @@
 * [变换过渡动画使用案例](https://github.com/junruchen/junruchen.github.io/wiki/CSS-%E5%8F%98%E6%8D%A2%E8%BF%87%E6%B8%A1%E5%8A%A8%E7%94%BB%E4%BD%BF%E7%94%A8%E6%A1%88%E4%BE%8B)
 
 #### JavaScript相关
-* [常见数据类型.md]()
-* [几种类型检测方式.md]()
-* [正则表达式基础.md]()
+* [常见数据类型.md](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B)
+* [几种类型判断方式.md](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E7%B1%BB%E5%9E%8B%E5%88%A4%E6%96%AD)
+* [正则表达式基础.md](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F)
 * [实现继承的方法](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E7%BB%A7%E6%89%BF)
-* [事件]()
-* [客户端检测的方法]()
-* [Ajax]()
-* [XMLHttpRequest对象]()
-* [WebSockets使用]()
+* [事件](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E4%BA%8B%E4%BB%B6)
+* [客户端检测的方法](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%A3%80%E6%B5%8B)
+* [Ajax](https://github.com/junruchen/junruchen.github.io/wiki/JS-Ajax)
+* [XMLHttpRequest对象](https://github.com/junruchen/junruchen.github.io/wiki/JS-XMLHttpRequest)
+* [WebSockets使用](https://github.com/junruchen/junruchen.github.io/wiki/JS-WebSockets)
 
 #### 框架相关
-* [Flow文档记录]()
+* [Flow文档记录](https://github.com/junruchen/junruchen.github.io/wiki/Flow-%E6%96%87%E6%A1%A3%E8%AE%B0%E5%BD%95%E8%8B%B1%E8%AF%91%E6%B1%89)
 
 #### 可视化部分
 * [ECharts与D3js整理](https://github.com/junruchen/junruchen.github.io/wiki/ECharts%E4%B8%8ED3js)
 * [SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG%E5%9F%BA%E7%A1%80)
 * [SVG基础之内部元素详解](https://github.com/junruchen/junruchen.github.io/wiki/SVG%E5%9F%BA%E7%A1%80%E4%B9%8B%E5%86%85%E9%83%A8%E5%85%83%E7%B4%A0)
-
-#### 工具使用
 
 #### 其他
 * [SEO搜索引擎优化](https://github.com/junruchen/junruchen.github.io/wiki/SEO%E6%90%9C%E7%B4%A2%E5%BC%95%E6%93%8E%E4%BC%98%E5%8C%96)
