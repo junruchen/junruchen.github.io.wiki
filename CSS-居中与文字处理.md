@@ -1,5 +1,5 @@
 ### 居中
-居中是布局中最常遇到的问题，情景不同实现居中的方法也不同，下面分别介绍不同场景下居中的实现方式。另外最常见的水平居中，使用 `margin: 0 auto;` 实现，这个就不再详细介绍了。[点击查看所有居中测试](https://junruchen.github.io/css/demo/css-center-demo.html.html)
+居中是布局中最常遇到的问题，情景不同实现居中的方法也不同，下面分别介绍不同场景下居中的实现方式。另外最常见的水平居中，使用 `margin: 0 auto;` 实现，这个就不再详细介绍了。[点击查看所有居中测试](https://junruchen.github.io/css/demo/css-center-demo.html)
 
 #### 元素宽高固定情况
 可使用 `margin` 结合 `top left` 实现。
