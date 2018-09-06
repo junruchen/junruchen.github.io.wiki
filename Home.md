@@ -13,7 +13,7 @@
 * [HTTP基础](https://github.com/junruchen/junruchen.github.io/wiki/HTTP-%E5%9F%BA%E7%A1%80%E6%95%B4%E7%90%86)
 
 #### HTML部分
-* [基础知识整理](https://github.com/junruchen/junruchen.github.io/wiki/HTML-%E6%98%93%E5%BF%98%E7%9F%A5%E8%AF%86%E6%95%B4%E7%90%86)
+* [基础知识整理](https://github.com/junruchen/junruchen.github.io/wiki/HTML-%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E6%95%B4%E7%90%86)
 * [HTML5新增标签属性详细说明](https://github.com/junruchen/junruchen.github.io/wiki/HTML-HTML5%E6%96%B0%E5%A2%9E%E6%A0%87%E7%AD%BE%E5%B1%9E%E6%80%A7%E6%95%B4%E7%90%86)
 
 #### CSS相关
