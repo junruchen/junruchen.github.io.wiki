@@ -3,8 +3,22 @@
 ## 一、5种基本数据类型
 ### 1. Undefined
 只有一个特殊值`unfefined`，变量在未初始化的情况下，值为`undefined`
+
+出现undefined的情况
+- 预编译阶段，进行变量提升时，只声明，未定义，变量值为undefined；
+- 函数无return，或者return后什么也没有时，默认返回值为undefined；
+- 函数定义的参数未传值时，默认为undefined；
+- 查到一个对象不存在的属性时，返回undefined；
+- 数组find方法中，没找到时，返回为undefined。
+
 ### 2. Null
 只有一个特殊值`null`，表示**空对象指针**
+
+出现undefined的情况
+- 未获取到指定的dom元素对象时，返回为null；
+- Object.prototype._proto_ 值为null；
+- 正则捕获，无结果时，返回为null。
+
 ### 3. Boolean
 包含两个字面值：`true`、`false`。
 
@@ -14,7 +28,7 @@ Boolean|true|false
 String|任何非空字符串|空字符串
 Number|任何非零数字值(包含正负无穷值)|NaN, 0
 Object|任何非空对象|null
-Undefined||undefined
+Undefined| |undefined
 ### 4. Number
 * 十进制：如`let number = 12`
 * 八进制：第一位为0，然后是八进制数字序列0-7，如：`let number = 012`，表示十进制的数字`10`。数值超出范围时，前导0将被忽略，后面的数值当成十进制处理。**严格模式无效**
@@ -101,8 +115,8 @@ Object的每个实例都具有一下属性和方法
 ----|----
 `constructor`|构造函数，保存用于创建当前对象的函数，如：let o = new Object()， 则对象 o 的构造函数就是 Object（）
 `hasOwnProperty(propertyName)`|用于检查给定的属性是否在当前实例中【而不是实例的原型中】，其中参数`propertyName`必须是字符串
-`isPrototypeOf(object)`|用于检查传入的对象是否是传入对象的原型
-`propertyIsEnumerable(propertyName)`|用于检查给定的属性能否使用for-in语句进行枚举，其中参数`propertyName`必须是字符串
+`A.isPrototypeOf(B)`|用于A对象是否是B对象的原型
+`obj.propertyIsEnumerable(propertyName)`|用于检查给定的属性能否使用for-in语句进行枚举，其中参数`propertyName`必须是字符串
 `toLocaleString()`|返回对象的字符串表示，该字符串与执行环境的地区对应
 `toString()`|返回对象的字符串表示
 `valueOf()`|返回对象的字符串、数值或布尔值表示，通常与toString()返回结果一致
@@ -126,8 +140,8 @@ Object的每个实例都具有一下属性和方法
 
 * `length`：返回数组的长度，且length非只读，可修改
 * `Arrag.isArray(value)`： 用来确定value是不是数组
-* `push()`：栈方法【后进后出】，添加到数组的末尾，并返回修改后数组的长度
-* `pop()`：栈方法【后进后出】，移除数组的最后一项，并返回该项
+* `push()`：栈方法【先进后出】，添加到数组的末尾，并返回修改后数组的长度
+* `pop()`：栈方法【先进后出】，移除数组的最后一项，并返回该项
 * `shift()`：队列方法【先进先出】，移除数组的第一项，并返回该项
 * `unshift()`：dailies方法【先进先出】，添加到数组的开头，并返回修改后数组的长度
 * `reverse()`： 返回逆序后的数组

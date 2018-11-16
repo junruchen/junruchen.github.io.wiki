@@ -12,7 +12,7 @@ function Super () {
 }
 function Child (name) {
   this.type = 'child'
-  this.name = 'name'
+  this.name = name
 }
 Child.prototype = new Super()
 Child.prototype.constructor = Child
@@ -37,7 +37,7 @@ function Super () {
 function Child (name) {
   Super.call(this)
   this.type = 'child'
-  this.name = 'name'
+  this.name = name
 }
 var child = new Child('cat')
 
@@ -55,7 +55,7 @@ function Super () {
 function Child (name) {
   Super.call(this)
   this.type = 'child'
-  this.name = 'name'
+  this.name = name
 }
 Child.prototype = new Super()
 Child.prototype.constructor = Child
