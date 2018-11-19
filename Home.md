@@ -29,20 +29,20 @@
 * [变换过渡动画使用案例](https://github.com/junruchen/junruchen.github.io/wiki/CSS-%E5%8F%98%E6%8D%A2%E8%BF%87%E6%B8%A1%E5%8A%A8%E7%94%BB%E4%BD%BF%E7%94%A8%E6%A1%88%E4%BE%8B)
 
 #### JavaScript相关
-* [常见数据类型.md](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B)
-* [类型判断方式总结.md](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E7%B1%BB%E5%9E%8B%E5%88%A4%E6%96%AD)
-* [对象的创建与理解.md]()
+* [常见数据类型](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B)
+* [类型判断方式总结](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E7%B1%BB%E5%9E%8B%E5%88%A4%E6%96%AD)
+* [对象的创建与理解](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E5%AF%B9%E8%B1%A1%E7%9A%84%E5%88%9B%E5%BB%BA%E4%B8%8E%E7%90%86%E8%A7%A3)
 * [原型链与构造函数结合实现继承 以及 原型式继承](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E7%BB%A7%E6%89%BF)
-* [This绑定.md]()
-* [正则表达式基础.md](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F)
+* [this绑定](https://github.com/junruchen/junruchen.github.io/wiki/JS-this%E7%BB%91%E5%AE%9A)
+* [正则表达式基础](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F)
 * [事件](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E4%BA%8B%E4%BB%B6)
 * [客户端检测(判断引擎、浏览器、平台等)](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%A3%80%E6%B5%8B)
 * [Ajax](https://github.com/junruchen/junruchen.github.io/wiki/JS-Ajax)
 * [XMLHttpRequest对象](https://github.com/junruchen/junruchen.github.io/wiki/JS-XMLHttpRequest)
 * [WebSockets使用](https://github.com/junruchen/junruchen.github.io/wiki/JS-WebSockets)
-* [ES6的变量声明.md.md]()
-* [ES6的解构赋值.md.md]()
-* [ES6的函数扩展.md]()
+* [ES6的变量声明](https://github.com/junruchen/junruchen.github.io/wiki/JS-ES6-%E5%8F%98%E9%87%8F%E5%A3%B0%E6%98%8E)
+* [ES6的解构赋值](https://github.com/junruchen/junruchen.github.io/wiki/JS-ES6-%E8%A7%A3%E6%9E%84%E8%B5%8B%E5%80%BC)
+* [ES6的函数扩展](https://github.com/junruchen/junruchen.github.io/wiki/JS-ES6-%E5%87%BD%E6%95%B0%E6%89%A9%E5%B1%95)
 
 #### 框架相关
 * [Flow文档记录](https://github.com/junruchen/junruchen.github.io/wiki/Flow-%E6%96%87%E6%A1%A3%E8%AE%B0%E5%BD%95%E8%8B%B1%E8%AF%91%E6%B1%89)
