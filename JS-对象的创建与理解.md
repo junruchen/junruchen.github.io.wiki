@@ -6,9 +6,11 @@
   - [构造函数与原型模式相结合](#new-hybrid)
 - [创建对象引申的知识点](#other)
   - [new操作符做的事情](#other-new)
+  - [遍历对象属性的所有方法](#forin)
   - [对象、构造函数、原型对象理解](#other-concept)
   - [原型链的理解](#prototype)
   - [对象属性与操作属性的方法](#other-features)
+  - [对于可枚举](#enumerable)
   - [继承](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E7%BB%A7%E6%89%BF)
   - [更多关于引用类型的介绍](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B)
 
@@ -100,6 +102,22 @@ console.log(obj2.name); // tian
 - 当使用new关键字调用函数时，执行`[[Construct]]`函数，负责创建一个实例，然后执行函数体，将this绑定到实例上；此时new.target被赋值为new操作符的目标，也就是新创建的实例。
 - 非new调用的函bb数，执行`[[Call]]`函数，直接执行函数体；new.target值undefined。
 
+####  <a name="forin"></a>遍历对象属性的所有方法
+- for...in，循环遍历`自身`以及`继承`的所有可枚举属性，不包括Symbols；
+- object.keys(obj)，返回一个包含`自身`所有可枚举属性键名的数组，不包含Symbols以及继承的属性；
+- Object.getOwnPropertyNames(obj)，返回一个包含`自身`所有属性的数组，包括可枚举、不可枚举的属性，不包含Symbols；
+- Object.getOwnPropertySymbols(obj)，返回一个包含`自身`所有Symbols属性的数组
+- Reflect.ownKeys(obj)，返回一个包含`自身所有`的属性的数组，不区分是否是Symbols，是否可枚举。
+
+**ES6中规定了枚举的顺序**
+- 1、先遍历数字键，按照升序排序
+- 2、再遍历字符串键，按照加入对象的顺序
+- 3、遍历Symbols键，按照加入对象的顺序
+**注意**：
+- 明确规定会影响的有`Object.getOwnPropertyNames`和`Reflect.ownKeys(obj)`方法；
+- 对于`for...in`，不同的浏览器行为不同，所以顺序不能明确，另外`object.keys(obj)`与`JSON.stringify()`方法均指明，枚举顺序与`for...in`相同。
+
+
 #### <a name="other-concept"></a>构造函数、实例、原型对象的理解
 - 对于构造函数来说除了本身的方法和属性外，只要创建了新的函数，就会自动创建一个`prototype`属性
 - `prototype`属性指向函数的原型对象，而所有的原型对象都会自动获得一个`constructor`(构造函数)属性，这个属性包含一个指向prototype属性所在函数的指针
@@ -122,6 +140,9 @@ console.log(obj2.name); // tian
 `[[Enumerable]]`| 默认true, 能否通过for-in循环返回属性
 `[[writable]]`|默认true, 能否修改属性的值
 `[[value]]`| 默认undefined, 属性的数据值
+
+注意：
+`writable: false`时，不能通过简单的赋值操作再修改属性的值，只能通过`definedProperty`等的方式修改值。
 
 #### 访问器属性
 特性     | 具体含义
@@ -174,4 +195,10 @@ Object.definePropert(obj, {
 // 接上个例子的代码
 Object.getOwnPropertyDescriptor(obj, 'name')
 ```
-  
+
+###  <a name="enumerable"></a>对于可枚举
+- for...in 循环，只可以遍历对象自身和继承的可枚举属性
+- Object.keys()，返回自身所有可枚举的属性的键
+- JSON.stringify()，只串行化对象自身可枚举的属性
+- Object.assign()，只拷贝对象自身可枚举的属性，不包括访问器属性
+- ES6中规定，所有calss原型的方法均不可枚举
