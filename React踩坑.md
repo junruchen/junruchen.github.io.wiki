@@ -108,32 +108,25 @@ const lessModuleRegex = /\.module\.less$/;
 ``` javascript
 // dev下的配置
 if (preProcessor) {
-    let loader = require.resolve(preProcessor)
+    let loader = {loader: require.resolve(preProcessor)}
     if (preProcessor === "less-loader") {
-        loader = {
-            loader,
-            options: {
-                modifyVars: modifyVars,
-                javascriptEnabled: true,
-            }
-        }
+        loader.options.modifyVars = modifyVars
+        loader.options.javascriptEnabled = true
     }
     loaders.push(loader);
 }
 
 // prod下的配置
 if (preProcessor) {
-    loaders.push({
-        loader: require.resolve(preProcessor),
-        options: {
+    let loader = {
+         loader: require.resolve(preProcessor),
+         options: {
             sourceMap: shouldUseSourceMap,
         },
-    });
+    }
     if (preProcessor === "less-loader") {
-        if (preProcessor === "less-loader") {
-            loader.options.modifyVars = modifyVars
-            loader.options.javascriptEnabled = true
-        }
+        loader.options.modifyVars = modifyVars
+        loader.options.javascriptEnabled = true
     }
     loaders.push(loader);
   }
