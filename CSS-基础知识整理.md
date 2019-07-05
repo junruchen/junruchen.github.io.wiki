@@ -9,7 +9,7 @@
 
 ### <a name="boxmodel"></a>盒模型
 
-盒模型包含四部分：margin、border、padding、content。如果不使用doctype声明，浏览器默认使用自己的模式解析。如IE使用IE盒模型，firefo则使用标准盒子模型等。
+盒模型包含四部分：margin、border、padding、content。如果不使用doctype声明，浏览器默认使用自己的模式解析。如IE使用IE盒模型，firefox则使用标准盒子模型等。
 
 标准盒子模型
 
@@ -76,7 +76,7 @@ IE盒子模型的区别是，content区域包含border和padding
 ### <a name="inherit"></a>继承 inherit
 继承均是沿着dom树向下继承，只有一个特殊情况，即body的背景内容会向上传播到html。
 
-不可继承的属性(与盒模型、position�相关�的)：
+不可继承的属性(与盒模型、position相关的)：
  - margin，padding等
  - border，border-radius、box-shadow等
  - float，width，height等
