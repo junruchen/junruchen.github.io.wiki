@@ -263,7 +263,7 @@ const App = {
 
 #### Vue Function-based API 引入的原因及解决的问题
 
-Vue Function-based API 引入的原因，借用尤大大的话：
+引入的原因，借用官方推出的一段话：
 > 组件 API 设计所面对的核心问题之一就是如何组织逻辑，以及如何在多个组件之间抽取和复用逻辑。
 
 其实也就是 React Hooks 引入时提到的：在组件之间复用状态逻辑很困难。
@@ -280,7 +280,7 @@ Function-based API 受React Hooks 的启发，提供一个全新的逻辑复用�
 
 React Hooks 在每次组件渲染时都会调用，通过隐式地将状态挂载在当前的内部组件节点上，在下一次渲染时根据调用顺序取出。而 Vue 的 setup() 每个组件实例只会在初始化时调用一次 ，状态通过引用储存在 setup() 的闭包内。这也是vue不受调用顺序限制的原因。
 
-mixin????
-Vue.observable( object )????
-vue文档重读！！！！！！！
 
+参考文档：
+- [React Hook 官方文档](https://react.docschina.org/docs/hooks-intro.html) 
+- [Vue Function-based API RFC](https://zhuanlan.zhihu.com/p/68477600) 
