@@ -14,9 +14,9 @@
   - 引入的原因以及解决的问题 
 - React Hooks 与 Vue Function-based API 的对比
 
-### React Hooks 
+## React Hooks 
 
-#### React Hooks 是什么？
+### React Hooks 是什么？
 引用官网的一段话：
 >从概念上讲，React 组件更像是函数。而 Hooks 则拥抱了函数，同时也没有牺牲 React 的精神原则。Hooks 提供了问题的解决方案，无需学习复杂的函数式或响应式编程技术。
 
@@ -24,7 +24,7 @@
 
 React Hooks 提供了三个基础 Hook : `useState`、`useEffect`、`useContext`，其他 Hook 可参考[React Hooks API](https://zh-hans.reactjs.org/docs/hooks-reference.html)。
 
-#### useState Hook
+### useState Hook
 下面是一个实现计数器功能的类组件示例：
 ```javascript
 import React from 'react';
@@ -79,7 +79,7 @@ function Example() {
 - React 怎么知道 useState 对应哪一个组件？因为 React 是单线程的，在 useState 调用时，它只能在唯一一个组件的上下文中。
 - 如果一个组件内有多个 useState，那 useState 又是如何知道哪一次调用返回哪一个state呢？这是由 `Hooks规范` 决定的，本文的最后会对这个问题进行详细解释。
 
-#### useEffect Hook
+### useEffect Hook
 
 在讲 `useEffect` 之前，先讲一下 React 的副作用。
 
@@ -189,7 +189,7 @@ function Example(props) {
 
 Hooks 所提供的功能远不止这些，更多详细的介绍可以查阅[官网文档](https://reactjs.org/)。
 
-#### React Hooks 引入的原因以及解决的问题
+### React Hooks 引入的原因以及解决的问题
 
 React Hooks 具体解决了什么问题呢？ React 为什么要引入这一特性呢？
 
@@ -202,7 +202,7 @@ React Hooks 具体解决了什么问题呢？ React 为什么要引入这一特�
     - 为了解决这个问题，React Hooks 将组件中相互关联的部分拆分成更小的函数，引入了 `Effect Hook`，如上述 useEffect 的示例，正是解决了这个问题。
 3. 难以理解的class。在使用类组件的过程中，必须理解 JavaScript 中 this 的工作方式，时刻需要提醒不能忘记事件处理函数的 this 绑定。而在 Hooks 函数组件中，不再需要担心 this 的绑定问题。
 
-#### React Hooks 原则及其背后的原理
+### React Hooks 原则及其背后的原理
 两条原则：
 1. 只在最顶层使用 Hooks，不能在循环、条件或嵌套函数中调用 Hooks。这是为了保证 Hooks 在每一次渲染中都按照同样的顺序被调用
 
@@ -212,9 +212,7 @@ React Hooks 具体解决了什么问题呢？ React 为什么要引入这一特�
 
 每个组件内部都有一个`记忆单元格`列表。它们只不过是用来存储一些数据的 JavaScript 对象。当使用 useState() 调用一个 Hook 的时候，它会读取当前的单元格（或在首次渲染时将其初始化），然后把指针移动到下一个。这就是多个 useState() 调用会得到各自独立的本地 state 的原因。
 
----
-
-### Vue Function-based API
+## Vue Function-based API
 
 首先提一下 Vue Function-based API 的升级策略。
 
@@ -261,7 +259,7 @@ const App = {
 }
 ```
 
-#### Vue Function-based API 引入的原因及解决的问题
+### Vue Function-based API 引入的原因及解决的问题
 
 引入的原因，借用官方推出的一段话：
 > 组件 API 设计所面对的核心问题之一就是如何组织逻辑，以及如何在多个组件之间抽取和复用逻辑。
@@ -275,7 +273,7 @@ const App = {
 
 Function-based API 受React Hooks 的启发，提供一个全新的逻辑复用方案，且不存在上述问题。
 
-### React Hooks 与 Vue Function-based API 的对比
+## React Hooks 与 Vue Function-based API 的对比
 两者均具有基于函数提取和复用逻辑的能力。
 
 React Hooks 在每次组件渲染时都会调用，通过隐式地将状态挂载在当前的内部组件节点上，在下一次渲染时根据调用顺序取出。而 Vue 的 setup() 每个组件实例只会在初始化时调用一次 ，状态通过引用储存在 setup() 的闭包内。这也是vue不受调用顺序限制的原因。
