@@ -278,8 +278,6 @@ Function-based API 受React Hooks 的启发，提供一个全新的逻辑复用�
 ### React Hooks 与 Vue Function-based API 的对比
 两者均具有基于函数提取和复用逻辑的能力。
 
-TODO:mixin?
-
 React Hooks 在每次组件渲染时都会调用，通过隐式地将状态挂载在当前的内部组件节点上，在下一次渲染时根据调用顺序取出。而 Vue 的 setup() 每个组件实例只会在初始化时调用一次 ，状态通过引用储存在 setup() 的闭包内。这也是vue不受调用顺序限制的原因。
 
 mixin????
