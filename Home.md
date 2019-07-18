@@ -49,6 +49,9 @@
 * [React项目踩坑](https://github.com/junruchen/junruchen.github.io/wiki/React%E8%B8%A9%E5%9D%91)
 * [状态逻辑复用：React Hooks 与 Vue Function based API](https://github.com/junruchen/junruchen.github.io/wiki/React-Hooks-%E4%B8%8E-Vue-Function-based-API)
 
+#### 项目相关
+* [用户认证调研与可行性方案分析](https://github.com/junruchen/junruchen.github.io/wiki/%E9%A1%B9%E7%9B%AE-%E7%94%A8%E6%88%B7%E8%AE%A4%E8%AF%81%E8%B0%83%E7%A0%94%E4%B8%8E%E5%8F%AF%E8%A1%8C%E6%80%A7%E6%96%B9%E6%A1%88%E5%88%86%E6%9E%90)
+
 #### 可视化部分
 * [ECharts与D3js整理](https://github.com/junruchen/junruchen.github.io/wiki/ECharts%E4%B8%8ED3js)
 * [SVG基础](https://github.com/junruchen/junruchen.github.io/wiki/SVG%E5%9F%BA%E7%A1%80)
