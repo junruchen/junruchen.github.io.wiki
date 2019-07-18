@@ -37,7 +37,7 @@
 * [正则表达式基础](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F)
 * [事件](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E4%BA%8B%E4%BB%B6)
 * [客户端检测(判断引擎、浏览器、平台等)](https://github.com/junruchen/junruchen.github.io/wiki/JS-%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%A3%80%E6%B5%8B)
-* [Ajax](https://github.com/junruchen/junruchen.github.io/wiki/JS-Ajax)
+* [Ajax 跨域与扩展Comet](https://github.com/junruchen/junruchen.github.io/wiki/JS-Ajax)
 * [XMLHttpRequest对象](https://github.com/junruchen/junruchen.github.io/wiki/JS-XMLHttpRequest)
 * [WebSockets使用](https://github.com/junruchen/junruchen.github.io/wiki/JS-WebSockets)
 * [ES6的变量声明](https://github.com/junruchen/junruchen.github.io/wiki/JS-ES6-%E5%8F%98%E9%87%8F%E5%A3%B0%E6%98%8E)
