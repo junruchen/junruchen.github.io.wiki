@@ -7,7 +7,7 @@
   - React Hooks是什么
   - useState Hook
   - useEffect Hook
-  - React Hooks 引入的原因以及解决的问题 
+  - React Hooks 引入的原因以及设计原则
   - React Hooks 原则及其背后的原理
 - Vue Function-based API
   - 基本用法
@@ -22,7 +22,7 @@
 
 另外，Hooks 是100%向后兼容的，也是完全可选的。
 
-React Hooks 提供了三个基础 Hook : `useState`、`useEffect`、`useContext`，其他 Hook 可参考[React Hooks API](https://zh-hans.reactjs.org/docs/hooks-reference.html)。
+React Hooks 提供了三个基础 Hook : `useState`、`useEffect`、`useContext`，其他 Hooks 可参考[React Hooks API](https://zh-hans.reactjs.org/docs/hooks-reference.html)。
 
 ### useState Hook
 下面是一个实现计数器功能的类组件示例：
@@ -71,13 +71,13 @@ function Example() {
 2. useState 方法只接收一个参数，那就是初始值。useState 方法一次只定义一个变量，如果想在state中存储两个变量，只需要调用两次 useState() 即可。
 3. useState 的返回值是一个由 `当前state` 以及 `更新state的函数` 组成的数组。这也是采用 **数组解构** 方式来获取的原因。
 
-在使用 Hook 实现的示例中，会发现 useState 让代码更加简洁了：
+在使用 Hooks 实现的示例中，会发现 useState 让代码更加简洁了：
 - 获取state：类组件中使用 `this.state.count` ，而使用了 useSatet Hook 的函数组件中直接使用 `count` 即可。
 - 更新state：类组件中使用 `this.setState()` 更新，函数组件中使用 `setCount()` 即可。
 
-这里可能会有几个疑问：
-- React 怎么知道 useState 对应哪一个组件？因为 React 是单线程的，在 useState 调用时，它只能在唯一一个组件的上下文中。
-- 如果一个组件内有多个 useState，那 useState 又是如何知道哪一次调用返回哪一个state呢？这是由 `Hooks规范` 决定的，本文的最后会对这个问题进行详细解释。
+这里抛出几个疑问，在讲解原理的地方会进行详细解释：
+- **React 是如何知道 useState 对应的是哪一个组件？**。
+- **如果一个组件内有多个 useState，那重新渲染时 useState 的取值顺序又是怎么确定的？**
 
 ### useEffect Hook
 
@@ -169,12 +169,16 @@ function Example(props) {
     };
   }, [props.friend.id]);
 
+  const handleStatusChange = (status) => {
+    setIsOnline(status.isOnline)
+  }
+
   render () {
     return (
-      if (this.state.isOnline === null) {
+      if (isOnline === null) {
         return 'Loading...';
       }
-      return this.state.isOnline ? 'Online' : 'Offline';
+      return isOnline ? 'Online' : 'Offline';
     )
   }
 }
@@ -189,7 +193,7 @@ function Example(props) {
 
 Hooks 所提供的功能远不止这些，更多详细的介绍可以查阅[官网文档](https://reactjs.org/)。
 
-### React Hooks 引入的原因以及解决的问题
+### React Hooks 引入的原因以及设计原则
 
 React Hooks 具体解决了什么问题呢？ React 为什么要引入这一特性呢？
 
@@ -200,12 +204,227 @@ React Hooks 具体解决了什么问题呢？ React 为什么要引入这一特�
 2. 复杂组件变得难以理解。
     - 每个生命周期函数内部逻辑复杂、功能不单一，相互关联的需求被拆分在各个生命周期中，而不相关的代码却需要在同一个周期内部进行整合。
     - 为了解决这个问题，React Hooks 将组件中相互关联的部分拆分成更小的函数，引入了 `Effect Hook`，如上述 useEffect 的示例，正是解决了这个问题。
-3. 难以理解的class。在使用类组件的过程中，必须理解 JavaScript 中 this 的工作方式，时刻需要提醒不能忘记事件处理函数的 this 绑定。而在 Hooks 函数组件中，不再需要担心 this 的绑定问题。
+3. 难以理解的class。
+    - this绑定
+    - 打包尺寸，函数通过ES export导出，可以借助 tree-shaking 把没用到的函数移除；压缩混淆，类的属性和方法没法压缩
+    - class热重载不稳定
+
+### React Hooks 设计原则
+主要有以下四点：
+1. 优雅高效的复用状态逻辑
+2. 无 class 困扰
+3. 具备 class 已有的能力
+4. 功能单一的副作用
+
+下面我们根据几个例子来感受 React Hooks 具体是如何体现的。
+
+#### 优雅高效的复用状态逻辑
+在之前，状态逻辑的复用一般是采用 `Mixins API`、`Render Props`或`HOC`实现，但是由于Render Props 与 HOC 本身也是组件，状态逻辑的复用也是通过封装组件的形式来实现，仍难以避免组件多层嵌套的问题，也比利于后续的理解与维护。
+
+在 React Hooks 中，提供了 `自定义Hook` 来实现状态逻辑的复用。
+
+比如 在聊天程序中，使用订阅获取好友的状态：
+```javascript
+import React, { useState, useEffect } from 'react';
+
+function useOnline(id) {
+  const [isOnline, setIsOnline] = useState(null);
+
+  function handleStatusChange (state) {
+    setIsOnline(status.isOnline)
+  }
+
+  useEffect(() => {
+    ChatAPI.subscribeToFriendStatus(id, handleStatusChange);
+    return () => {
+      ChatAPI.unsubscribeFromFriendStatus(id, handleStatusChange);
+    };
+  }, [id]);
+
+  return isOnline;
+}
+
+// 使用 自定义Hook
+function Example(props) {
+  const isOnline = useOnline(props.friend.id);
+  
+  if (isOnline === null) {
+    return 'Loading...';
+  }
+  return isOnline ? 'Online' : 'Offline';
+}
+```
+可以看到 useOnline 组件的逻辑是与业务完全无关的，它只是用来添加订阅、取消订阅，以获取用户的状态。
+
+总结：
+- 数据来源清楚，之间根据函数返回值获得
+- 代码量少，更易维护
+- 避免重复创建组件带来性能损耗
+
+**注意**
+- 自定义Hook 是一个函数，名称必须以 `'use'` 开头，这是一个约定，如果不遵循，React 将无法自动检测是否违反了 Hook 规则。
+- 在函数的内部可以调用其他 Hook，但是请确保只在顶层无条件地调用其他Hook。
+- React 会根据名称来检测 Hook 是否违反了规则。
+- 自定义 Hook 是一种重用状态逻辑的机制，每次使用时，内部 state 与副作用是完全隔离的。
+
+#### 无 class 困扰
+下面我们将根据一个具体例子 **实现根据点击事件，控制节点的展示或者隐藏的需求**，来对 `Render Props`、`HOC`、`Hooks`的实现方式做简单对比。
+
+##### 使用 Render Props 实现
+Render Props 是指一种在 React 组件之间使用一个值为函数的 prop 共享代码的简单技术。
+
+创建 `VisibilityHelper`
+```javascript
+import React from 'react';
+import PropTypes from 'prop-types';
+class VisibilityHelper extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      isDisplayed: props.initialState || false,
+    };
+  }
+  hide = () => {
+    this.setState({
+      isDisplayed: false,
+    });
+  }
+  show = () => {
+    this.setState({
+      isDisplayed: true,
+    });
+  }
+  render() {
+    return this.props.children({
+      ...this.state,
+      hide: this.hide,
+      show: this.show,
+    });
+  }
+}
+VisibilityHelper.propTypes = {
+  initialState: PropTypes.bool,
+  children: PropTypes.func.isRequired,
+};
+export default VisibilityHelper;
+```
+对 `VisibilityHelper` 的使用:
+```javascript
+import React from 'react';
+import VisibilityHelper from 'VisibilityHelper';
+
+function ButtonComponent() {
+  return (
+    <VisibilityHelper initialState={true}>
+      {
+        ({
+          isDisplayed,
+          hide,
+          show
+        }) => (
+            <div>
+              {
+                isDisplayed ?
+                  <button onClick={hide}>Click to hide</button>
+                  :
+                  <button onClick={show}>Click to display</button>
+              }
+            </div>
+          )
+      }
+    </VisibilityHelper>
+  );
+}
+```
+在 `<ButtonComponent>`组件中，我们使用了一个带有`函数prop`的 `<VisibilityHelper>`组件，实现了代码复用。
+
+##### 使用 HOC 实现
+高阶组件，是 React 中复用组件逻辑的一种高级技巧，是一种基于 React 组合特性而形成的设计模式。
+
+定义高阶组件 `VisibilityHelper` ，注意 HOC 不会修改传入的组件，也不会使用继承来复制其行为。相反，HOC 通过将组件包装在容器组件中来组成新组件。HOC 是纯函数，没有副作用。
+```javascript
+import React from 'react';
+function VisibilityHelper(WrappedComponent, initialState = false) {
+  return class extends React.Component {
+    constructor(props) {
+      super(props);
+      this.state = {
+        isDisplayed: initialState
+      };
+    }
+
+    hide = () => {
+      this.setState({
+        isDisplayed: false,
+      });
+    }
+    show = () => {
+      this.setState({
+        isDisplayed: true,
+      });
+    }
+
+    render() {
+      return <WrappedComponent
+        isDisplayed={this.state.isDisplayed}
+        show={() => this.show()}
+        hide={() => this.hide()}
+        {...this.props} />;
+    }
+  };
+}
+// 定义 按钮组件
+let ButtonComponent = ({ isDisplayed, hide, show }) => {
+  return (
+    <div>
+      {
+        isDisplayed ?
+          <button onClick={hide}>Click to hide</button>
+          :
+          <button onClick={show}>Click to display</button>
+      }
+    </div>
+  );
+}
+
+// 使用高阶组件，并设定默认值
+ButtonComponent = higherOrderComponent(ButtonComponent, true);
+export default ButtonComponent
+```
+
+#####  在 React Hooks 中是如何实现上述逻辑的呢？
+```javascript
+import React, { useState } from 'react';
+function ButtonComponent() {
+  const [isDisplayed, show] = useState(false)
+  return (
+    <div>
+      {
+        isDisplayed ?
+          <button onClick={() => show(false)}>Click to hide</button>
+          :
+          <button onClick={() => show(true)}>Click to display</button>
+      }
+    </div>
+  )
+}
+```
+从对比中可以发现，使用 Hooks 更简洁，且不需要在担心this绑定地问题。
+
+#### 具备 class 已有的能力
+对于常用的 class 能力，Hooks 已经基本覆盖。
+
+对于其他不常见的能力，官方给出的回应是：
+>目前暂时还没有对应不常用的 getSnapshotBeforeUpdate 和 componentDidCatch 生命周期的 Hook 等价写法，但我们计划尽早把它们加进来。目前 Hook 还处于早期阶段，一些第三方的库可能还暂时无法兼容 Hook。
+
+#### 功能单一的副作用
+通过文中的几个示例，应该可以了解到 useEffect Hook 便是设计用来解决副作用分散、逻辑不单一的问题。
+
+在真实的应用场景中，可根据业务需要编写多个 useEffect。
 
 ### React Hooks 原则及其背后的原理
 两条原则：
-1. 只在最顶层使用 Hooks，不能在循环、条件或嵌套函数中调用 Hooks。这是为了保证 Hooks 在每一次渲染中都按照同样的顺序被调用
-
+1. 只在最顶层使用 Hooks，不能在循环、条件或嵌套函数中调用 Hooks。这是为了保证 Hooks 在每一次渲染中都按照同样的顺序被调用。
 2. 只能在 React 的函数组件中或者 自定义Hook 中调用 Hooks。确保组件的状态逻辑在代码中清晰可见。
 
 这两条原则让 React 能够在多次的 useState 和 useEffect 调用之间保持 hook 状态的正确。
