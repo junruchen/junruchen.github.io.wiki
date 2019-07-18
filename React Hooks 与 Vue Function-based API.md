@@ -137,10 +137,11 @@ class Example extends React.Component {
 
   render () {
     return (
-      if (this.state.isOnline === null) {
-        return 'Loading...';
-      }
-      return this.state.isOnline ? 'Online' : 'Offline';
+      <div>
+        {this.state.isOnline === null ? 'Loading...' :
+          (this.state.isOnline ? 'Online' : 'Offline')
+        }
+      </div>
     )
   }
 }
@@ -173,14 +174,13 @@ function Example(props) {
     setIsOnline(status.isOnline)
   }
 
-  render () {
-    return (
-      if (isOnline === null) {
-        return 'Loading...';
+  return (
+    <div>
+      {isOnline === null ? 'Loading...' :
+        (isOnline ? 'Online' : 'Offline')
       }
-      return isOnline ? 'Online' : 'Offline';
-    )
-  }
+    </div>
+  )
 }
 ```
 在上述例子中，你可能会对 useEffect Hook 产生以下疑问：
