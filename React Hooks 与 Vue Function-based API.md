@@ -8,11 +8,11 @@
   - useState Hook
   - useEffect Hook
   - React Hooks 引入的原因以及设计原则
-  - React Hooks 原则及其背后的原理
-- Vue Function-based API
+  - React Hooks 使用原则及其背后的原理
+- Vue3.0 Function-based API
   - 基本用法
   - 引入的原因以及解决的问题 
-- React Hooks 与 Vue Function-based API 的对比
+- React Hooks 与 Vue3.0 Function-based API 的对比
 
 ## React Hooks 
 
@@ -76,8 +76,9 @@ function Example() {
 - 更新state：类组件中使用 `this.setState()` 更新，函数组件中使用 `setCount()` 即可。
 
 这里抛出几个疑问，在讲解原理的地方会进行详细解释：
+- **React 是如何记住 useState 上次值的？**。
 - **React 是如何知道 useState 对应的是哪一个组件？**。
-- **如果一个组件内有多个 useState，那重新渲染时 useState 的取值顺序又是怎么确定的？**
+- **如果一个组件内有多个 useState，那重新渲染时 useState 的取值顺序又是怎么确定的？**。
 
 ### useEffect Hook
 
@@ -164,15 +165,14 @@ function Example(props) {
   const [isOnline, setIsOnline] = useState(null);
 
   useEffect(() => {
+    const handleStatusChange = (status) => {
+      setIsOnline(status.isOnline)
+    }
     ChatAPI.subscribeToFriendStatus(props.friend.id, handleStatusChange);
     return () => {
       ChatAPI.unsubscribeFromFriendStatus(props.friend.id, handleStatusChange);
     };
   }, [props.friend.id]);
-
-  const handleStatusChange = (status) => {
-    setIsOnline(status.isOnline)
-  }
 
   return (
     <div>
@@ -218,7 +218,7 @@ React Hooks 具体解决了什么问题呢？ React 为什么要引入这一特�
 
 下面我们根据几个例子来感受 React Hooks 具体是如何体现的。
 
-#### 优雅高效的复用状态逻辑
+#### 1、优雅高效的复用状态逻辑
 在之前，状态逻辑的复用一般是采用 `Mixins API`、`Render Props`或`HOC`实现，但是由于Render Props 与 HOC 本身也是组件，状态逻辑的复用也是通过封装组件的形式来实现，仍难以避免组件多层嵌套的问题，也比利于后续的理解与维护。
 
 在 React Hooks 中，提供了 `自定义Hook` 来实现状态逻辑的复用。
@@ -230,11 +230,10 @@ import React, { useState, useEffect } from 'react';
 function useOnline(id) {
   const [isOnline, setIsOnline] = useState(null);
 
-  function handleStatusChange (state) {
-    setIsOnline(status.isOnline)
-  }
-
   useEffect(() => {
+    function handleStatusChange (state) {
+      setIsOnline(status.isOnline)
+    }
     ChatAPI.subscribeToFriendStatus(id, handleStatusChange);
     return () => {
       ChatAPI.unsubscribeFromFriendStatus(id, handleStatusChange);
@@ -267,7 +266,7 @@ function Example(props) {
 - React 会根据名称来检测 Hook 是否违反了规则。
 - 自定义 Hook 是一种重用状态逻辑的机制，每次使用时，内部 state 与副作用是完全隔离的。
 
-#### 无 class 困扰
+#### 2、无 class 困扰
 下面我们将根据一个具体例子 **实现根据点击事件，控制节点的展示或者隐藏的需求**，来对 `Render Props`、`HOC`、`Hooks`的实现方式做简单对比。
 
 ##### 使用 Render Props 实现
@@ -388,7 +387,7 @@ let ButtonComponent = ({ isDisplayed, hide, show }) => {
 }
 
 // 使用高阶组件，并设定默认值
-ButtonComponent = higherOrderComponent(ButtonComponent, true);
+ButtonComponent = VisibilityHelper(ButtonComponent, true);
 export default ButtonComponent
 ```
 
@@ -411,27 +410,54 @@ function ButtonComponent() {
 ```
 从对比中可以发现，使用 Hooks 更简洁，且不需要在担心this绑定地问题。
 
-#### 具备 class 已有的能力
+#### 3、具备 class 已有的能力
 对于常用的 class 能力，Hooks 已经基本覆盖。
 
 对于其他不常见的能力，官方给出的回应是：
 >目前暂时还没有对应不常用的 getSnapshotBeforeUpdate 和 componentDidCatch 生命周期的 Hook 等价写法，但我们计划尽早把它们加进来。目前 Hook 还处于早期阶段，一些第三方的库可能还暂时无法兼容 Hook。
 
-#### 功能单一的副作用
+#### 4、功能单一的副作用
 通过文中的几个示例，应该可以了解到 useEffect Hook 便是设计用来解决副作用分散、逻辑不单一的问题。
 
 在真实的应用场景中，可根据业务需要编写多个 useEffect。
 
-### React Hooks 原则及其背后的原理
-两条原则：
+### React Hooks 使用原则
+两条使用原则：
 1. 只在最顶层使用 Hooks，不能在循环、条件或嵌套函数中调用 Hooks。这是为了保证 Hooks 在每一次渲染中都按照同样的顺序被调用。
 2. 只能在 React 的函数组件中或者 自定义Hook 中调用 Hooks。确保组件的状态逻辑在代码中清晰可见。
 
 这两条原则让 React 能够在多次的 useState 和 useEffect 调用之间保持 hook 状态的正确。
 
-每个组件内部都有一个`记忆单元格`列表。它们只不过是用来存储一些数据的 JavaScript 对象。当使用 useState() 调用一个 Hook 的时候，它会读取当前的单元格（或在首次渲染时将其初始化），然后把指针移动到下一个。这就是多个 useState() 调用会得到各自独立的本地 state 的原因。
+### React Hooks 背后的原理
 
-## Vue Function-based API
+之前的抛出的疑问：
+- **React 是如何记住 useState 上次值的？**。
+- **React 是如何知道 useState 对应的是哪一个组件？**。
+- **如果一个组件内有多个 useState，那重新渲染时 useState 的取值顺序又是怎么确定的？**。
+
+在 React 中从编译到渲染成 Dom，都要经历这样的过程：`JSX -> Element -> FiberNode -> Dom`。
+
+Hooks 要想和一个函数组件进行绑定，
+就要和这个转换过程的某个节点进行关联，由于 Hooks 只有在 render 过程中进行调用，很明显就只能关联到 `FiberNode` 上。
+
+在 FiberNode 上有
+一个属性 `memoizedState`，这个属性在 class 组件中对应最终渲染的 state。
+
+class 组件的state一般是一个对象，在 函数组件中变成
+一个链表，如 class 组件 `memoizedState = {a: 1, b: 2}  =>  函数组件 memoizedState = {state: 1, next: {state: 2, next: ..}}`
+
+每个链表的节点都是一个 useState，从而将所有 Hooks 进行串联起来。不仅仅 State Hook，其它 Hook 也是通过 memoizedState 串联起来的。
+
+第一次渲染后，通过 FiberNode 的 memoizedState 将所有 Hook 进行收集完成。 
+
+当执行 setState 进行组件更新时，重新执行函数组件，这时会从收集的 Hooks 中按照执行顺讯依次取出，对于 State Hook 会进行计算将最新的值返回， Effect Hook 会在组件渲染结束后，先执行清除函数，再执行
+副作用函数。
+
+过程如图：
+![过程](https://upload-images.jianshu.io/upload_images/1500315-0e34504b4b45f580.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+
+## Vue3.0 Function-based API
 
 首先提一下 Vue Function-based API 的升级策略。
 
@@ -490,12 +516,13 @@ const App = {
 - 命名空间容易冲突
 - 性能问题，需要额外的组件实例嵌套来封装逻辑，带来不必要的性能开销等
 
-Function-based API 受React Hooks 的启发，提供一个全新的逻辑复用方案，且不存在上述问题。
+Function-based API 受 React Hooks 的启发，提供一个全新的逻辑复用方案，且不存在上述问题。
 
 ## React Hooks 与 Vue Function-based API 的对比
 两者均具有基于函数提取和复用逻辑的能力。
 
-React Hooks 在每次组件渲染时都会调用，通过隐式地将状态挂载在当前的内部组件节点上，在下一次渲染时根据调用顺序取出。而 Vue 的 setup() 每个组件实例只会在初始化时调用一次 ，状态通过引用储存在 setup() 的闭包内。这也是vue不受调用顺序限制的原因。
+React Hooks 在每次组件渲染时都会调用，通过隐式地将状态挂载在当前的内部组件节点上，在下一次渲染时根据调用顺序取出。而 Vue 的响应式
+机制使 setup() 只需要在初始化时调用一次，状态通过引用储存在 setup() 的闭包内。这也是vue不受调用顺序限制的原因。
 
 参考文档：
 - [React Hook 官方文档](https://react.docschina.org/docs/hooks-intro.html) 
