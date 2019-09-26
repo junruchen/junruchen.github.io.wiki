@@ -48,6 +48,8 @@
 * [Flow文档记录](https://github.com/junruchen/junruchen.github.io/wiki/Flow-%E6%96%87%E6%A1%A3%E8%AE%B0%E5%BD%95%E8%8B%B1%E8%AF%91%E6%B1%89)
 * [React项目踩坑](https://github.com/junruchen/junruchen.github.io/wiki/React%E8%B8%A9%E5%9D%91)
 * [状态逻辑复用：React Hooks 与 Vue Function based API](https://github.com/junruchen/junruchen.github.io/wiki/React-Hooks-%E4%B8%8E-Vue-Function-based-API)
+* [Vue单元测试踩坑-持续更新...](https://github.com/junruchen/junruchen.github.io/wiki/Vue%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95%E8%B8%A9%E5%9D%91-%E6%8C%81%E7%BB%AD%E6%9B%B4%E6%96%B0...)
+* [React中易混淆不理解的概念-持续性更新...](https://github.com/junruchen/junruchen.github.io/wiki/React%E4%B8%AD%E6%98%93%E6%B7%B7%E6%B7%86%E4%B8%8D%E7%90%86%E8%A7%A3%E7%9A%84%E6%A6%82%E5%BF%B5-%E6%8C%81%E7%BB%AD%E6%80%A7%E6%9B%B4%E6%96%B0...)
 
 #### 优化系列
 * [优化系列之函数优化: 防抖、节流、缓存函数、惰性求值](https://github.com/junruchen/junruchen.github.io/wiki/%E4%BC%98%E5%8C%96%E7%B3%BB%E5%88%97%E4%B9%8B%E5%87%BD%E6%95%B0%E4%BC%98%E5%8C%96)
